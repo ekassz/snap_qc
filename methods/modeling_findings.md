@@ -1821,3 +1821,849 @@ depending on the frame and window; each refinement's effect falls inside
 that range.
 
 -> detailed record: modeling_findings_detailed.md section 41.
+
+## 42. BBCE-limit features on the national lists, three years ahead: no gain found in a ranger-only screen; deprioritized, not retired
+
+> **Takeaway (about our pipeline).** Adding the state's BBCE gross income
+> limit, a household's distance to it, or income as a percent of poverty to
+> the 19 shipped features did not improve the national state lists three
+> years ahead, in a screen run with ranger alone. The best arm (income as a
+> percent of poverty plus the limit, with ranger trying 3 features per split
+> instead of 2) caught 499 errors at the 5% budget and 941 at 10%, averaged
+> over three seeds, against 495 and 915 for the shipped features at the same
+> setting and 501 and 907 for the shipped setting. Those gains are inside
+> seed noise, and at 5% the gain turns negative on the two seeds that did
+> not select the arm. The question is deprioritized, not retired: the
+> xgboost + ranger engines that ship and the one-year-ahead window were not
+> run.
+
+How it was tested: rules mined on FY2017-19 with ranger alone and walked
+into the 49 national-only state lists, scored on FY2022 (36,851 cases,
+3,985 errors, a 0.108 base rate) at the 5% and 10% budgets, on all cases
+and on cases outside the reconstruction income piles. Fourteen single-draw
+arms over two nights screened four limit-feature combinations, mtry 2 to 4,
+and six light state options; none beat the shipped features by more than
+the screen (25 errors at 5%, 57 at 10%). The lead (+10 / +70 on one draw)
+then got three seeds. Against the shipped features at the same mtry it
+gained 3.7 errors at 5% (standard error 8.4) and 25.7 at 10% (standard
+error 19.8); its 10% seeds ranged from 909 to 972. Rules using the added
+features were slightly less precise on FY2022 than the other top rules
+(0.275 vs 0.281). The six light state options lowered the lists (-21 / -14
+errors).
+
+-> detailed record: modeling_findings_detailed.md section 42.
+
+## 43. Exploratory: case scoring by rule votes, FY2019 exploration window: a 300-rule vote score finds about half again as many error dollars per reviewed case as issued benefit times the base rate; the gain flattens past 300 rules
+
+> **Takeaway (about our pipeline).** Cases were ranked by expected error
+> dollars, built from how many of 300 national rules flag each case. In each
+> state's top 5% of FY2019 cases, that ranking found $43-45 in error dollars
+> per reviewed case. Ranking by issued benefit times the household-size
+> group's error rate found $29-30, and random order $12.39. The vote score's
+> gain is 43-54% in dollars and 81-87% in precision: 29-30% of its reviewed
+> cases are errors, against 16.0%, with a base rate of 10.1%. The rules were
+> mined one year earlier, on FY2017-18. The gain rises from 28% at 100 rules
+> to 45% at 300, then stays at 46-50% through 900, within seed noise. This
+> is the exploration window of a pre-registered study. The deciding test is
+> not yet run: rules mined on FY2017-19, scored on FY2022 with the curve
+> carried unchanged.
+
+**How it was tested.**
+- **Mining:** rules were mined on FY2017-18 at three random seeds.
+- **Groups:** within each household-size group, the top rules were grouped
+  when they flag mostly the same cases.
+- **The vote:** a case's vote is the number of groups whose leading rule
+  flags it.
+- **Fitting:** on FY2019, an error-rate curve by vote and a model of error
+  size were fitted out of fold by state.
+- **Readout:** each state's top 5% (1,911 cases nationally) was compared with
+  the simple ordering on the same cases.
+
+**Gain by rule count** (seed means):
+
+| Rules | Precision | $ per reviewed case | Gain in $ |
+|---|---|---|---|
+| 100 | 0.267 | $38.18 | 28% |
+| 200 | 0.287 | $41.47 | 39% |
+| 300 | 0.293 | $43.35 | 45% |
+| 500 | 0.296 | $43.75 | 47% |
+| 900 | 0.300 | $44.22 | 48% |
+| Simple ordering | 0.160 | $29.85 | |
+
+**What this does and does not show.**
+- **Gains past 300.** Beyond 300 rules, the gain moves by less than a change
+  of random seed moves it (3-7 points).
+- **Optimism.** The FY2019 figures are optimistic in two ways. The curve was
+  fitted on FY2019 itself, and the rules are only one year old.
+- **Power.** The confirmation can detect a true gain of about 47% (80% power)
+  against its bar of a 20% gain with the 95% low end above 20%. A smaller
+  real gain may be recorded as a gain under the bar.
+
+-> detailed record: modeling_findings_detailed.md section 43.
+
+## 44. Case scoring by rule votes, confirmation: three years ahead the vote score finds 28% more error dollars per reviewed case at each state's top 5% (95% 6-49%), short of the pre-set bar; one year ahead 42%; shipped by the project lead's decision on the interval above zero
+
+> **Takeaway (about our pipeline).** Rules mined on FY2017-19 were scored
+> on FY2022, with the vote curve and error-size model carried unchanged from
+> FY2019. In each state's top 5%, the vote score found $56.73 of error per
+> reviewed case; issued benefit times the base rate found $44.43. The gain is
+> 28% (seeds 30, 21 and 32%; 95% interval 6% to 49%). The pre-registered bar
+> needed the interval's low end above 20%, and it was not. One year ahead
+> (FY2022-23 rules on FY2024) the gain was 42% (24% to 60%). Neither window
+> shows harm to individual states. On 2026-10-29, after the readout, Eric
+> decided to ship the score because the interval lies above zero. That
+> departs from the pre-set rule, and both readings are recorded here.
+
+**How it was tested.** The specification fixed on FY2019 (section 43) was
+frozen and scored on two years the rules never saw: FY2022 with rules from
+FY2017-19 (deciding) and FY2024 with rules from FY2022-23 (must agree), at
+three seeds.
+
+**Gain at each state's top 5%** (seed means, error $ per reviewed case):
+
+| Window | Vote score | Simple ordering | Gain (95%) |
+|---|---|---|---|
+| Three years ahead (FY2022) | $56.73 | $44.43 | 28% (6% to 49%) |
+| One year ahead (FY2024) | $82.24 | $57.95 | 42% (24% to 60%) |
+
+**Against the other orderings at each state's top 5%** (seed means, error $
+per reviewed case):
+
+| Ordering | FY2022 | FY2024 |
+|---|---|---|
+| Reference: two-part xgboost on all inputs, by size group | $65.26 | $91.66 |
+| Reference: ridge on the same 300 rules | $58.56 | $82.86 |
+| Vote score (vote curve x error size) | $56.73 | $82.24 |
+| Highest LCB among flagging rules | $41.63 | $69.63 |
+| Simple ordering | $44.43 | $57.95 |
+
+**What a state's top 5% looks like** (seed means; each slice is one
+percentage point of the state's caseload):
+
+| Position | FY2022 mean votes | FY2022 precision | FY2024 mean votes | FY2024 precision |
+|---|---|---|---|---|
+| Top 1% | 10.6 | 0.40 | 10.0 | 0.46 |
+| 1-2% | 5.3 | 0.28 | 5.9 | 0.36 |
+| 2-3% | 3.9 | 0.26 | 4.3 | 0.31 |
+| 3-4% | 3.4 | 0.26 | 3.4 | 0.29 |
+| 4-5% | 3.0 (median 1) | 0.22 | 3.2 (median 2) | 0.32 |
+
+The median state lists 40-42 cases. The first case carries a median of 15-18
+votes and the last 1-2. Households of 4 or more are 60-71% of the list,
+because large benefits carry large expected errors even at few votes.
+
+**What this does and does not show.**
+- **Bars.** The three-years-ahead gain missed the pre-set bar (low end above
+  20%). Harm and companion checks passed in both windows.
+- **Decision.** Eric decided after the readout to ship on the interval above
+  zero. By the pre-set rule it would not ship.
+- **Curve.** Relative risks by vote carry over; levels drift up 10-20%, so
+  the workbook sets the level from the state's FNS payment error rate.
+- **References.** Ridge weights on the same rules add 1-3%; a full xgboost
+  model adds 11-15%.
+
+-> detailed record: modeling_findings_detailed.md section 44.
+
+## 45. Re-mined on Ben's reconstruction fixes (frame eb989fda): the state lists flag about four in five of the same cases, and the vote score's three-years-ahead gain is unchanged at 31% (staging only)
+
+> **Takeaway (about our pipeline).** Everything the workbooks carry was
+> re-mined on the staging frame eb989fda, which adds Ben's reconstruction
+> fixes: the 196 delivery lists, the 300 national vote rules, and the vote
+> table. The lists' rule strings almost all changed, because cut-points move
+> when the data change, but the lists flag largely the same cases: 80-81% of
+> the cases the shipped 10% lists flag are still flagged, and in-sample
+> errors caught rose 2-3%. The vote table's FY2023 check is unchanged: at
+> each state's top 5%, the vote score finds 31% more error dollars per
+> reviewed case than the simple ordering (32% on the v2.7 frame). One change
+> needs watching: the new vote rules give 10.1% of FY2022-24 cases at least
+> one vote, against 14.1% for the interim rules. None of this is on main.
+
+**What changed in the frame.** Same 231,619 cases and error labels as the
+v2.7 frame (1dbe8733). Household size is one larger on 337 rows. FY2022-24
+rows whose reconstructed benefit does not match the issued benefit fell from
+572 to 359 (0.49% to 0.31% of rows). Income-pile rows: 1,399.
+
+**What "gain over simple ordering" means.** In each state, cases are ranked
+two ways. The vote score ranks by expected error dollars: the vote table's
+error rate for the case's household-size group and vote count, times the
+size model's expected error amount. The simple ordering ranks by issued
+benefit times the household-size group's national error rate; it uses no
+rules. Each ranking's top 5% (or 10%) of each state's cases is "reviewed",
+and the over-tolerance error dollars QC found in those cases are summed and
+divided by the number of cases reviewed. Gain = vote-score dollars per case
+/ simple-ordering dollars per case - 1. Precision is the share of reviewed
+cases with an over-tolerance error. The simple ordering is a strong
+baseline: in the FY2019 exploration it found $29-30 per case, against
+$12.39 for random order.
+
+**Vote table, FY2023 check** (rules mined on FY2017-19 at seeds 117-119,
+table fitted on FY2022, scored on FY2023; seed means):
+
+| Each state's top share | v2.7 frame (1dbe8733) | Ben's frame (eb989fda) |
+|---|---|---|
+| Top 5%: vote score, error $ per reviewed case | $70.87 | $70.49 |
+| Top 5%: simple ordering, error $ per reviewed case | $53.66 | $53.75 |
+| Top 5%: gain over simple ordering | 32.1% | 31.1% |
+| Top 5%: precision, vote score / simple | 0.307 / 0.190 | 0.317 / 0.191 |
+| Top 10%: gain over simple ordering | 22.1% | 22.2% |
+
+By seed, the top-5% gain is 28-34% on the new frame and 32-33% on the old;
+the difference is inside seed noise.
+
+**Delivery lists** (10% budget; both versions evaluated on the eb989fda
+frame, each state's FY2022-24 cases; in-sample, and the new lists were mined
+on these cases and this frame):
+
+| List | Cases flagged, old -> new | Old flags still flagged | Errors caught, old -> new | Precision, old -> new | States with more / fewer errors |
+|---|---|---|---|---|---|
+| Blended | 34,149 -> 34,647 | 80% (73-87% by state) | 8,837 -> 9,021 | 0.259 -> 0.260 | 34 / 14 |
+| National-only | 34,041 -> 34,647 | 81% (75-89%) | 8,006 -> 8,231 | 0.235 -> 0.238 | 34 / 10 |
+
+**Vote rules.** The 300 shipped vote rules now come from a FY2022-24 mine at
+seed 117 on eb989fda. Share of FY2022-24 cases with at least one vote:
+
+| | Interim rules (FY2022-23 mine, 1dbe8733) | New rules (FY2022-24 mine, eb989fda) |
+|---|---|---|
+| All states | 14.1% | 10.1% |
+| Washington | 13.5% | 7.9% |
+| District of Columbia | 9.3% | 7.9% |
+| Michigan | 16.8% | 11.6% |
+
+The rules flag about as many cases each (median training flags 126 / 62 /
+74 by size group, against 102 / 59 / 85), so they likely overlap more. The
+FY2022-24 mine was never run on the old frame, so the change cannot yet be
+split between the added year and the frame. The table was fitted on rules
+that flag 12.0% of FY2022 cases.
+
+**What this does and does not show.**
+- **Lists.** The list comparison is in-sample on FY2022-24; it shows the
+  lists are stable, not that the new ones are better.
+- **Vote table.** Ben's fixes leave the vote score's tested gain where it
+  was.
+- **Coverage.** Fewer cases with any vote means more of each state's ranking
+  past its voted cases rests on benefit and household size.
+- **Pile gate.** The re-mined lists carry staging's income-pile gate
+  (issue #29), which main's lists do not. The gate missed its own merge
+  rule (44 of 47 released workbooks within 3 points of headline precision,
+  against 45 needed). WA drops most: the Include? rules on WA's FY2022-24
+  cases go from 67 errors in 194 flags (0.345) on main to 46 in 189 (0.243)
+  here, and the gate accounts for most of that (to 0.265 on the old frame).
+  Eric decided on 2026-10-30 to keep the gate despite the missed rule: the
+  rules it drops rest on a misleading reconstruction artifact.
+- **Status.** On staging-v2.7 only, uncommitted; moving it to main is the
+  project lead's decision.
+
+-> detailed record: modeling_findings_detailed.md section 45.
+
+## 46. Pre-registered: per-case models against the blended lists, one year ahead, with a state term, per-state trees and FNS-set over/under priors (2026-11-01; run 2026-11-01/02 under Amendment 1, results at the end of this section)
+
+> **Takeaway (about our pipeline).** For states that would rather run a
+> model than a workbook, eight per-case models were fixed in advance, each
+> fit on earlier years and judged on later ones, and a pre-set rule froze
+> one: B, an xgboost model of the chance that a case has an error over the
+> federal tolerance, times a model of the error's size, both with a term for
+> the state. On three tests (FY2019, FY2022, FY2024), averaged over review
+> budgets of 2% to 10% of each state's cases, B's flagged cases hold 3.50
+> times the error dollars of an average case, against 3.39 for the same
+> model without the state term. Picked on two tests and scored on the third,
+> B's gain over that model is 0.4% to 3.8%. Stacked and per-state models
+> scored within 1% of B, so the rule took the simpler one. The vote score
+> the workbooks ship, scored the same way on FY2022 and FY2024, comes to
+> 3.04, against B's 3.53.
+
+**The question changed before anything ran.** The 11-01 pre-registration
+compared per-case models with the blended rule lists. Amendment 1, the same
+day and before any fit, turned it into a search for the best frozen model
+(Eric: "absolutely, 100% the best frozen model") and dropped the two list
+arms. This section therefore holds no held-out results for the rule lists.
+
+**How the models were judged.**
+- **Tests.** Fit on FY2017-18 and score FY2019 (weight 0.20); fit on
+  FY2017-19 and score FY2022 (0.40); fit on FY2022-23, plus FY2017-19 where
+  that did better on the training years, and score FY2024 (0.40). Settings
+  are chosen on the training years only.
+- **Score.** In each state, flag the top 2, 3, 5, 7.5 and 10% of cases. L is
+  the error dollars per flagged case, averaged over states and budgets, as a
+  multiple of the year's average error dollars per case; a random pick
+  scores 1. Q is the weighted mean of the three tests' L.
+- **Rule.** Among candidates that pass three guards (pooled precision at 5%
+  no more than 1.5 points below A's, a calibration slope within 0.8-1.25,
+  and a top-5% shape ratio within 20%), find the highest Q, then take the
+  simplest candidate within 1% of it.
+- **A leak closed first.** The benefit-ratio inputs come from the benefit
+  the munging recreates. On about 2% of rows the recreation misses the
+  issued benefit; those rows err at 0.41-0.51, against 0.09-0.10 elsewhere,
+  and hold 10-11% of error dollars. A model that also sees the issued
+  benefit can read the gap. So the issued benefit never enters a tree, and
+  scoring drops every row whose recreated benefit misses the issued one by
+  more than $5, along with the mismatch, income-pile and Step-7 rows.
+  Amendment 2 (11-03) built the size model's benefit term from the recreated
+  benefit too and reran all eight candidates. The table is that rerun, on
+  frame f1030.
+
+| Candidate | L FY2019 | L FY2022 | L FY2024 | Q | Precision at 5% | Eligible |
+|---|---|---|---|---|---|---|
+| A: chance of error x error size, no state term | 3.348 | 3.369 | 3.430 | 3.389 | 0.270 | yes |
+| **B: A with a state term** | **3.397** | **3.495** | **3.561** | **3.502** | **0.280** | yes |
+| G: one model of error dollars, with state | 3.336 | 3.468 | 3.528 | 3.466 | 0.277 | no (slope 0.76) |
+| C: B plus a ranger forest, stacked | 3.451 | 3.403 | 3.616 | 3.498 | 0.278 | yes |
+| GC: G plus a ranger forest, stacked | 3.489 | 3.382 | 3.639 | 3.506 | 0.275 | yes |
+| E: over- and underpayments modeled apart, FNS priors | 3.415 | 3.422 | 3.576 | 3.482 | 0.277 | yes |
+| D: C fit separately by household size | 3.333 | 3.341 | 3.551 | 3.423 | 0.270 | yes |
+| F: C plus a per-state adjustment | 3.446 | 3.416 | 3.620 | 3.504 | 0.277 | yes |
+
+- **Selection.** GC has the top Q (3.506). B, C, E and F are within 1% of
+  it, and B is the simplest. B − A = 0.113 (SE 0.048), 3.3%. Amendment 1,
+  with the issued benefit in the size term, also chose B (Q 3.526 against
+  A's 3.391).
+- **The honest gain.** Choosing on two tests and scoring the third picks B,
+  GC and B, with gains over A of 1.4%, 0.4% and 3.8%. Choosing on all three
+  overstates the gain.
+- **The benefit term.** B with its size model's benefit term switched off
+  scores 0.017 higher (SE 0.019), no detectable difference. The deployed
+  model keeps the term because the pre-set settings search chose it.
+- **The earlier option-D model**, scored by the same code under Amendment 1,
+  trails B by 0.339 in Q (SE 0.080), about 11%.
+- **The workbook vote score**, scored as a reference and not a candidate
+  (one mine seed; recreated benefit; ties broken by row): L 2.90 on FY2022
+  and 3.18 on FY2024, a mean of 3.04 against B's 3.53 (B − WB = 0.487, SE
+  0.103). Precision at 5%: 0.244 and 0.300, against B's 0.268 and 0.310.
+
+**Deploy.** B was refit on FY2017-19 and FY2022-24 (231,602 rows) and bagged
+over ten seeds. Its expected error dollars over issued dollars have a median
+of 5.6% by state, against a median FY2025 FNS payment error rate of 9.4%. A
+per-state factor (median 1.75) would align the two without changing any
+state's order; none is applied. The fit was redone on frames f1104 (section
+48) and f1109 (section 51).
+
+**What this does and does not show.**
+- **Selection.** B is the best of eight models fixed in advance, on three
+  tests; the leave-one-test-out gains are the figures to quote.
+- **No lists.** It does not compare the model with the rule lists; those
+  arms were dropped before the run.
+- **Horizon.** The tests run one and three years ahead. There is no FY2025
+  case file to check deployment directly.
+- **Workbook reference.** It rests on one mine seed.
+
+-> detailed record: modeling_findings_detailed.md section 46.
+
+## 47. Frame f1104 (Ben's donor matching): the lists' head check is set to report, not halt, for this build by the project lead's ruling (2026-11-05)
+
+> **Takeaway (about our pipeline).** On frame f1104 the list build stopped
+> at its head check, which halts a build when rules tagged as resting on the
+> benefit-reconstruction mismatch sit near the top of the national pool. Two
+> such rules ranked 4th and 8th, where the check allows none. Eric ruled to
+> build anyway on this frame, with the check reporting instead of halting,
+> provided tagged rules are still dropped before the lists are filled. Both
+> rules were dropped from every list. Judged on each state's FY2022-24 cases
+> (in-sample), the f1104 lists flag 73-80% of the cases the f1030 lists
+> flag and catch slightly more errors: blended-list precision at 5% is
+> 0.333 against 0.322.
+
+**What f1104 changed.** Ben's donor matching drops cases stuck at an
+imputation bound with fewer than 10 donors at every matching level: 51 error
+cases, 28 of them in FY2022-24, and one FY2022-24 error becomes a clean case.
+FY2022-24 now has 115,528 cases, 13,135 errors and 212 income-pile rows. A
+plain xgboost model and the vote score rank cases about as well as on f1030
+(AUC within 0.004; the vote score's FY2023 gain at 5% is 12.4% against
+12.5%).
+
+**Why the check fired.** Only 1 of the pool's 58,951 rules is tagged by its
+share of flags, far below the 2% limit. The two rules at the top are
+household 2-3 rules on a few dollars of earned income per person, and 8 or 9
+of each rule's roughly 21 errors are mismatch rows. The pool's head is a near
+tie of rules with 30 to 60 cases each, so which rules lead depends on small
+changes in the data; the f1104 national top 10 shares no rule with f1030's.
+
+**The ruling.** For this build only, `V250_HEAD_GATE=report` logs a breach
+instead of halting. Tagged rules (mismatch and income pile) are still dropped
+before the fill, the 2% pool limit still halts, and the runner still checks
+that no list carries a tagged rule. The default still halts.
+
+**Results.** The check logged 47 breaches (the national pool and 46 of 49
+state blends), all from the same two rules, and both were dropped. All 196
+lists passed the runner's checks: no fill gaps and no tagged rule.
+
+| List | Cases flagged, f1030 -> f1104 | f1030 flags still flagged | Errors | Precision | States with more / fewer errors |
+|---|---|---|---|---|---|
+| Blended 5% | 17,150 -> 17,306 | 73% | 5,529 -> 5,764 | 0.322 -> 0.333 | 33 / 11 |
+| Blended 10% | 34,423 -> 34,639 | 80% | 8,656 -> 8,810 | 0.251 -> 0.254 | 34 / 12 |
+| National-only 5% | 17,176 -> 17,306 | 73% | 4,794 -> 4,969 | 0.279 -> 0.287 | 34 / 10 |
+| National-only 10% | 34,354 -> 34,639 | 80% | 7,671 -> 7,888 | 0.223 -> 0.228 | 35 / 11 |
+
+**What this does and does not show.**
+- **In-sample.** Both list sets are judged on cases the f1104 lists were
+  mined on, which slightly favors them. The comparison shows the lists are
+  stable, not that they are better.
+- **Scope.** One seed; staging only; the f1104 lists were not shipped.
+
+-> detailed record: modeling_findings_detailed.md section 47.
+
+## 48. Pre-registered: candidate B refit on frame f1104 with its frozen settings, scored as in §46 (2026-11-06)
+
+> **Takeaway (about our pipeline).** Refit on frame f1104 with the settings
+> frozen in section 46, B ranks cases about as well as on f1030. At each
+> state's top 5% of FY2024 cases it flags 1,981 cases, 31.0% of them errors
+> over the tolerance, and catches 18.3% of all error dollars, $74 per
+> flagged case; on f1030 the figures were 31.0%, 18.4% and $75. On the
+> FY2022 test it is 1.5% lower on L, and on FY2019 4.7% lower. Nothing was
+> chosen from this run.
+
+**How it was run.** B as frozen in section 46 (Amendment 2), refit on f1104
+(231,551 rows) for the three section-46 tests, with nothing retuned. The
+f1030 rows were rescored with the same code and reproduce Amendment 2
+exactly. L is defined in section 46; lift at 5% is error dollars per flag
+over the average case's.
+
+| Test (scored year) | Frame | L | Precision at 5% | Error $ per flag | Share of error $ caught | Lift at 5% |
+|---|---|---|---|---|---|---|
+| FY2019 | f1104 | 3.236 | 0.238 | $37.96 | 16.9% | 3.23 |
+| | f1030 | 3.397 | 0.244 | $39.43 | 17.6% | 3.36 |
+| FY2022 | f1104 | 3.442 | 0.267 | $55.02 | 17.3% | 3.37 |
+| | f1030 | 3.495 | 0.268 | $55.85 | 17.5% | 3.42 |
+| FY2024 | f1104 | 3.495 | 0.310 | $74.22 | 18.3% | 3.51 |
+| | f1030 | 3.561 | 0.310 | $74.72 | 18.4% | 3.52 |
+
+A random pick would find 9.4%, 10.1% and 11.2% errors and $11.51, $16.25 and
+$20.81 per case in the three years.
+
+- **At a 10% workload, FY2024.** 3,954 flags, precision 0.272 against a base
+  rate of 0.113, 30.2% of error dollars, 3.0 times random. By state the
+  median is 2.98 times random (10th-90th percentile 2.08-4.07; North Dakota
+  1.53 to South Dakota 5.27), and no state falls below its base error rate.
+  On FY2019 and FY2022: precision 0.225 and 0.245, 29.8% and 29.3% of error
+  dollars; on FY2022 one state falls below its base rate.
+- **Deploy.** The deploy fit was redone on f1104 and `predict_cases.R`
+  switched to it, with the option-D model archived. Scoring each state's
+  FY2024 rows reproduces the fit's own figures exactly in all 49 states. The
+  f1109 fit (section 51) has since replaced it.
+
+**What this does and does not show.**
+- **Noise.** The ten-seed bag's own noise in L is about 0.01. The FY2019 gap
+  (0.16) and the FY2024 gap (0.066) are larger; at 5% alone, FY2024 differs
+  by 0.01.
+- **Causes mixed.** The frames differ in both training and scored cases, so
+  the gaps mix the data change with refitting. Settings tuned on f1030 can
+  only disadvantage f1104.
+
+-> detailed record: modeling_findings_detailed.md section 48.
+
+## 49. A benefit check for arithmetic errors (QC element 520) goes into every workbook: on the national data about two in three of its flags are element-520 errors, at 0.18% of cases (2026-11-09; staging, figures provisional on frame f1104)
+
+> **Takeaway (about our pipeline).** Every workbook gets a benefit check. It
+> recalculates each case's benefit from the case's own inputs with the
+> review year's tables and flags the case when the result differs from the
+> issued benefit by more than the federal tolerance ($56 in FY2024). It
+> targets arithmetic computation errors (QC element 520). On FY2022-24
+> national data it flags 211 cases, 0.18% of the total; 136 of them (0.645)
+> are element-520 errors, carrying $86 of error per flag, against a base
+> error rate of 0.114 and about $20 per random case. It finds 0.8% of all
+> error dollars: a narrow check for a kind of error the ranked lists are not
+> built to find. Element-520 errors are 2.7% of errors nationally but 38% in
+> West Virginia.
+
+**How it works in the workbook.** The recalculation is the one the workbook
+already makes for its benefit features, capped at the maximum allotment. The
+check ships as three rules, one per household-size group, with Include? set
+to TRUE, and it is not part of the vote. An optional input column,
+`ALLOTMENT_ADJUSTMENT` (1 none, 2 prorated, 3 other), lets a state skip cases
+whose issued benefit is not a full month's; left blank, every case is
+checked. The v2.8.0 workbooks carry it as rules 2001-2003.
+
+**Where element-520 errors are.** Of the 13,135 errors over the tolerance in
+FY2022-24, 350 list element 520: 2.7% of errors and 2.4% of error dollars.
+The median state's share is 0.8%. Six states are at 5% or more: West
+Virginia 38% (66 of 175 errors), the District of Columbia 9.3%, Michigan
+8.2%, Illinois 6.8%, Rhode Island 5.6% and Indiana 5.4%.
+
+| Group | Flagged | Element-520 errors | Precision | Error $ per flag |
+|---|---|---|---|---|
+| All | 211 | 136 | 0.645 | $86 |
+| HH 1 | 33 | 23 | 0.70 | $75 |
+| HH 2-3 | 106 | 66 | 0.62 | $82 |
+| HH 4+ | 72 | 47 | 0.65 | $98 |
+
+A flag is about 5.7 times as likely as a random case to be an error and
+carries about 4.3 times the dollars. The check catches at least one
+element-520 error in 35 states; Michigan, Georgia, Illinois and Indiana hold
+52 of the 136 catches.
+
+**Why the testing data cannot score it.** The Step 2 testing data hold
+inputs reconstructed from the QC reviewer's values. Where the reconstruction
+misses the issued benefit, the gap marks a failed reconstruction, not an
+agency error, and those rows err at 0.48 against 0.11 overall. Scoring the
+check there would reward it for finding reconstruction failures, so it never
+fires on Step 2. Step 3 shows the national estimate, labeled as such, and the
+check is left out of the Step 6 share-back. On Step 5.1, where a state pastes
+its own pre-review records, it runs like any other rule.
+
+**How the estimate counts.** Of the 823 cases the recalculation flags on the
+frame, 136 are element-520 errors and 75 are clean cases: false flags, where
+the workbook's simplified calculation differs from the agency's correct one.
+The other 612 are errors that do not list element 520. They are left out on
+the assumption that a state's own records would reproduce the issued
+benefit, which public data cannot test. The 1,345 prorated or otherwise
+adjusted cases are skipped.
+
+**What this does and does not show.**
+- **Recall is likely understated.** The check misses 214 of the 350
+  element-520 errors. For 180 of them the munging moved an input until the
+  recreated benefit equaled the issued one, so the arithmetic error looks
+  like an input difference; in West Virginia the check catches 2 of 66. With
+  a state's own records those errors should show, by an amount public data
+  cannot measure.
+- **Verified in Excel.** On a West Virginia test build, the Step 5.1 check
+  matched an independent calculation on all 200 sample rows, and 17 altered
+  rows behaved as designed.
+- **Frame.** The figures are from frame f1104; the detailed record marks
+  them provisional, to be recomputed on the next frame.
+
+-> detailed record: modeling_findings_detailed.md section 49.
+
+## 50. Pre-registered: a proration flag (`prorated_i`, ALLADJ = 2) as a candidate input, in place of `initial_month_i`; to run on the post-munging frame (2026-11-09; not yet run)
+
+> **Takeaway (about our pipeline).** Not yet run. If a proration input is
+> tested, it will be `prorated_i`: 1 when a case's allotment-adjustment code
+> is 2 (prorated), else 0. A state has that code before any review, so the
+> input does not leak the outcome. On FY2022-24 (frame f1104), the 417
+> prorated cases err at 0.172 against 0.114 overall. But the planned test
+> trains on FY2017-19, which holds only 547 prorated cases with error rates
+> near the base rate, so we expect no detectable gain unless the newer
+> munging keeps many more of them.
+
+**Why this variable and not `initial_month_i`.** Ben's `initial_month_i`
+marks cases that were prorated and certified in the sample month. Requiring
+the sample-month certification adds little: prorated cases certified earlier
+err at 0.148, against 0.197 for those certified in the sample month, and the
+broader flag doubles the group. No current input shows proration: the
+adjustment code is not an input, and the frame restores prorated benefits to
+a full month. `initial_month_i` stays in the frame but is not a model input
+(Eric, 2026-11-09).
+
+**What the flag captures.** Among cases certified in the sample month,
+unprorated new certifications err at about 0.10 and renewals at about 0.125;
+prorated ones err at 0.157 (153 new certifications) and 0.309 (55 renewals).
+Of the 41 errors among initial-month cases, 8 (20%) have arithmetic
+computation (element 520) as their first element, against under 1% of all
+errors.
+
+| Year | Prorated cases | Their error rate | All cases |
+|---|---|---|---|
+| FY2017 | 189 | 0.106 | 0.087 |
+| FY2018 | 183 | 0.137 | 0.094 |
+| FY2019 | 175 | 0.103 | 0.101 |
+
+**The pre-set design.**
+1. On the new frame, report the prorated count and error rate by year first.
+2. If FY2017-19 holds fewer than 1,000 prorated cases, stop and record "too
+   few cases to test."
+3. Otherwise run the section-42 screen with only the frame changed: ranger
+   alone, mined on FY2017-19 and scored on FY2022, 49 states, 5% and 10%
+   budgets, three seeds. Arm A is the shipped 19 features; arm B adds
+   `prorated_i`.
+
+**The rule.** B is a candidate only if it catches more FY2022 errors than A
+at both budgets on all three seeds. A candidate then needs the shipped
+engines and a one-year-ahead check before it can ship. If B fails, the
+question is closed for the lists; use in the per-case model would need its
+own pre-registration.
+
+**Status.** Ben's 2026-11-09 proration changes keep far more prorated cases
+(964 to 6,972 reaching Step 8, all years). Frame f1109 carries them, so step
+1 can now be run.
+
+-> detailed record: modeling_findings_detailed.md section 50.
+
+## 51. The shipped per-case model on frame f1109: held-out results at 5% and 10% workloads, the state package's checks, the workbook vote score on the same cases, and what a missing input column does (2026-11-11)
+
+> **Takeaway (about our pipeline).** Refit on f1109 with its frozen §46
+> settings, candidate B ranks cases about as well as on f1104. At each state's
+> top 10% of FY2024 cases (one year ahead), 27.2% of flagged cases have an
+> over-tolerance error against 11.1% at random, and the flags hold 30.7% of
+> error dollars; three years ahead (FY2022) the figures are 24.3% against
+> 10.0%, and 29.7%. On the same FY2024 cases and flag counts, the workbook
+> vote score catches 26.9% of error dollars at 10% and 16.2% at 5%,
+> against B's 30.7% and 18.3%. The state package built from the deployed
+> model reproduces the repo's own scoring, and a column a state does not
+> record changes the ranking far less filled with 0 than left blank.
+
+B is the per-case model chosen in §46: a probability of an error over the
+federal tolerance times a predicted error size, both with a state term. Each
+test refits it on earlier years with its frozen settings and flags each
+state's top 5% or 10% of a later year's cases.
+
+| Test | Workload | Precision (base rate) | Share of error $ caught | Median state, times random (10th-90th pct) |
+|---|---|---|---|---|
+| Three years ahead (FY2017-19 to FY2022) | 5% | 0.253 (0.100) | 16.6% | 3.37 (2.08-5.14) |
+| | 10% | 0.243 (0.100) | 29.7% | 2.85 (2.15-4.22) |
+| One year ahead (FY2017-19, FY2022-23 to FY2024) | 5% | 0.309 (0.111) | 18.3% | 3.65 (2.35-5.10) |
+| | 10% | 0.272 (0.111) | 30.7% | 2.94 (2.12-4.06) |
+
+- **Against f1104 (§48).** At 5%, precision 0.267 vs 0.253 three years ahead
+  and 0.310 vs 0.309 one year ahead (f1104 / f1109). The frames also differ
+  in the label (AMTERR now), so the change is not assigned to either cause.
+- **Weak states.** Three years ahead at 10%, Wyoming caught 0.32 times its
+  share (1 error in 28 flags) and Delaware 0.98; one year ahead the lowest
+  is North Dakota at 1.69.
+- **Against the workbook (FY2024 only).** The vote score the state
+  workbooks ship, rebuilt on f1109 and given the same flags per state:
+  precision 0.294 at 5% and 0.247 at 10%, against B's 0.309 and 0.272;
+  median state 3.24 and 2.74 times random, against 3.65 and 2.94. B is
+  ahead in 33 of 49 states at 5% and 36 at 10%; the workbook leads by
+  more than 0.5 in 10 states at 5% (Utah, Nebraska, Kentucky the most)
+  and 4 at 10%. Its votes rest on one mine seed.
+- **Package checks.** All 18 inputs rebuilt from the workbook's raw columns
+  match the frame for 99.92% of FY2022-24 cases; every state's top 10%
+  overlaps the frame-scored top 10% by at least 98.5%; Washington's FY2024
+  scores match `predict_cases.R` exactly.
+- **Missing columns.** A column blank for every case keeps a median 39-88%
+  of each state's top 10% for the ten mostly-zero columns, against 94-100%
+  when filled with 0. Income, rent, utilities, children, categorical
+  eligibility and months since certification keep 32-92% even filled.
+- **Levels.** The FNS FY2025 rate is a median 1.89 times the model's dollar
+  rate on FY2024 cases: 1.53 between the public file and FNS (larger where
+  the file shows fewer error cases), 1.20 between the model and the public
+  file (cause not found).
+- **Caveats.** The same tests chose B among eight candidates (§46), and
+  nothing here uses a state's own records.
+
+-> detailed record: modeling_findings_detailed.md section 51.
+
+## 52. Rule lists against the vote score on frame f1109, held out: which one does better in a state does not carry from FY2023 to FY2024; letting the rules a state includes vote comes within 0.07 of the lists on errors and leads both on error dollars at a 10% workload, and the workbooks adopt it (2026-11-12; counting corrected the same day)
+
+> **Takeaway (about our pipeline).** Held out on FY2024 with each state
+> reviewing 10% of its cases, the rule lists find 2.32 times as many errors
+> per reviewed case as random review and 2.57 times the error dollars; the
+> v2.8.0 vote score finds 2.22 and 2.69. Which of the two does better in a
+> given state does not carry from FY2023 to FY2024 (correlation of the
+> state gaps +0.14 to +0.17 at 10%, -0.04 to +0.01 at 5%). Letting the rules
+> a state includes vote, alongside the 300 national vote rules and with
+> each rule counted once, gives one ranking that at a 10% workload comes
+> within 0.07 of the rule lists on errors and finds 0.11-0.13 more error
+> dollars (times random) than the vote score in all three settings tested:
+> 2.33 and 2.81 times random on FY2024 and 2.25 and 2.73 on FY2023 (rules
+> mined on FY2017-19 and FY2022; lists 2.32 and 2.53, vote score 2.09 and
+> 2.60). At 5% it does not: it trails the rule lists on errors in every
+> setting and the vote score on dollars on FY2024 (2.54 and 3.14 against
+> 2.64 and 3.23). Letting the lists' buffer rules vote as well costs errors
+> in every setting (2.12-2.37 times random). The project lead adopted the
+> included-rules version for the workbooks on 2026-11-12. Figures corrected
+> the same day: the first version counted a list rule that is also a vote
+> rule twice.
+
+All figures are on kept cases (the §51 cases, without reconstruction
+artifacts), with every method given the same number of flags per state.
+"Times random" is errors per reviewed case over the state's error-case rate,
+or the share of error dollars caught over the workload. FY2024 columns use
+rules mined on FY2022-23; FY2023 columns use rules mined on FY2017-19 and
+FY2022.
+
+**Correction (2026-11-12).** The first version of this section, the v2.8.1
+CHANGELOG entry and release notes, and the results map counted a list rule
+that is also one of the 300 vote rules twice. The workbook counts it once,
+so the shipped workbooks were unaffected. A median of 37 of a state's 10%
+core rules are also vote rules with the FY2022-23 rules, and 67 with the
+FY2017-19 + FY2022 rules. Rescored with each rule counted once, the adopted row moved
+by 0.04 or less in every cell (at 10% on FY2024, 2.34 / 2.81 became 2.33 /
+2.81). The buffer row below still counts such rules twice; it was not
+adopted and was not rerun.
+
+| Times random (errors / dollars) | 10%, FY2024 | 10%, FY2023 | 5%, FY2024 | 5%, FY2023 |
+|---|---|---|---|---|
+| Rule lists | 2.32 / 2.57 | 2.32 / 2.53 | 2.55 / 2.88 | 2.56 / 2.87 |
+| Vote score (v2.8.0) | 2.22 / 2.69 | 2.09 / 2.60 | 2.64 / 3.23 | 2.39 / 3.03 |
+| Included rules vote (adopted) | 2.33 / 2.81 | 2.25 / 2.73 | 2.54 / 3.14 | 2.43 / 3.06 |
+| Included rules and the lists' buffer rules vote | 2.19 / 2.64 | 2.12 / 2.59 | 2.23 / 2.89 | 2.24 / 3.01 |
+| Model B (§51) | 2.44 / 3.07 | not run | 2.78 / 3.66 | not run |
+
+- **The lists on f1109.** The median state's precision is 0.277 at 5% and
+  0.264 at 10% on all FY2024 cases. The pile gate tags no rule on f1109.
+  Blended and national-only lists catch 1,105 and 1,109 errors at 10%.
+- **No year-to-year consistency by state.** Across 49 states, a state's
+  rules-minus-votes gap in FY2023 against its gap in FY2024 correlates
+  +0.14 to +0.17 at 10% (permutation p 0.11-0.17) and -0.04 to +0.01 at 5%;
+  the same method wins both years in 43-66% of states, against 49-57% if
+  the years were independent.
+- **Which list rules vote matters.** The included rules are the lists'
+  core rules, the ones a workbook ships with Include? = TRUE. With the
+  buffer rules voting too, errors fall to 2.12-2.37 times random, below the
+  rule lists in every cell. With the included rules only, at 10% errors
+  are within 0.07 of the rule lists and error dollars 0.11-0.13 above the
+  vote score in all three settings tested (the two above, and FY2024 with
+  the FY2017-19 + FY2022 rules: 2.28 and 2.80, against 2.33 and 2.57 for
+  the lists and 2.16 and 2.69 for the vote score).
+- **By state.** At 10% the adopted design comes within 2 errors of the
+  better of rules and votes in 33-39 of 49 states.
+- **In the workbook.** A list rule's Vote? cell follows its Include? cell;
+  "Start Here" now leads with the 5.2.b ranking's figures. Vermont's test
+  build passed every check.
+- **Caveats.** The vote table was not refit for the added voters (a refit
+  was tested afterward and not adopted, §53); the held-out included rules
+  skip the workbook's build-time rule filters; not tested three years
+  ahead; the design was chosen after the results were seen, with no pass
+  bar.
+
+-> detailed record: modeling_findings_detailed.md section 52.
+
+## 53. Pre-registered: refitting the vote table with the included rules voting moves error dollars by -0.02 to +0.03 times random and clears no bar; not adopted, the v2.8.1 table stays (2026-11-12)
+
+> **Takeaway (about our pipeline).** Since v2.8.1 a case's votes count the
+> state's included list rules as well as the 300 national vote rules, but
+> the table that turns votes into an error rate, and the size model, were
+> fit on national votes alone. Refitting both on the combined votes, each
+> rule counted once, did not find more error dollars. On kept cases, two
+> test years pooled and three mine seeds averaged, error dollars went from
+> 3.14 to 3.17 times random at a 5% workload (paired 95% interval for the
+> change -0.05 to +0.09) and from 2.73 to 2.71 at 10% (-0.03 to +0.01) with
+> the table fit on FY2022 and tested on FY2023-24; fit on FY2023 instead,
+> 3.12 to 3.12 and 2.76 to 2.76. The pre-set bar, a gain of at least +0.05
+> with the interval above zero at either workload, was not met in either
+> window, and the project lead decided not to ship the refit.
+
+The design was fixed before the run: rules from FY2017-19 mines at three
+seeds, each state's national 10% list and the 300 national vote rules from
+the same pool, and two windows, A (fit FY2022, test FY2023 and FY2024) and B
+(fit FY2023, test FY2022 and FY2024). The baseline in window A is the
+shipped v2.8.1 table on the same combined votes.
+
+| Window, workload | Error dollars, times random: shipped design to refit | Errors, times random | Rule lists alone, errors / dollars |
+|---|---|---|---|
+| A, 5% | 3.138 to 3.168 (+0.030; -0.049 to +0.091) | 2.474 to 2.499 | 2.470 / 2.781 |
+| A, 10% | 2.734 to 2.714 (-0.021; -0.029 to +0.012) | 2.269 to 2.276 | 2.299 / 2.524 |
+| B, 5% | 3.124 to 3.124 (+0.001; -0.082 to +0.097) | 2.450 to 2.481 | 2.461 / 2.749 |
+| B, 10% | 2.756 to 2.760 (+0.004; -0.028 to +0.021) | 2.273 to 2.293 | 2.299 / 2.527 |
+
+- **No state harmed, no state helped much.** No state's dollar recall
+  fell by more than 0.05 in any cell; states moving up and down were
+  about even (for example 19 up and 24 down in window A at 10%).
+- **California and Texas** gained nothing: at 10% in window A, 37.0 to
+  37.3 errors and $7,821 to $7,916 caught for California, 45.7 to 45.3 and
+  $8,002 to $7,865 for Texas (two test years, seeds averaged); at 5% both
+  lost dollars.
+- **The table barely moved.** One-person and 2-3 person error rates by vote
+  count changed by at most 1.1 points, because the list rules add almost
+  no votes to one-person cases. In households of 4+, the 0- and 1-vote
+  rates fell from 16.6% and 24.6% to 15.3% and 22.5% as list votes moved
+  cases out of the 0-vote group. Fitting on FY2023 instead of FY2022 moved
+  the table more than adding the list votes did.
+- **Against the other arms**, with each rule counted once, the shipped
+  design again leads the rule lists and the national votes alone on error
+  dollars at both workloads and trails the lists on errors by 0.03 at 10%.
+- **Caveats.** The intervals leave out fit-year and mining variance; FY2023
+  and FY2024 were looked at for this question before the bars were set, so
+  neither window is confirmatory; national lists without the workbook's
+  rule filters.
+
+-> detailed record: modeling_findings_detailed.md section 53.
+
+## 54. Other learners and changes to model B's structure, on B's three tests: none is distinguishable from B; a blend of xgboost and CatBoost is kept as a candidate, not adopted (2026-11-14)
+
+> **Takeaway (about our pipeline).** No other learner and no change to the
+> per-case model's structure found more error dollars than model B (§46,
+> §51) on its three held-out tests. On the national share of error dollars
+> caught, weighted as on the results map, B catches 18.1% at a 5% workload
+> and 29.5% at 10%. LightGBM (29.3% at 10%), CatBoost (30.1%), BART (30.0%;
+> 29.7% in a longer run), an EBM with pair terms (29.0%), TabNet (28.3%)
+> and a re-tuned xgboost (29.2%) are all within two standard errors of B;
+> an EBM with main effects only is behind (27.6%). Ratio inputs, an era
+> indicator and a size exponent, each chosen on held-back training years,
+> fit the test years better but left the share where it was (29.5%). A
+> blend of xgboost and CatBoost was the nearest to a gain (30.2% at 10%,
+> +0.7 points, standard error 0.5) and read "promising" on three further
+> years by a rule written beforehand, with no gain at 10% in FY2023 or
+> FY2024; it is kept as a documented candidate, not adopted. Standard
+> errors are about half a point, so a real gain of a few tenths cannot be
+> ruled out or confirmed on these data.
+
+Model B is xgboost. This entry asks whether a different learner, or a change
+to B's structure, ranks cases better. Every arm was fit on exactly the rows
+and inputs B used, on B's three tests (train FY2017-18, score FY2019; train
+FY2017-19, score FY2022; train FY2017-19 and FY2022-23, score FY2024), and
+scored with the reference evaluation dataset. Each state flags the top 5%
+or 10% of its own cases. The measure is the national share of error dollars
+caught, with each state weighted by its official error dollars as on the
+results map, and the three tests combined 0.2 / 0.4 / 0.4. Settings and
+structural changes were chosen on held-back training years (FY2018,
+FY2023), never on a test year. Differences are in points of share against
+B; the standard error comes from resampling test cases.
+
+| Arm | At 5% | Added from 5% to 10% | At 10% | Difference at 10% (SE) |
+|---|---|---|---|---|
+| Model B | 18.12 | 11.39 | 29.51 | |
+| B's recipe refit (harness check) | 18.28 | 11.19 | 29.46 | -0.05 (0.41) |
+| xgboost re-tuned on this frame | 18.12 | 11.12 | 29.24 | -0.27 (0.43) |
+| LightGBM | 17.77 | 11.55 | 29.32 | -0.19 (0.50) |
+| CatBoost | 17.80 | 12.25 | 30.05 | +0.54 (0.58) |
+| BART, short run | 17.53 | 12.44 | 29.97 | +0.46 (0.81) |
+| BART, long run with a tuned prior | 17.30 | 12.44 | 29.73 | +0.23 (0.79) |
+| EBM with pair terms | 16.99 | 12.01 | 29.00 | -0.50 (0.63) |
+| EBM, main effects only | 15.75 | 11.87 | 27.63 | -1.88 (0.80) |
+| TabNet | 16.76 | 11.55 | 28.31 | -1.19 (0.82) |
+| xgboost with ratio inputs, era indicator and size exponent | 18.22 | 11.26 | 29.47 | -0.03 (0.49) |
+| The same without the size exponent | 18.20 | 11.59 | 29.79 | +0.28 (0.48) |
+| CatBoost with the era indicator | 18.06 | 12.07 | 30.12 | +0.62 (0.59) |
+| Blend of xgboost and CatBoost | 18.26 | 11.97 | 30.22 | +0.72 (0.48) |
+
+The standard errors for LightGBM, the two EBMs and TabNet come from the
+first run's scorer, which understated the seed term; the corrected scorer
+raised the other first-run arms' standard errors by 7 to 21%.
+
+- **No learner is ahead of B.** None is 2 standard errors above B at 5%,
+  in the 5-10% band or at 10%. The additive EBM with main effects only is
+  behind at both workloads (1.9 points at 10%, 2.4 at 5%). TabPFN and Nori
+  were not run; both need a GPU.
+- **Better fit did not buy share.** Ratio inputs, an indicator for FY2022
+  and later, and scoring by P x size^1.153 were each promoted on held-back
+  years by a written rule. On the test years they lowered the model's
+  dollar deviance (z -3.2) and log loss (z -2.7), and the share at 10% was
+  B's (29.47 against 29.51).
+- **More seeds cannot settle gaps this small.** Over 90% of the variance of
+  a difference between two learners is which cases were sampled, not the
+  seed. On these three tests an observed difference clears two standard
+  errors at about 1.0 to 1.2 points, and a true gain has to be about 1.5
+  points to be detected four times in five.
+- **The blend has a reason behind it and a modest record.** The blend
+  averages the error probability and the error size from one xgboost fit
+  and one CatBoost fit. The two learners share 76 to 81% of the top-10%
+  list, where two xgboost bags share 92 to 96%, and they are about equally
+  accurate, so the average fits better than either. How the +0.72
+  splits depends on the size exponent: with it the xgboost changes alone
+  are -0.03 against B, without it +0.28. Against a matched average of two xgboost
+  fits, the blend was +0.8 points at 10% on the three tests (SE 0.45) and,
+  on three further years (FY2017 scored backward, FY2018 and FY2023 from
+  held-back predictions), +0.53 at 10% (SE 0.55) and +0.57 on the mean of
+  the shares at 5%, 7.5% and 10% (SE 0.32). The rule written before that
+  read (at least +0.25 at 10% and above zero on the mean share) reads
+  "promising"; it passes a learner with no gain about one time in four
+  at the planned standard error (0.42) and about three in ten at the
+  realised one (0.55). All six years combined, weighted by precision:
+  +0.65 at 10% (SE 0.32), +0.47 on the mean share (SE 0.19) and +0.12 at
+  5% (SE 0.31); +0.38 at 10% (SE 0.34) without the size exponent.
+- **Where the blend shows nothing.** At 10% the difference by year is +1.5,
+  +1.5 and -0.3 on FY2019, FY2022 and FY2024, and +2.2, +0.2 and -0.1 on
+  FY2017, FY2018 and FY2023. The two years with the most training data,
+  FY2023 and FY2024, show no gain at 10% (-0.20 together, SE 0.51). Both
+  are one-year-ahead tests. FY2022, the only test three years ahead, the
+  gap that matches deployment (§41), reads +1.53 at 10% (SE 0.85). The
+  reviewers expect a true gain of 0.2 to 0.5 points at 10% and none at 5%.
+- **State by state** (read afterwards, no rule written). B's median state
+  catches 17.5% of its error dollars at 5% and 29.3% at 10%. No learner
+  clearly raises the typical state, and the EBM lowers it. CatBoost, BART
+  and TabNet alone push 4 to 14 states down by more than 5 points per test
+  at 10%, against 0 to 5 for the xgboost arms and the blend. The blend's
+  mean paired state change at 10% is about +0.6 points on both sets of
+  years (+0.61, SE 0.35, against B on the tests; +0.69, SE 0.40, against a
+  refit of B's recipe on the further years, two of which chose the xgboost
+  changes inside the blend; those changes alone read -0.05 there). The
+  xgboost changes without the exponent had a median paired state change of
+  +0.82 points at 5% on the tests (+0.52 with the exponent) and +0.05 on
+  the further years, so that did not replicate.
+- **Caveats.** The three tests are the tests that chose B, and all six
+  years have now been read for the blend, so nothing more can be confirmed
+  until FY2025 data arrive. The blend was the best of several arms on the
+  tests, which flatters it. One frame (f1109).
+- **Decision.** The blend is kept as a documented candidate for others to
+  test (`methods/challenger_blend_candidate/`). Model B and the state
+  package are unchanged.
+
+-> detailed record: modeling_findings_detailed.md section 54.
