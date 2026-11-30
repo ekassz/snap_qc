@@ -44,7 +44,7 @@ import sys
 
 PKG = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, PKG)
-from research.methods.excel_rules_for_states.workbook_layout import (BLENDED_SHEET, DATA_SHEET, EXPORT_SHEET,  # noqa: E402
+from workbook_layout import (BLENDED_SHEET, DATA_SHEET, EXPORT_SHEET,  # noqa: E402
                              FLAGGED_SHEET, SHARE_SHEET, VIEWER_SHEET)
 
 BUILD_DIR = os.path.join(PKG, '.build')
@@ -212,7 +212,7 @@ def main():
     want_verify = '--no-verify' not in sys.argv
 
     if target == 'ALL':
-        import research.methods.excel_rules_for_states.states as STATE_REGISTRY
+        import states as STATE_REGISTRY
         todo = STATE_REGISTRY.all_abbrs()
         print(f'building {len(todo)} states: {" ".join(todo)}')
         failed = []

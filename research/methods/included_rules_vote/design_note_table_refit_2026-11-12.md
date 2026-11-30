@@ -91,7 +91,7 @@ merge them. These cells were counted with the double count; counting each rule o
    1e-9); its size model reproduces `scorer_W3.rds` on the recreated benefit (`raw_benefit_amount`, the
    evaluation basis of §52) and the shipped `size_coefs.csv` on the issued benefit (`rawben`, the workbook's
    basis), each to 1e-6. The two size models differ (lben 0.145 against 0.205); the curve is the same.
-2. Seed 117's national votes on FY2022 equal `methods/case_predictions/s46/out_f1109_wb/wb/votes_W2.rds`.
+2. Seed 117's national votes on FY2022 equal `research/methods/case_predictions/s46/out_f1109_wb/wb/votes_W2.rds`.
 3. Each state's 10% core list, walked on its FY2017-19 training cases, fills to the budget as the walk defines it
    (asserted by construction in the walk; the core and buffer shortfalls are reported).
 4. The three seeds' vote files and list files hold the same cases in the same order, and their kept flags agree.

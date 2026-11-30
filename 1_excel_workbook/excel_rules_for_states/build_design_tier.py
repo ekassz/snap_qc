@@ -27,11 +27,11 @@ import pandas as pd
 PKG = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(PKG))
 sys.path.insert(0, PKG)
-import research.methods.excel_rules_for_states.states as STATE_REGISTRY                       # noqa: E402
-from research.methods.excel_rules_for_states.build_measurement_tier import (DELIVERY_COLS, MIN_POOL_N, POOL_CSV,     # noqa: E402
+import states as STATE_REGISTRY                       # noqa: E402
+from build_measurement_tier import (DELIVERY_COLS, MIN_POOL_N, POOL_CSV,     # noqa: E402
                                     CHAR_CSV, conds_of, gates_pass)
-from research.methods.excel_rules_for_states.build_scored_tier import content_flags, frozen_score, FROZEN, RANK0    # noqa: E402
-from research.methods.excel_rules_for_states.rule_selection import cond_mask, smd_dead_zone   # noqa: E402
+from build_scored_tier import content_flags, frozen_score, FROZEN, RANK0    # noqa: E402
+from rule_selection import cond_mask, smd_dead_zone   # noqa: E402
 
 COMP = ['nat_change_in_circumstances', 'timing_after_certification',
         'uses_stale_cert', 'uses_earned', 'uses_shelter', 'uses_benmax']

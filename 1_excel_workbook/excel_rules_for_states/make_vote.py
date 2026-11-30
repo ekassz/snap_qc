@@ -51,9 +51,9 @@ from openpyxl.utils.cell import range_boundaries
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.worksheet.table import TableColumn, TableFormula
 
-from research.methods.excel_rules_for_states.live_formulas import pack_chunks, read_delivery_tab, rule_terms
-from research.methods.excel_rules_for_states.make_live import MERGED_VOTE, VOTE_BASE
-from research.methods.excel_rules_for_states.workbook_layout import BLENDED_SHEET, DATA_SHEET, FLAGGED_SHEET, SCREEN_SHEET, VOTE_SHEET, qref
+from live_formulas import pack_chunks, read_delivery_tab, rule_terms
+from make_live import MERGED_VOTE, VOTE_BASE
+from workbook_layout import BLENDED_SHEET, DATA_SHEET, FLAGGED_SHEET, SCREEN_SHEET, VOTE_SHEET, qref
 
 PKG = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(PKG, '..', '..'))

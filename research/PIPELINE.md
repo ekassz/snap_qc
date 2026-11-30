@@ -236,7 +236,7 @@ the overissuance share, and the timing (findings 29; the full sheet with interva
 alongside as `state_delivery_lists/rule_characterization.csv`).
 
 The lists also ship as a per-state Excel workbook
-(`methods/excel_rules_for_states/`, one `SNAP_flagging_rules_<ST>.xlsx` per state): the
+(`1_excel_workbook/excel_rules_for_states/`, one `SNAP_flagging_rules_<ST>.xlsx` per state): the
 state pastes its internal cases into the data tab, every figure recomputes, and rules are
 kept or dropped in a yellow Include? column; no Python or R runs on the state's side.
 

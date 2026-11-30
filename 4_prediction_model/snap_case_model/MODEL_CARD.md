@@ -21,7 +21,7 @@ For each case, from 18 inputs built from the case's own fields plus the state:
 - **Cases.** 237,557 public SNAP QC cases: FY2017-19 and FY2022-24, 48 states and the District of Columbia (frame f1109, sha256 08e0e825).
 - **Values.** The inputs are reconstructed pre-review values, meaning the values as they stood before the QC review corrected them.
 - **Outcome.** The outcome is QC's error amount over the year's tolerance.
-- **Where it was built.** In the snap_qc repository, by `methods/case_predictions/s46/s46_deploy_f1109.R` (commit 8b8d99f).
+- **Where it was built.** In the snap_qc repository, by `research/methods/case_predictions/s46/s46_deploy_f1109.R` (commit 8b8d99f).
 
 ## The 18 inputs
 
@@ -61,11 +61,11 @@ Each test reran the same fitting procedure on earlier years only, re-choosing th
   - FY2022: Wyoming, at 0.32 times random (1 error among 28 flags), and Delaware, at 0.98 times random (13 flags).
 - **Against the workbook.** On the FY2024 test, the vote score in the state Excel workbooks was rebuilt on the same frame and given the same number of flags per state. At each state's top 10% of cases it caught 26.9% of error dollars, against the model's 30.7% (16.2% against 18.3% at the top 5%). The model did better in 36 of 49 states at 10% and 33 at 5%. On precision the two are closer: at the top 5%, 30.9% of the model's flags had an error, against 29.4% of the vote score's (627 against 595 errors in 2,027 flags). The model did better in 24 states, tied in 9, and did worse in 16. The FY2019 and FY2022 tests were not run for the vote score.
 - **Optimism.** The same three tests chose this model from eight candidates (findings §46), so the figures carry some optimism. §46 reports a leave-one-test-out check.
-- **Sources.** Snap_qc repo: `methods/case_predictions/s46/out_f1109_eval/B_f1109_summary_5_10pct.csv` and `B_f1109_by_state_5_10pct.csv`; for the vote score, `methods/case_predictions/s46/out_f1109_wb/WB_f1109_by_state_5_10pct.csv`. The results are logged in findings §51; the method is in §46 and §48.
+- **Sources.** Snap_qc repo: `research/methods/case_predictions/s46/out_f1109_eval/B_f1109_summary_5_10pct.csv` and `B_f1109_by_state_5_10pct.csv`; for the vote score, `research/methods/case_predictions/s46/out_f1109_wb/WB_f1109_by_state_5_10pct.csv`. The results are logged in findings §51; the method is in §46 and §48.
 
 ## Checks of this package
 
-Run in the repo by `methods/case_predictions/validate_case_model_package.R`; outputs are in `methods/case_predictions/case_model_validation/`.
+Run in the repo by `research/methods/case_predictions/validate_case_model_package.R`; outputs are in `research/methods/case_predictions/case_model_validation/`.
 
 - **Model file.** `model/snap_case_model.rds` holds the deploy bundle's twenty fitted models byte for byte.
 - **Feature build.** Built from the input columns, the 18 inputs match the training frame's for 99.92% of FY2022-24 cases and 99.77% of FY2017-19 cases. The differences are all in the two benefit ratios. They are cases where the frame's reconstruction recomputes the benefit in ways the input columns do not carry.
@@ -80,7 +80,7 @@ Run in the repo by `methods/case_predictions/validate_case_model_package.R`; out
   - **Public file against published rate.** The FNS rate was a median 1.53 times the error dollars the public file shows for the same cases (0.96 to 3.17). The gap was larger in states whose public files show a smaller share of their error cases (Spearman -0.34 across 49 states, against the FY2022-24 share visible). If the missing error cases were the same average size as the visible ones, the missing cases alone would give a median of 1.37. The FNS rate is also for FY2025 and weighted by the QC sample design; those differences are not separated here.
   - **Model against public file.** The public file shows a median 1.20 times the error dollars the model predicts (0.74 to 1.83), on a year the model was trained on. The cause has not been found.
 
-  Use the ranking. Source: `methods/case_predictions/rate_gap_fy2024.R`, output in `case_model_validation/rate_gap_fy2024.csv`.
+  Use the ranking. Source: `research/methods/case_predictions/rate_gap_fy2024.R`, output in `case_model_validation/rate_gap_fy2024.csv`.
 - **Years covered.** The lookup tables run through FY2027. Later years, and FY2020-21 (not in training), are flagged in the run summary.
 - **Dollars are in FY2024 dollars.**
 - **Blank inputs.** The model saw almost no blank inputs in training. README.md, under "What you need", gives the measured effect of a column a state does not record.

@@ -24,8 +24,8 @@ import sys
 
 import pandas as pd
 
-import research.methods.excel_rules_for_states.states as STATE_REGISTRY
-import research.methods.excel_rules_for_states.tuning as tuning
+import states as STATE_REGISTRY
+import tuning as tuning
 
 PKG = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(PKG)

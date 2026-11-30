@@ -18,12 +18,12 @@
 # state's list rules that flag each case solely to help with interpreting the results.
 #
 # Usage (from the repo root):
-#   PC_STATE=Washington [PC_INPUT=cases.csv] [PC_YEARS=2024] Rscript methods/case_predictions/predict_cases.R
+#   PC_STATE=Washington [PC_INPUT=cases.csv] [PC_YEARS=2024] Rscript research/methods/case_predictions/predict_cases.R
 #     PC_INPUT: the state's cases, one row per case, with the 18 input columns, rawben or raw_benefit_amount,
 #               and optionally CASE_ID, cert_HH_size_FS_n and count_divisible_by_100 (the list rules need all
 #               19 miner features to name the rules that flag a case). Without it, the state's frame rows for PC_YEARS
 #               are scored (in-sample: a demonstration only). Writes predictions_<State>.csv.
-#   PC_MODE=check Rscript methods/case_predictions/predict_cases.R
+#   PC_MODE=check Rscript research/methods/case_predictions/predict_cases.R
 #     scores every state's FY2024 frame rows and checks P and the model's dollar rate against the levels the
 #     deploy step computed inside the bundle; a mismatch stops the script.
 #   PC_BUNDLE (default s46/out_f1109/deploy_B_bundle.rds); SNAP_LIST_DIR (default state_delivery_lists).
@@ -31,7 +31,7 @@
 source("methods/v270_seed_replicates/common.R")   # FRAMES, VOCAB19, prep_features, hh_group_of, flags_for_rules, stamp
 suppressMessages(library(xgboost))
 MODE <- Sys.getenv("PC_MODE", "predict"); stopifnot(MODE %in% c("predict", "check"))
-OUT <- "methods/case_predictions"
+OUT <- "research/methods/case_predictions"
 BUNDLE <- Sys.getenv("PC_BUNDLE", file.path(OUT, "s46/out_f1109/deploy_B_bundle.rds"))
 LIST_DIR <- Sys.getenv("SNAP_LIST_DIR", "state_delivery_lists")
 b <- readRDS(BUNDLE)

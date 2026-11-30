@@ -1,13 +1,13 @@
 # §46 selection study, Amendment 1 (modeling_findings_detailed.md, approved 2026-11-01).
 # Shared library: data, windows, learners, stage-1 criteria and the stage-2 reading.
-# Nothing here writes to state_delivery_lists/. Outputs go to methods/case_predictions/s46/out[_smoke]/.
+# Nothing here writes to state_delivery_lists/. Outputs go to research/methods/case_predictions/s46/out[_smoke]/.
 ROOT <- "C:/Users/ericg/snap_qc_v27"
 Sys.setenv(SR_ROOT = ROOT, SR_WINDOW = "fy2024")
 source(file.path(ROOT, "methods/v270_seed_replicates/common.R"))   # VOCAB19, prep_features, income_pile_rows; setwd(ROOT)
 suppressMessages({ library(xgboost); library(ranger); library(digest) })
 
 SMOKE <- identical(Sys.getenv("S46_SMOKE"), "1")
-OUT <- file.path(ROOT, "methods/case_predictions/s46", if (SMOKE) "out_smoke" else "out")
+OUT <- file.path(ROOT, "research/methods/case_predictions/s46", if (SMOKE) "out_smoke" else "out")
 dir.create(file.path(OUT, "cache"), showWarnings = FALSE, recursive = TRUE)
 NTH <- as.integer(Sys.getenv("S46_THREADS", "16"))
 logf <- file.path(OUT, "s46_log.txt")

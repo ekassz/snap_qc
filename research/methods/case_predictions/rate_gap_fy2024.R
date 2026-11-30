@@ -3,9 +3,9 @@
 # error dollars vs the model's predicted dollars, on each state's FY2024 cases, and relates the
 # gap to the share of error cases each state's public file shows (methods/state_error_accounting/).
 # Run from the repo root on the f1109 frame. Writes case_model_validation/rate_gap_fy2024.csv.
-#   Rscript methods/case_predictions/rate_gap_fy2024.R
+#   Rscript research/methods/case_predictions/rate_gap_fy2024.R
 CPI_LAST <- 1.058   # the bundle's size predictions are in FY2026 dollars; / CPI_LAST puts them in FY2024 dollars
-lv <- readRDS("methods/case_predictions/s46/out_f1109/deploy_B_bundle.rds")$levels
+lv <- readRDS("research/methods/case_predictions/s46/out_f1109/deploy_B_bundle.rds")$levels
 a <- readRDS("additional_data/reg_model_data.rds"); stopifnot(nrow(a) == 237557L)
 a <- a[as.character(a$year) == "2024", ]
 y <- !is.na(a$over_threshold) & a$over_threshold != 0
@@ -27,4 +27,4 @@ cat("visible / model:", q(m$visible_over_model), "\n")
 cat(sprintf("Spearman, FNS/model vs share of error cases visible (FY2022-24): %.2f\n",
             cor(m$fns_over_model, m$pct_visible, method = "spearman")))
 cat(sprintf("median 100 / share visible: %.2f\n", median(100 / m$pct_visible)))
-write.csv(m, "methods/case_predictions/case_model_validation/rate_gap_fy2024.csv", row.names = FALSE)
+write.csv(m, "research/methods/case_predictions/case_model_validation/rate_gap_fy2024.csv", row.names = FALSE)

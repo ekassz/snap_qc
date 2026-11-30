@@ -9,7 +9,7 @@
 #                          benefit before the cap is below it
 #   drop_income_pile       a reconstructed income pile (income_pile_rows() in rule_mining_helpers.R)
 #   drop_prior_year_tables the case was rebuilt from prior-year tables (correctednotes)
-# This is keep_of(filter = "gap") in methods/case_predictions/s46/s46_lib.R, the rule behind findings §46-§52 and the
+# This is keep_of(filter = "gap") in research/methods/case_predictions/s46/s46_lib.R, the rule behind findings §46-§52 and the
 # results map. check_eval_benchmark.R confirms that the file reproduces the published tables.
 #
 # Run from the repository root:

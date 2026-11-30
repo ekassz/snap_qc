@@ -26,10 +26,10 @@ import openpyxl
 from openpyxl.utils import get_column_letter as CL
 from openpyxl.utils import column_index_from_string
 
-from research.methods.excel_rules_for_states.workbook_layout import DATA_SHEET, BLENDED_SHEET, qref
+from workbook_layout import DATA_SHEET, BLENDED_SHEET, qref
 # the rule-to-formula translation is shared with make_input_workbook's
 # Step 5/6 tabs (extracted 2026-08-18)
-from research.methods.excel_rules_for_states.live_formulas import (countifs, make_table, pack_chunks,
+from live_formulas import (countifs, make_table, pack_chunks,
                            read_delivery_tab, rule_terms, selection_refs)
 
 TABLE = 'CaseData'            # table object name; the sheet keeps its name

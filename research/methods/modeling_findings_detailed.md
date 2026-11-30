@@ -3956,7 +3956,7 @@ pre-registered bar (median >= -0.005, mean >= -0.01, zero harmed, both
 budgets, both metrics; preference 0.05 over 0.02) is cleared by BOTH
 arms; per the stated preference the 5% FLOOR SHIPPED, implemented in the
 workbook delivery transform
-(methods/excel_rules_for_states/rule_selection.py, narrow_interval(), the
+(1_excel_workbook/excel_rules_for_states/rule_selection.py, narrow_interval(), the
 section-40 rel-width definition verbatim, dollar variables only,
 ratio-boundary intervals exempt), with buffer refill at unchanged capacity
 targets. Positive means are one-era observations per the pre-registration,
@@ -4770,7 +4770,7 @@ frame); their outputs are not saved in the repo.
 > run is recorded as a dated amendment.
 
 **Question.** For a state that deploys a model rather than a workbook (option
-D, `methods/case_predictions/predict_cases.R`), do per-case models pick better
+D, `research/methods/case_predictions/predict_cases.R`), do per-case models pick better
 FY2024 cases than the blended rule lists, at the same review budget in each
 state? Within the models: what do a state term, each state's own trees,
 separate over- and underpayment models with FNS-set priors, and stacking add?
@@ -4995,7 +4995,7 @@ parentheses.
     gets no trees.
   - The tree count per state is reported.
 - **Reference, not eligible.** Today's option-D model
-  (`methods/case_predictions/predict_cases.R`), fit the same way in each test.
+  (`research/methods/case_predictions/predict_cases.R`), fit the same way in each test.
 
 **Tests (windows).** Each test fits on earlier years only. The last training
 year, or cross-validation within the training years, judges the settings.
@@ -5132,7 +5132,7 @@ year, or cross-validation within the training years, judges the settings.
 
 **Run plan.**
 - **Where outputs go.** Nothing writes to `state_delivery_lists/`, the
-  CHANGELOG or the version. Outputs go to `methods/case_predictions/s46/` on
+  CHANGELOG or the version. Outputs go to `research/methods/case_predictions/s46/` on
   staging.
 - **Order.**
   1. **Smoke test.** FY2017 → FY2018, one seed.
@@ -5178,7 +5178,7 @@ choices, the tuning method and the stage-1 settings before stage 2 began.
 - Run 1: choices 2 min, B tuning both ways 49 min, method scoring 11 min,
   stage 1 for all candidates 2 h 4 min, fits A, B, G, C 54 min, scoring 2 min.
 - Run 2: fits GC, E, D, F 1 h 37 min, scoring with the bootstrap 3.5 min.
-- Outputs: `methods/case_predictions/s46/out/` (`s46_window_scores.csv`,
+- Outputs: `research/methods/case_predictions/s46/out/` (`s46_window_scores.csv`,
   `s46_selection.csv`, `s46_lowo.csv`, `s46_log.txt`).
 
 **Choices on B (stage 1, training years only).**
@@ -5373,7 +5373,7 @@ frozen code on the same rows (`out/s46_reference.csv`).
   - scoring with the bootstrap.
   The P tunings do not use `lben` and should come out the same. They are rerun
   anyway so that the run stands on its own.
-- **Output.** `methods/case_predictions/s46/out_a2/`. The Amendment-1 outputs
+- **Output.** `research/methods/case_predictions/s46/out_a2/`. The Amendment-1 outputs
   in `out/` are not touched.
 - **Selection and deploy.** Amendment 1's selection rule picks again. If it
   picks B, B's deploy fit (`s46_post.R deploy`) is rerun into `out_a2/`. If it
@@ -5658,7 +5658,7 @@ selection: nothing is chosen from it, and the deploy bundle is not refit here.
 - **Comparison.** B on f1030 (`out_a2`), recomputed with the same code so the
   5% figures are like for like. Differences between frames mix the data change
   with refitting noise; the seed variance of L is reported beside them.
-- **Output.** `methods/case_predictions/s46/out_f1104/`. Staging only; not
+- **Output.** `research/methods/case_predictions/s46/out_f1104/`. Staging only; not
   committed.
 
 ### Results (run 2026-11-06): B on f1104 at a 5% workload is within 2% of f1030 on the newer tests; test 1 is 4.7% lower
@@ -5916,7 +5916,7 @@ in the per-case model (§46 candidate B) would need its own pre-registration.
 > record changes the ranking far less filled with 0 than left blank.
 
 **Why this entry.** The state model package
-(`methods/case_predictions/snap_case_model/`, commit 8b39309) ships B's deploy
+(`research/methods/case_predictions/snap_case_model/`, commit 8b39309) ships B's deploy
 bundle refit on f1109. Its guide and model card quote held-out figures from a
 run on 2026-11-10 that no section recorded. This entry records that run, the
 deploy refit, the package's checks, and two measurements made for the guide.
@@ -5937,9 +5937,9 @@ It is descriptive: nothing was chosen from these numbers.
   divided by the workload, so 1.0 is what random review would catch.
 
 **Design (the §48 rerun with only the frame changed).** Driver
-`methods/case_predictions/s46/s46_f1109.R` (setup, fit, score) and
+`research/methods/case_predictions/s46/s46_f1109.R` (setup, fit, score) and
 `s46_f1109_states.R` (by state, 5% and 10%); outputs in
-`methods/case_predictions/s46/out_f1109_eval/`; code, ledger and both frames
+`research/methods/case_predictions/s46/out_f1109_eval/`; code, ledger and both frames
 hashed in `manifest_f1109.txt` (2026-11-10 10:42) before scoring.
 - **Model.** B as frozen in §46 Amendment 2. Each test's stage-1 settings,
   training-year choice and percentile choice are copied from `out_a2`; nothing
@@ -6051,7 +6051,7 @@ scored it on test 3 only:
 - **Limits.** WB's votes rest on one mine seed, so its seed-to-seed spread is
   not measured here. Tests 1 and 2 were not scored for WB on f1109. The
   comparison was run after B was chosen and decided nothing.
-- **Artifacts.** `methods/case_predictions/s46/wb_ref_f1109.R` (votes, curve,
+- **Artifacts.** `research/methods/case_predictions/s46/wb_ref_f1109.R` (votes, curve,
   size model and WB's expected dollars; `wb_ref.R` with the frame set to
   f1109, the vote cap, and test 3 only), `s46_f1109_wb_states.R` (by state
   and national figures) and the runner `run_wb_f1109.cmd`. Outputs in
@@ -6064,7 +6064,7 @@ scored it on test 3 only:
 
 ### The deploy refit on f1109
 
-`methods/case_predictions/s46/s46_deploy_f1109.R` runs `s46_post.R`'s deploy
+`research/methods/case_predictions/s46/s46_deploy_f1109.R` runs `s46_post.R`'s deploy
 step with only the frame changed: `s46/out_f1109/deploy_B_bundle.rds` (sha256
 cf317959, built 2026-11-10 from staging commit 8b8d99f; committed in
 4c51de0). Settings were re-chosen with FY2024 held back (197,060 fitting
@@ -6078,8 +6078,8 @@ frozen settings.
 
 ### The state package's checks
 
-`methods/case_predictions/validate_case_model_package.R`; log and CSVs in
-`methods/case_predictions/case_model_validation/`. The package (built by
+`research/methods/case_predictions/validate_case_model_package.R`; log and CSVs in
+`research/methods/case_predictions/case_model_validation/`. The package (built by
 `make_case_model_package.R`) rebuilds the 18 inputs from the 21 raw columns
 of the workbook's Step 2 with an R port of the workbook's feature code.
 - **Model file.** The package's model (`snap_case_model.rds`, sha256 08591382)
@@ -6139,7 +6139,7 @@ size model's starting value, which is why blanking it changes nothing here.
 
 ### The gap between published error rates and the model's dollar rate
 
-`methods/case_predictions/rate_gap_fy2024.R` (output
+`research/methods/case_predictions/rate_gap_fy2024.R` (output
 `case_model_validation/rate_gap_fy2024.csv`), on each state's FY2024 cases, a
 year the model was trained on, with every amount in FY2024 dollars:
 - FNS FY2025 payment error rate / the model's dollar error rate (sum of P x

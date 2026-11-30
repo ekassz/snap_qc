@@ -33,7 +33,7 @@ import pandas as pd
 PKG = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(PKG))
 sys.path.insert(0, PKG)
-import research.methods.excel_rules_for_states.states as STATE_REGISTRY                     # noqa: E402
+import states as STATE_REGISTRY                     # noqa: E402
 CHAR_CSV = os.path.join(REPO, 'methods', 'v250_candidate_lists_utilsua',
                         'rule_characterization_v250.csv')
 

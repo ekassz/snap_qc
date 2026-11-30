@@ -3927,7 +3927,7 @@ pre-registered bar (median >= -0.005, mean >= -0.01, zero harmed, both
 budgets, both metrics; preference 0.05 over 0.02) is cleared by BOTH
 arms; per the stated preference the 5% FLOOR SHIPPED, implemented in the
 workbook delivery transform
-(methods/excel_rules_for_states/rule_selection.py, narrow_interval(), the
+(1_excel_workbook/excel_rules_for_states/rule_selection.py, narrow_interval(), the
 section-40 rel-width definition verbatim, dollar variables only,
 ratio-boundary intervals exempt), with buffer refill at unchanged capacity
 targets. Positive means are one-era observations per the pre-registration,

@@ -28,7 +28,7 @@ resolve_state <- function(state, known) {
 
 # What to do when a state does not record a column, as measured on FY2024 public QC cases in all
 # 49 states: the overlap of each state's top 10% with its full-input ranking when one column is
-# blanked, or filled with 0 (snap_qc repo, methods/case_predictions/case_model_validation/column_effects_fy2024.csv). The model saw almost no blanks in training (under 0.1% of cases
+# blanked, or filled with 0 (snap_qc repo, research/methods/case_predictions/case_model_validation/column_effects_fy2024.csv). The model saw almost no blanks in training (under 0.1% of cases
 # for any input), so a column left blank throughout distorts the scores (median overlap 0.39-0.88).
 # For these columns most cases are 0 anyway, and filling 0 keeps the median overlap at 0.94-1.00:
 ZERO_IF_NOT_RECORDED <- c("NUM_ELDERLY", "NUM_DISABLED", "NUM_ABAWD", "MARRIED_FLAG", "EXPEDITED", "HOMELESS_FLAG",

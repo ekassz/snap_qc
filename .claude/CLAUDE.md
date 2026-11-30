@@ -63,18 +63,18 @@ generate -> canonicalize -> dedup -> evaluate -> sweep / shortlist
 |---|---|
 | `rule_mining_helpers.R` + `methods/test_rule_mining_helpers.R` | shared pipeline + regression test |
 | `INCL_find_inclusion_rules_by_hh_size_v2.R` | inclusion rules per mining frame (4 typed + pooled any_error) x stratum -> `inclusion_rules_by_hh_size_v2/` |
-| `EXCL_find_exclusion_rules_by_hh_size_v2.R` | exclusion rules (clean-rate LCB; workload cut vs dollar retention) -> `exclusion_rules_by_hh_size_v2/` |
+| `3_exclusion_rules/EXCL_find_exclusion_rules_by_hh_size_v2.R` | exclusion rules (clean-rate LCB; workload cut vs dollar retention) -> `exclusion_rules_by_hh_size_v2/` |
 | `INCL_build_blended_delivery_list_v2.R` (+ `runners/run_blended_delivery_batch.R`) | the deployment deliverable: blended frozen list per state -> `state_delivery_lists/` (NB its `POOL_CACHE` dir holds STALE pre-v2.5 pools; the current pool artifact is `state_delivery_lists/national_rule_pool_2022_2024_v270.rds`; the v2.5.0 one is at `archive/national_rule_pool_2022_2024_v250.rds`) |
-| `INCL_mine_internal_and_optionally_blend_with_national_v2.R` | issue-#14 mechanics (added 2026-08-18): mines a state's INTERNAL case file with the shipped recipe and blends with the published national pool artifact; no public frame needed; validity judged only by the state's held-out internal period |
+| `2_blend_with_national/INCL_mine_internal_and_optionally_blend_with_national_v2.R` | issue-#14 mechanics (added 2026-08-18): mines a state's INTERNAL case file with the shipped recipe and blends with the published national pool artifact; no public frame needed; validity judged only by the state's held-out internal period |
 | `state_threshold_gridsearch_v2.R` | per-state threshold tuning + holdout test + national-as-is benchmark (superseded fallback; committed outputs archived in `archive/state_rules_v2/`) |
 | `methods/tune_engine_params_v2.R`, `methods/tune_followup_subsample_lcbz_v2.R` | hyperparameter + LCB_Z sweeps -> `methods/parameter_tuning_v2/` |
 | `methods/compare_engines_v2.R`, `methods/compare_engine_combos_v2.R` | engine studies -> `methods/compare_engines_v2/` |
 | `methods/compare_anyerror_vs_typed_frames_v2.R` | typed vs pooled-target mining -> `methods/compare_anyerror_vs_typed_v2/` |
 | `methods/compare_hh_strata_v2.R` | stratification schemes -> `methods/compare_hh_strata_v2/` |
 | `methods/check_esap_coverage_v2.R` | elderly/disabled coverage parity check |
-| `visualize_state_regression_trees_predicting_dollar_amounts.R` | exploration, NOT rule mining: one `rpart` tree on `total_error_amount` per state -> `state_income_error_trees_any_timeper/` |
+| `visualize_state_regression_trees_predicting_dollar_amounts.R` | exploration, NOT rule mining: one `rpart` tree on `total_error_amount` per state -> `5_regression_trees/output/5_regression_trees/output/state_income_error_trees_any_timeper/` |
 | `visualize_national_regression_trees_by_type_of_error.R` | exploration, NOT rule mining: one `rpart` tree on `total_error_amount` per error type -> `income_error_trees/` |
-| `tree_visualization_helpers/` | the two scripts above: fitting + split/error-capture metrics (`regression_tree_functions.R`) and the `rpart.plot` wrappers (`regression_tree_plots_simplified.R`) |
+| `5_regression_trees/helpers/5_regression_trees/helpers/tree_visualization_helpers/` | the two scripts above: fitting + split/error-capture metrics (`regression_tree_functions.R`) and the `rpart.plot` wrappers (`regression_tree_plots_simplified.R`) |
 
 Long-running scripts checkpoint mined vocabularies to `.rds` and support `RESUME_FROM_CHECKPOINT` (pre-set it in a runner before `source()`). Comparison outputs from superseded configurations are kept in suffixed/archived copies (e.g., `run1_*` subfolders) — don't delete them.
 

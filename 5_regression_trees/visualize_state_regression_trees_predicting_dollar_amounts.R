@@ -2,8 +2,8 @@ library(dplyr)
 library(rpart)
 library(rpart.plot)
 
-source("tree_visualization_helpers/regression_tree_plots_simplified.R")
-source("tree_visualization_helpers/regression_tree_functions.R")
+source("5_regression_trees/helpers/tree_visualization_helpers/regression_tree_plots_simplified.R")
+source("5_regression_trees/helpers/tree_visualization_helpers/regression_tree_functions.R")
 
 reg_model_data <- readRDS("reg_model_data.rds")
 states <- unique(reg_model_data$state)
@@ -46,7 +46,7 @@ setdiff(features, names(reg_model_data))
 tree_results <- list()
 tree_models <- list()
 #this overrides the full state list assigned above; the committed PNG/PDF set in
-#state_income_error_trees_any_timeper/ was built with all states, i.e. by
+#5_regression_trees/output/state_income_error_trees_any_timeper/ was built with all states, i.e. by
 #deleting this line or setting states <- unique(reg_model_data$state)
 states = c("Washington")
 
@@ -139,8 +139,8 @@ for (state in states) {
   tree_results[[state]] <- results
   
   # Plot tree
-  plot_path <- paste0("state_income_error_trees_any_timeper/using_uncapped_ben_rel_max/", state, "_reg_2017_2024_income_errors.png")
-  dir.create("state_income_error_trees_any_timeper/using_uncapped_ben_rel_max/", showWarnings = FALSE, recursive = TRUE)
+  plot_path <- paste0("5_regression_trees/output/state_income_error_trees_any_timeper/using_uncapped_ben_rel_max/", state, "_reg_2017_2024_income_errors.png")
+  dir.create("5_regression_trees/output/state_income_error_trees_any_timeper/using_uncapped_ben_rel_max/", showWarnings = FALSE, recursive = TRUE)
   
   plot_pooled_tree(
     tree_model    = tree_model,

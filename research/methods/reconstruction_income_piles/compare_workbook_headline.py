@@ -3,7 +3,7 @@ state's workbook headline (all shipped rules combined, on the state's
 FY2022-24 demo cases) before and after the gate. Merge to main when at least
 45 states lose no more than 3 percentage points of precision.
 
-Old figures: methods/excel_rules_for_states/.build/pre_pilegate_2026-10-07/
+Old figures: 1_excel_workbook/excel_rules_for_states/.build/pre_pilegate_2026-10-07/
 headline_old.csv (static union of the v2.7.0 workbooks as published,
 recorded before the rebuild). New figures: the same static union
 (make_state.static_union) on the rebuilt plain builds. Writes

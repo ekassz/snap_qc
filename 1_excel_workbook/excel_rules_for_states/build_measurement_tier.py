@@ -31,8 +31,8 @@ import pandas as pd
 PKG = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(PKG))
 sys.path.insert(0, PKG)
-import research.methods.excel_rules_for_states.states as STATE_REGISTRY                       # noqa: E402
-from research.methods.excel_rules_for_states.rule_selection import (COND_PAT, DROP_VARS, STRIP_VAR, cond_mask,   # noqa: E402
+import states as STATE_REGISTRY                       # noqa: E402
+from rule_selection import (COND_PAT, DROP_VARS, STRIP_VAR, cond_mask,   # noqa: E402
                             low_dollar_band, narrow_interval,
                             ratio_span_too_small, smd_dead_zone)
 

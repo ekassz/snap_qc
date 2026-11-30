@@ -1,7 +1,7 @@
 # Checks additional_data/eval_benchmark_f1109.rds against the scoring it replaces (2026-11-12). Stops unless:
 #   1. on each s46 test year (FY2019, FY2022, FY2024), the benchmark's state, error, error dollars and kept flag equal
 #      the s46 scoring rows (keep_of(filter = "gap")) case by case;
-#   2. score_ranking() on model B's stored scores reproduces methods/case_predictions/s46/out_f1109_eval/
+#   2. score_ranking() on model B's stored scores reproduces research/methods/case_predictions/s46/out_f1109_eval/
 #      B_f1109_by_state_5_10pct.csv (findings §51) for all three years, every state, 5% and 10%;
 #   3. score_ranking() on the workbook vote score reproduces out_f1109_wb/WB_f1109_by_state_5_10pct.csv (FY2024);
 #   4. on FY2022-24, the kept flag, error and error dollars equal those of the rule-list runs (the gate script's
@@ -13,7 +13,7 @@ source(file.path(REPO, "methods/eval_benchmark/score_ranking.R"))
 bench <- read_benchmark(file.path(REPO, "additional_data/eval_benchmark_f1109.rds"))
 stopifnot(startsWith(attr(bench, "frame_sha256"), "08e0e825"), nrow(bench) == 237557L)
 
-here <- file.path(REPO, "methods/case_predictions/s46")
+here <- file.path(REPO, "research/methods/case_predictions/s46")
 Sys.setenv(S46_OUT = "out_f1109_eval")
 source(file.path(here, "s46_lib.R")); source(file.path(here, "s46_models.R"))   # sets the working directory to ROOT
 for (e in parse(file.path(here, "s46_run.R")))

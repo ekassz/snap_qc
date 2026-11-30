@@ -5,8 +5,8 @@ library(rpart)
 library(rpart.plot)
 library(dplyr)
 
-source("tree_visualization_helpers/regression_tree_plots_simplified.R")
-source("tree_visualization_helpers/regression_tree_functions.R")
+source("5_regression_trees/helpers/tree_visualization_helpers/regression_tree_plots_simplified.R")
+source("5_regression_trees/helpers/tree_visualization_helpers/regression_tree_functions.R")
 
 income_and_clean_data <- reg_model_data %>%
   filter(year %in% c("2022","2023","2024")) %>%

@@ -25,7 +25,7 @@ import zipfile
 from openpyxl.utils import get_column_letter as CL
 from openpyxl.utils.cell import range_boundaries
 
-from research.methods.excel_rules_for_states.workbook_layout import DATA_SHEET
+from workbook_layout import DATA_SHEET
 
 CELL = re.compile(r'<c r="([A-Z]+)(\d+)"([^>]*)><f>([^<]*)</f>')
 # the tags that follow <ignoredErrors> in a worksheet (ECMA-376 order)

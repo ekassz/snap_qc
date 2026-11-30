@@ -52,13 +52,13 @@ from openpyxl.styles import Alignment, PatternFill, Font
 from openpyxl.utils import get_column_letter as CL
 from openpyxl.worksheet.datavalidation import DataValidation
 
-import research.methods.excel_rules_for_states.states as STATE_REGISTRY
-from research.methods.excel_rules_for_states.rule_selection import CHECK_VAR
-from research.methods.excel_rules_for_states.workbook_layout import VOTE_SHEET, VOTE_RULES_BUILD
-from research.methods.excel_rules_for_states.workbook_layout import (DATA_SHEET, BLENDED_SHEET, DICT_SHEET,
+import states as STATE_REGISTRY
+from rule_selection import CHECK_VAR
+from workbook_layout import VOTE_SHEET, VOTE_RULES_BUILD
+from workbook_layout import (DATA_SHEET, BLENDED_SHEET, DICT_SHEET,
                              EXPORT_SHEET, SCREEN_SHEET, FLAGGED_SHEET, PRIORITY_SHEET,
                              SHARE_SHEET, VIEWER_SHEET, RAW_COLS, qref)
-from research.methods.excel_rules_for_states.live_formulas import (countifs, make_table, read_delivery_tab,
+from live_formulas import (countifs, make_table, read_delivery_tab,
                            rule_term, selection_refs)
 
 TABLE = 'CaseData'
@@ -582,7 +582,7 @@ def background_tab(wb, state_name, note=None):
          'and filled to a 10% review budget (i.e., enough rules to cover reviewing up '
          'to 10% of cases per year). Documentation can be found at the sources below:')
     link('The pipeline that builds these workbooks (GitHub)',
-         f'{GITHUB}/tree/main/methods/excel_rules_for_states')
+         f'{GITHUB}/tree/main/1_excel_workbook/excel_rules_for_states')
     link('The delivery rule lists, one CSV per state (GitHub)',
          f'{GITHUB}/tree/main/state_delivery_lists')
     link('Download latest state workbooks',

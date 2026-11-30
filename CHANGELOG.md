@@ -288,7 +288,7 @@ states in the data, DC and Georgia included.
   `ALLOTMENT_ADJUSTMENT` input column lets it skip prorated and restored
   benefits (codes 2 and 3).
 - **Workbooks for DC and Georgia.**
-- `methods/case_predictions/predict_cases.R`: per-case error probability
+- `research/methods/case_predictions/predict_cases.R`: per-case error probability
   and expected error dollars for states that deploy a model rather than a
   workbook (findings sections 46 and 48), with the delivery-list rules
   that flag each case as an explanation.
@@ -300,7 +300,7 @@ states in the data, DC and Georgia included.
   predicted error amount, expected error dollars and rank, and the state's
   workbook rules that flag it. `MODEL_CARD.md` inside says how the model
   was built and tested. Built by
-  `methods/case_predictions/make_case_model_package.R` and checked by
+  `research/methods/case_predictions/make_case_model_package.R` and checked by
   `validate_case_model_package.R`.
 - Proration columns, including `initial_month_i`: a prorated benefit
   (`ALLADJ = 2`) certified in the sample month (`LASTCERT = 0`), both from
@@ -444,7 +444,7 @@ as downloadable release assets.
   their unusually short rule lists). Paste internal cases
   into the yellow columns and every figure recomputes; rules are kept or
   dropped in the Include? column. Built by
-  `methods/excel_rules_for_states/make_state.py`; the workbook carries
+  `1_excel_workbook/excel_rules_for_states/make_state.py`; the workbook carries
   the new `utilities_sua` definition with the state's per-year standard
   on a hidden reference sheet.
 - **National-only delivery lists** (`national_delivery_<State>_2022_2024_budgetXX.csv`)

@@ -24,7 +24,7 @@ fl_tr <- flags_for_rules(rules, F$adf[tr, , drop = FALSE], S_tr)
 stopifnot(all(lengths(fl_tr) == rules$n), all(vapply(fl_tr, function(ix) sum(ie_tr[ix]), numeric(1)) == rules$k))
 al <- allot(build_groups(rules, fl_tr), 300L, "rep"); rm(fl_tr)
 v <- votes_of(al, flags_for_rules(al, F$adf[te, , drop = FALSE], strata_of(F$hh[te])), NT)$vote
-ref <- if (SET == "map") readRDS("methods/case_predictions/s46/out_f1109_wb/wb/votes_W3.rds") else {
+ref <- if (SET == "map") readRDS("research/methods/case_predictions/s46/out_f1109_wb/wb/votes_W3.rds") else {
   C <- readRDS("methods/included_rules_vote/votes_cases_y2y.rds"); C[C$year == "2024", ] }
 stopifnot(nrow(ref) == NT, all(ref$st == F$st[te]), all(ref$ie == F$ie[te]), identical(as.integer(ref$vote), as.integer(v)))
 stamp("%s: %d rules allotted from %s (FY%s); FY2024 votes equal the stored votes", SET, nrow(al), fn, paste(TRAIN_YEARS, collapse = "+"))

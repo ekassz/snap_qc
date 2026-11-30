@@ -1,17 +1,17 @@
 # Assemble the state-facing model package from the repo.
-#   Rscript methods/case_predictions/make_case_model_package.R     (from the repo root)
-# Writes methods/case_predictions/dist/snap_case_model/ and dist/snap_case_model_<version>.zip.
-# The source (code, guide, model card, templates) is methods/case_predictions/snap_case_model/;
+#   Rscript research/methods/case_predictions/make_case_model_package.R     (from the repo root)
+# Writes research/methods/case_predictions/dist/snap_case_model/ and dist/snap_case_model_<version>.zip.
+# The source (code, guide, model card, templates) is research/methods/case_predictions/snap_case_model/;
 # this script adds the model file, the lookup tables, the state rule lists and a worked example.
 # Env: CM_BUNDLE (default s46/out_f1109/deploy_B_bundle.rds), CM_VERSION (default v2.8.0),
 #      CM_EXAMPLE_STATE (default Washington), PYTHON.
 suppressMessages(library(xgboost))
-source("methods/case_predictions/case_model_dev_helpers.R")
-SRC <- "methods/case_predictions/snap_case_model"
-BUNDLE <- Sys.getenv("CM_BUNDLE", "methods/case_predictions/s46/out_f1109/deploy_B_bundle.rds")
+source("research/methods/case_predictions/case_model_dev_helpers.R")
+SRC <- "research/methods/case_predictions/snap_case_model"
+BUNDLE <- Sys.getenv("CM_BUNDLE", "research/methods/case_predictions/s46/out_f1109/deploy_B_bundle.rds")
 VERSION <- Sys.getenv("CM_VERSION", "v2.8.0")
 EX_STATE <- Sys.getenv("CM_EXAMPLE_STATE", "Washington")
-DIST <- "methods/case_predictions/dist"; OUT <- file.path(DIST, "snap_case_model")
+DIST <- "research/methods/case_predictions/dist"; OUT <- file.path(DIST, "snap_case_model")
 say <- function(...) cat(sprintf(...), "\n", sep = "")
 
 unlink(OUT, recursive = TRUE); dir.create(OUT, recursive = TRUE)

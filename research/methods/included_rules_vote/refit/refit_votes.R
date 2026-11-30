@@ -3,7 +3,7 @@
 # admitted_f1109_seed<SEED>.rds), exactly as wb_ref_f1109.R and deploy_table.R allot them, and each FY2022,
 # FY2023 and FY2024 case's vote count. Also keeps each case's kept flag (s46 keep rule, as votes_cases_y2y.R), the
 # recreated benefit (raw_benefit_amount, the evaluation basis) and the issued benefit (rawben, the workbook's).
-# Check: seed 117's FY2022 votes equal methods/case_predictions/s46/out_f1109_wb/wb/votes_W2.rds.
+# Check: seed 117's FY2022 votes equal research/methods/case_predictions/s46/out_f1109_wb/wb/votes_W2.rds.
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/included_rules_vote/refit/refit_votes.R 117
 # Writes methods/included_rules_vote/refit/votes_seed<SEED>.rds: one row per FY2022-24 case, frame order by year.
 ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
@@ -47,7 +47,7 @@ for (y in c("2022", "2023", "2024")) {
   stamp("seed %d FY%s: %d cases, %d errors, %d kept; %d rules allotted from %s; %.1f%% of cases have a vote (max %d)",
         SEED, y, NT, sum(rows$ie), sum(keep), nrow(al), sub(paste0(ROOT, "/"), "", fn), 100 * mean(v > 0), max(v))
   if (y == "2022" && SEED == 117L) {
-    w2 <- readRDS("methods/case_predictions/s46/out_f1109_wb/wb/votes_W2.rds")
+    w2 <- readRDS("research/methods/case_predictions/s46/out_f1109_wb/wb/votes_W2.rds")
     stopifnot(nrow(w2) == NT, all(w2$st == rows$st), all(w2$ie == rows$ie), identical(as.integer(w2$vote), as.integer(v)))
     stamp("check: seed 117 FY2022 votes equal votes_W2.rds")
   }

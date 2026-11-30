@@ -1,7 +1,7 @@
 # Build the model's 18 inputs from a state's raw case fields.
 #
 # This is an R copy of the feature code the Excel workbooks use
-# (methods/excel_rules_for_states/make_input_workbook.py, mirror_features), which the
+# (1_excel_workbook/excel_rules_for_states/make_input_workbook.py, mirror_features), which the
 # workbook build checks against the research frame for every state. The input columns
 # are the workbook's Step 2 columns, so one file serves both tools.
 #

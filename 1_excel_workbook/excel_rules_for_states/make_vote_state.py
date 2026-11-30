@@ -41,10 +41,10 @@ import sys
 PKG = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(PKG, '..', '..'))
 sys.path.insert(0, PKG)
-import research.methods.excel_rules_for_states.states as STATE_REGISTRY                      # noqa: E402
-from research.methods.excel_rules_for_states.make_state import run, verify, PROBES_FINAL, in_use   # noqa: E402
-from research.methods.excel_rules_for_states.workbook_layout import BLENDED_SHEET, FLAGGED_SHEET, FLAGGED_SHEET_VOTE, VOTE_SHEET   # noqa: E402
-from research.methods.excel_rules_for_states.compact_formulas import compact                   # noqa: E402
+import states as STATE_REGISTRY                      # noqa: E402
+from make_state import run, verify, PROBES_FINAL, in_use   # noqa: E402
+from workbook_layout import BLENDED_SHEET, FLAGGED_SHEET, FLAGGED_SHEET_VOTE, VOTE_SHEET   # noqa: E402
+from compact_formulas import compact                   # noqa: E402
 
 BUILD_DIR = os.path.join(PKG, '.build')
 FOLDER = {'WA': 'washington', 'DC': 'district_of_columbia', 'MI': 'michigan'}
@@ -64,7 +64,7 @@ def vote_expectations(plain_xlsx, effective_csv):
     rf = wb['RuleFlags']
     nr = sum(1 for c in next(rf.iter_rows(min_row=1, max_row=1))[1:] if isinstance(c.value, int))
     assert nr == len(votes), (nr, len(votes))
-    from research.methods.excel_rules_for_states.workbook_layout import DATA_SHEET
+    from workbook_layout import DATA_SHEET
     ndata = wb[DATA_SHEET].max_row - 1
     total = anyv = 0
     for i, row in enumerate(rf.iter_rows(min_row=5, max_col=1 + nr, values_only=True)):
@@ -103,7 +103,7 @@ def build_vote(state):
             run('postprocess_workbook.py', wbk, ck)
         compact(vote)        # Step 2 formulas as cell addresses: opens ~3x faster
         total, anyv = vote_expectations(out, eff)
-        from research.methods.excel_rules_for_states.make_state import static_union
+        from make_state import static_union
         g5, h5 = static_union(out, state)    # the shipped (Include? = TRUE) union, from the vote build's effective list
         print(f'expected: {total} votes on Step 2, {anyv} cases with a vote')
         dest_dir = os.environ.get('SNAP_VOTE_DEST_DIR') or os.path.join(

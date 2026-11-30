@@ -4,9 +4,9 @@ Builds, per state, the Excel workbook a state agency uses to run the delivery
 rule lists on its own data — with no Python, no R and no macros. One command:
 
 ```bash
-python methods/excel_rules_for_states/make_state.py WA          # one state
-python methods/excel_rules_for_states/make_state.py all         # every listed state
-python methods/excel_rules_for_states/make_state.py WA --refresh  # re-export the frame after a munging rebuild
+python 1_excel_workbook/excel_rules_for_states/make_state.py WA          # one state
+python 1_excel_workbook/excel_rules_for_states/make_state.py all         # every listed state
+python 1_excel_workbook/excel_rules_for_states/make_state.py WA --refresh  # re-export the frame after a munging rebuild
 ```
 
 Every state with a blended delivery list in the repo's tracked
@@ -125,7 +125,7 @@ cross-check's exactly (WA blended: 195 flagged, 71 errors, $16,668 at
 ## Cross-checking the workbook against R
 
 ```bash
-python methods/excel_rules_for_states/crosscheck_rules.py WA   # exit 0 = everything matches
+python 1_excel_workbook/excel_rules_for_states/crosscheck_rules.py WA   # exit 0 = everything matches
 ```
 
 Re-implements the workbook's EFFECTIVE rule list
@@ -179,7 +179,7 @@ The recon stage then becomes the deliverable, copied to
 ## Requirements
 
 ```bash
-pip install -r methods/excel_rules_for_states/requirements.txt
+pip install -r 1_excel_workbook/excel_rules_for_states/requirements.txt
 ```
 
 Needs the snap_qc repo checked out (found by walking up from this package, or

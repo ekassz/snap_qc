@@ -23,7 +23,7 @@ source("methods/v270_seed_replicates/common.R")
 source("methods/vote_scoring/vote_groups.R"); source("methods/vote_scoring/vote_fit.R")
 VOTE_CAP <- 7L; BUDGETS_V <- c(0.05, 0.10)
 representable <- function(pool) pool[!grepl("count_divisible_by_100", pool$rule, fixed = TRUE), , drop = FALSE]
-WB <- "methods/case_predictions/s46/out_f1109_wb"
+WB <- "research/methods/case_predictions/s46/out_f1109_wb"
 s <- readRDS(file.path(WB, "wb", "scorer_W3.rds"))
 stopifnot(identical(s$rule_years, c("2017", "2018", "2019")), s$fit_year == "2022", s$vote_cap == VOTE_CAP)
 

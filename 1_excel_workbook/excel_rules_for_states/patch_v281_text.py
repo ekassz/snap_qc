@@ -23,11 +23,11 @@ from openpyxl.styles import Font
 PKG = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(PKG, '..', '..'))
 sys.path.insert(0, PKG)
-import research.methods.excel_rules_for_states.states as STATE_REGISTRY                                          # noqa: E402
-from research.methods.excel_rules_for_states.make_state import PROBES_FINAL, in_use, static_union, verify       # noqa: E402
-from research.methods.excel_rules_for_states.make_vote import COMPARISON_NOTE, SAME_N_LABEL, START_NOTE, START_NOTE_ROW, WRAP   # noqa: E402
-from research.methods.excel_rules_for_states.make_vote_state import FOLDER, vote_expectations                    # noqa: E402
-from research.methods.excel_rules_for_states.workbook_layout import BLENDED_SHEET, FLAGGED_SHEET, FLAGGED_SHEET_VOTE, VOTE_SHEET   # noqa: E402
+import states as STATE_REGISTRY                                          # noqa: E402
+from make_state import PROBES_FINAL, in_use, static_union, verify       # noqa: E402
+from make_vote import COMPARISON_NOTE, SAME_N_LABEL, START_NOTE, START_NOTE_ROW, WRAP   # noqa: E402
+from make_vote_state import FOLDER, vote_expectations                    # noqa: E402
+from workbook_layout import BLENDED_SHEET, FLAGGED_SHEET, FLAGGED_SHEET_VOTE, VOTE_SHEET   # noqa: E402
 
 BUILD_DIR = os.path.join(PKG, '.build')
 OLD_NOTE = ('On the testing data (Step 2), at the share in E4: the top cases by expected error $, ranked across all '

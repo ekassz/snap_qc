@@ -12,9 +12,9 @@ import sys
 
 import pandas as pd
 
-import research.methods.excel_rules_for_states.states as STATE_REGISTRY
-import research.methods.excel_rules_for_states.tuning as tuning
-from research.methods.excel_rules_for_states.compare_splits import load_cases, load_rules
+import states as STATE_REGISTRY
+import tuning as tuning
+from compare_splits import load_cases, load_rules
 
 FLOORS = [5, 10, 15, 20, 30]
 

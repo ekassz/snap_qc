@@ -23,7 +23,7 @@ VOTE_CAP <- 7L; BUD <- c(0.05, 0.10); NB <- as.integer(Sys.getenv("NBOOT", "2000
 SEEDS <- if (SMOKE) 117L else 117:119
 D <- "methods/included_rules_vote/refit"; say <- function(...) cat(sprintf(...), "\n")
 sfx <- if (SMOKE) "_smoke" else ""
-s0 <- readRDS("methods/case_predictions/s46/out_f1109_wb/wb/scorer_W3.rds")
+s0 <- readRDS("research/methods/case_predictions/s46/out_f1109_wb/wb/scorer_W3.rds")
 stopifnot(identical(s0$rule_years, c("2017", "2018", "2019")), s0$fit_year == "2022", s0$min_bin == 150L,
           identical(s0$seeds, c("117", "118", "119")), s0$vote_cap == VOTE_CAP)
 

@@ -83,7 +83,7 @@ PRUNE_MIN_CLEAN   <- min(THRESHOLD_GRID)
 SAFETY_MULT <- 5
 RETENTION_MARKS   <- c(0.97, 0.99)  # console: best workload cut at these dollar retentions
 
-out_dir <- "exclusion_rules_by_hh_size_v2"
+out_dir <- "3_exclusion_rules/exclusion_rules_by_hh_size_v2"
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 ## â”€â”€ 1. Data: one frame, all error types â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€

@@ -31,10 +31,10 @@ import pandas as pd
 PKG = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(PKG))
 sys.path.insert(0, PKG)
-import research.methods.excel_rules_for_states.states as STATE_REGISTRY                       # noqa: E402
-from research.methods.excel_rules_for_states.build_measurement_tier import (DELIVERY_COLS, MIN_EXPECTED, MIN_POOL_N,  # noqa: E402
+import states as STATE_REGISTRY                       # noqa: E402
+from build_measurement_tier import (DELIVERY_COLS, MIN_EXPECTED, MIN_POOL_N,  # noqa: E402
                                     POOL_CSV, CHAR_CSV, conds_of, gates_pass)
-from research.methods.excel_rules_for_states.rule_selection import cond_mask, smd_dead_zone   # noqa: E402
+from rule_selection import cond_mask, smd_dead_zone   # noqa: E402
 
 FROZEN = os.path.join(PKG, '.build', 'frozen_score_CT_2026-08-28.json')
 RANK0 = 1001

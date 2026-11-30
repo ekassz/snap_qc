@@ -2,7 +2,7 @@
 # not shipped). Run from the repo root.
 
 # The frame's rows in the package's input layout: an R copy of the workbook's raw_frame()
-# (methods/excel_rules_for_states/make_input_workbook.py). Dollar amounts are the
+# (1_excel_workbook/excel_rules_for_states/make_input_workbook.py). Dollar amounts are the
 # reconstructed pre-QC-review values in each case's own fiscal-year dollars; blanks the
 # frame zero-imputes are written as zeros, and EXPEDITED, HOMELESS_FLAG and
 # MONTHS_SINCE_CERT stay blank where the frame has NA.
@@ -40,7 +40,7 @@ frame_features <- function(w, base_inputs) {
 # per-state options from the workbook's states.py (the single source): Illinois's
 # standard-deduction offset and the states whose benefit chain tries last year's tables
 state_options_from_states_py <- function(py = Sys.getenv("PYTHON", "python")) {
-  code <- paste("import sys, csv; sys.path.insert(0, 'methods/excel_rules_for_states'); import states",
+  code <- paste("import sys, csv; sys.path.insert(0, '1_excel_workbook/excel_rules_for_states'); import states",
                 "w = csv.writer(sys.stdout, lineterminator='\\n'); w.writerow(['state_name', 'std_ded_offset_col', 'prior_year_tables'])",
                 "[w.writerow([s['name'], s.get('std_ded_offset_col') or '', bool(s.get('prior_year_tables'))]) for s in states.STATES.values()]",
                 sep = "\n")

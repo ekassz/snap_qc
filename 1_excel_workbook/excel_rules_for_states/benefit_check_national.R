@@ -17,10 +17,10 @@
 # Precision, recall, dollar recall and workload follow build_workbook_v2.score_list; the dollars are the
 # over-tolerance error amounts (the official definition).
 #
-# Usage (from the repo root): Rscript methods/excel_rules_for_states/benefit_check_national.R
-#   -> methods/excel_rules_for_states/benefit_check_national.csv (read by build_workbook_v2.py)
+# Usage (from the repo root): Rscript 1_excel_workbook/excel_rules_for_states/benefit_check_national.R
+#   -> 1_excel_workbook/excel_rules_for_states/benefit_check_national.csv (read by build_workbook_v2.py)
 YEARS <- 2022:2024
-OUT <- "methods/excel_rules_for_states/benefit_check_national.csv"
+OUT <- "1_excel_workbook/excel_rules_for_states/benefit_check_national.csv"
 RDS <- "additional_data/reg_model_data.rds"
 
 cols <- c("fiscal_year", "state", "cert_HH_size_FS_n", "rawearn_nominal", "rawunearn_nominal", "rawdepded_nominal",

@@ -129,10 +129,10 @@ Two scripts at the repo root fit a single `rpart` regression tree predicting the
 
 | script | purpose |
 |---|---|
-| `visualize_state_regression_trees_predicting_dollar_amounts.R` | one tree per state, to PNG and PDF in `state_income_error_trees_any_timeper/` |
+| `visualize_state_regression_trees_predicting_dollar_amounts.R` | one tree per state, to PNG and PDF in `5_regression_trees/output/state_income_error_trees_any_timeper/` |
 | `visualize_national_regression_trees_by_type_of_error.R` | one tree per error type (earned overissuance, unearned overissuance, underissuance), to PNG in `income_error_trees/` |
 
-Both source their fitting metrics and plot wrappers from `tree_visualization_helpers/`.
+Both source their fitting metrics and plot wrappers from `5_regression_trees/helpers/tree_visualization_helpers/`.
 
 These are for looking at the data, not for producing rules. They share no code with `rule_mining_helpers.R`, they use a single tree rather than the xgboost and ranger ensembles, and nothing in the delivery pipeline reads their output. Treat what a tree shows as a starting point for a question, not as a validated result: a single deep tree fit on all of a state's rows has no hold-out and carries the winner's curse described under [Modeling research and takeaways](#modeling-research-and-takeaways).
 
@@ -285,7 +285,7 @@ If you want to mine patterns from the national data, it is included in this repo
 
 If you want to use the national data, you'll see the `reg_model_data` data frame in the scripts. Recreate it using `1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R`.
 
-**If you want to explore patterns visually before rule mining**, `methods/visualize_national_regression_trees_by_type_of_error.R` and `methods/visualize_state_regression_trees_predicting_dollar_amounts.R` plot regression trees by error type and state. See the `state_income_error_trees_any_timeper` folder for examples. This is optional.
+**If you want to explore patterns visually before rule mining**, `5_regression_trees/visualize_national_regression_trees_by_type_of_error.R` and `5_regression_trees/visualize_state_regression_trees_predicting_dollar_amounts.R` plot regression trees by error type and state. See the `5_regression_trees/output/state_income_error_trees_any_timeper` folder for examples. This is optional.
 
 ## Data dictionary
 

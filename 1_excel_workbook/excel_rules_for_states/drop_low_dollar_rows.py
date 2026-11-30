@@ -20,7 +20,7 @@ import sys
 
 PKG = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, PKG)
-from research.methods.excel_rules_for_states.rule_selection import COND_PAT, low_dollar_band  # noqa: E402
+from rule_selection import COND_PAT, low_dollar_band  # noqa: E402
 
 LISTS = os.path.join(PKG, '..', '..', 'state_delivery_lists')
 

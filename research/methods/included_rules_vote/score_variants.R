@@ -5,7 +5,7 @@
 # letting a workbook's list rules enter the vote score, held out, in three settings, each on kept cases with the
 # map's flag counts (flags = max(1, round(budget x the state's cases)), filled from kept cases):
 #   map FY2024   rules mined on FY2022-23: blended state lists (list_flags_f1109.R) and the map's 300 vote rules
-#                (methods/case_predictions/s46/out_f1109_wb/wb/votes_W3.rds); scored on FY2024
+#                (research/methods/case_predictions/s46/out_f1109_wb/wb/votes_W3.rds); scored on FY2024
 #   y2y FY2023   rules mined on FY2017-19 + FY2022: national lists (list_flags_y2y.R) and 300 vote rules from the
 #                same pool (votes_cases_y2y.R)
 #   y2y FY2024   the same, scored on FY2024
@@ -29,7 +29,7 @@ Sys.setenv(SR_ROOT = ROOT, SR_WINDOW = "stab24")
 source("methods/v270_seed_replicates/common.R")
 source("methods/vote_scoring/vote_groups.R"); source("methods/vote_scoring/vote_fit.R")
 VOTE_CAP <- 7L; BUD <- c(0.05, 0.10); SETS <- c(all = "list_votes", all10 = "lv_all10", core10 = "lv_core10")
-WB <- "methods/case_predictions/s46/out_f1109_wb"
+WB <- "research/methods/case_predictions/s46/out_f1109_wb"
 s <- readRDS(file.path(WB, "wb", "scorer_W3.rds"))
 score_of <- function(d, vote) {
   p <- pred_curve(s$curve, vote, d$hh) / s$national

@@ -32,8 +32,8 @@ import numpy as np
 import openpyxl
 import pandas as pd
 
-import research.methods.excel_rules_for_states.states as STATE_REGISTRY
-from research.methods.excel_rules_for_states.workbook_layout import BLENDED_SHEET
+import states as STATE_REGISTRY
+from workbook_layout import BLENDED_SHEET
 
 PKG = os.path.dirname(os.path.abspath(__file__))
 NAT_ROW0, FLAG0 = 10, 5

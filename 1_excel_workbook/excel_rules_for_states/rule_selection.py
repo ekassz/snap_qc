@@ -471,7 +471,7 @@ if __name__ == '__main__':
     # cached frames (no workbook build). Usage: python rule_selection.py WA VA
     import os
     import sys
-    import research.methods.excel_rules_for_states.states as STATE_REGISTRY
+    import states as STATE_REGISTRY
     PKG = os.path.dirname(os.path.abspath(__file__))
     for abbr in (sys.argv[1:] or ['WA']):
         cfg = STATE_REGISTRY.get(abbr)

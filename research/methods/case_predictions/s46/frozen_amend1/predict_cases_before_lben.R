@@ -26,14 +26,14 @@
 #       rank for each, with each stack set to the state's FNS over- or
 #       underpayment rate
 # e.g.  SR_FRAME=f1030 SR_ROOT=C:/Users/ericg/snap_qc_v27 SR_WINDOW=fy2022 PC_MODE=evaluate \
-#         Rscript methods/case_predictions/predict_cases.R
+#         Rscript research/methods/case_predictions/predict_cases.R
 # SMOKE=1 runs 40-tree engines and 2 folds.
 source("methods/v270_seed_replicates/common.R")
 suppressMessages({ library(xgboost); library(ranger) })
 MODE <- Sys.getenv("PC_MODE", "evaluate")
 stopifnot(MODE %in% c("evaluate", "fit", "predict"))
 FR <- Sys.getenv("SR_FRAME", "f1030")
-OUT <- file.path("methods/case_predictions", if (SMOKE) "smoke" else "")
+OUT <- file.path("research/methods/case_predictions", if (SMOKE) "smoke" else "")
 dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 BUNDLE <- file.path(OUT, sprintf("stack_%s_deploy.rds", FR))
 K_FOLDS <- if (SMOKE) 2L else 5L

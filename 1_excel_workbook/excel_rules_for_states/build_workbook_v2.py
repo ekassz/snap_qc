@@ -36,6 +36,7 @@ import re
 import math
 import shutil
 import subprocess
+import sys
 import openpyxl
 from openpyxl.styles import PatternFill, Font, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
@@ -45,14 +46,17 @@ from openpyxl.workbook.defined_name import DefinedName
 import numpy as np
 import pandas as pd
 
+PKG = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, PKG)
+
 # ══════════════════════════════════════════════════════════════════════════════
 # CONFIG — state settings live in states.py; nothing here needs editing
 # ══════════════════════════════════════════════════════════════════════════════
-import research.methods.excel_rules_for_states.states as STATE_REGISTRY
-import research.methods.excel_rules_for_states.tuning as tuning
-import research.methods.excel_rules_for_states.rule_selection as rule_selection
-from research.methods.excel_rules_for_states.workbook_layout import VOTE_SHEET
-from research.methods.excel_rules_for_states.workbook_layout import (DATA_SHEET, BLENDED_SHEET, EXPORT_SHEET,
+import states as STATE_REGISTRY
+import tuning as tuning
+import rule_selection as rule_selection
+from workbook_layout import VOTE_SHEET
+from workbook_layout import (DATA_SHEET, BLENDED_SHEET, EXPORT_SHEET,
                              VIEWER_SHEET, RAW_COLS, RAW_OFF, qref)
 
 DQ = qref(DATA_SHEET)                # the Data sheet as written in formulas

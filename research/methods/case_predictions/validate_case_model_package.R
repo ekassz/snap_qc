@@ -1,18 +1,18 @@
 # Check the state-facing model package against the research code. Run from the repo root
 # after make_case_model_package.R:
-#   Rscript methods/case_predictions/validate_case_model_package.R
+#   Rscript research/methods/case_predictions/validate_case_model_package.R
 # 1. the package's model file holds the deploy bundle's ten seed pairs byte for byte;
 # 2. features built from the raw input columns match the frame's features, every state,
 #    FY2017-19 and FY2022-24 (each era scored as one file, as a state would send it);
 # 3. scores from those features match scores from the frame's own features (the
 #    computation predict_cases.R does), and the package's output for one state matches
 #    predict_cases.R's output file case for case.
-# Writes methods/case_predictions/case_model_validation/.
+# Writes research/methods/case_predictions/case_model_validation/.
 suppressMessages(library(xgboost))
-source("methods/case_predictions/case_model_dev_helpers.R")
-PKG <- normalizePath("methods/case_predictions/dist/snap_case_model")
-BUNDLE <- Sys.getenv("CM_BUNDLE", "methods/case_predictions/s46/out_f1109/deploy_B_bundle.rds")
-OUTV <- "methods/case_predictions/case_model_validation"; dir.create(OUTV, showWarnings = FALSE)
+source("research/methods/case_predictions/case_model_dev_helpers.R")
+PKG <- normalizePath("research/methods/case_predictions/dist/snap_case_model")
+BUNDLE <- Sys.getenv("CM_BUNDLE", "research/methods/case_predictions/s46/out_f1109/deploy_B_bundle.rds")
+OUTV <- "research/methods/case_predictions/case_model_validation"; dir.create(OUTV, showWarnings = FALSE)
 say <- function(...) cat(sprintf(...), "\n", sep = "")
 source(file.path(PKG, "predict.R"))
 m <- get_model(); b <- readRDS(BUNDLE)
@@ -70,10 +70,10 @@ for (en in names(ERAS)) {
 
 # 3b. end to end against the live script, one state's FY2024 frame rows
 xs <- Sys.getenv("CM_XCHECK_STATE", "Washington")
-pcf <- file.path("methods/case_predictions", sprintf("predictions_%s.csv", gsub(" ", "_", xs)))
+pcf <- file.path("research/methods/case_predictions", sprintf("predictions_%s.csv", gsub(" ", "_", xs)))
 bak <- tempfile(); had <- file.exists(pcf); if (had) file.copy(pcf, bak)      # predict_cases.R overwrites a tracked file
 Sys.setenv(PC_STATE = xs, PC_YEARS = "2024", PC_MODE = "predict", SR_ROOT = getwd())   # SR_ROOT: common.R works from this checkout
-rc <- system2(file.path(R.home("bin"), "Rscript"), "methods/case_predictions/predict_cases.R", stdout = FALSE, stderr = FALSE)
+rc <- system2(file.path(R.home("bin"), "Rscript"), "research/methods/case_predictions/predict_cases.R", stdout = FALSE, stderr = FALSE)
 stopifnot(rc == 0)
 pc <- read.csv(pcf, stringsAsFactors = FALSE)
 if (had) file.copy(bak, pcf, overwrite = TRUE) else unlink(pcf)

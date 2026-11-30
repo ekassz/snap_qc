@@ -9,12 +9,12 @@
 # score: expected $ per case on FY2022 (test 2) and FY2024 (test 3); s46_a2.R extra scores them.
 # The size model uses the recreated benefit (raw_benefit_amount), by the same rule as lben; the shipped workbook's
 # issued benefit would read the recreation gap on the QC frame. The FNS level is one constant per state and is left out.
-# Writes methods/case_predictions/s46/<S46_OUT>/wb/.
+# Writes research/methods/case_predictions/s46/<S46_OUT>/wb/.
 ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT); Sys.setenv(SR_ROOT = ROOT)
 PHASE <- commandArgs(TRUE)[1]; stopifnot(PHASE %in% c("votes", "score"), Sys.getenv("SR_FRAME") == "f1030", Sys.getenv("SMOKE") == "")
 source("methods/v270_seed_replicates/common.R")
 source("methods/vote_scoring/vote_groups.R"); source("methods/vote_scoring/vote_fit.R")
-OUT <- file.path(ROOT, "methods/case_predictions/s46", Sys.getenv("S46_OUT", "out_a2"), "wb")
+OUT <- file.path(ROOT, "research/methods/case_predictions/s46", Sys.getenv("S46_OUT", "out_a2"), "wb")
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 logf <- file.path(dirname(OUT), "s46_log.txt")
 say <- function(...) { m <- sprintf("[%s] wb %s", format(Sys.time(), "%m-%d %H:%M:%S"), sprintf(...)); cat(m, "\n"); cat(m, "\n", file = logf, append = TRUE) }

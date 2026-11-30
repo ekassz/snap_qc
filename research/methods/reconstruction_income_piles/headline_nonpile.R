@@ -9,7 +9,7 @@
 setwd("C:/Users/ericg/snap_qc")
 suppressMessages(library(dplyr))
 source("rule_mining_helpers.R")
-PKG <- "methods/excel_rules_for_states"
+PKG <- "1_excel_workbook/excel_rules_for_states"
 reg_model_data <- readRDS("reg_model_data.rds")
 adf0 <- reg_model_data %>% filter(fiscal_year %in% c("2022", "2023", "2024"))
 vocab <- c("HH_size_n", "children_i", "elderly_disabled_i", "total_deductions_by_hh_size",

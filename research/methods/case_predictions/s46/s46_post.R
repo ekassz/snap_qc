@@ -17,7 +17,7 @@ meth <- method_of()
 if (PHASE == "reference") {
   tag <- c(W1 = "fy2019", W2 = "fy2022", W3 = "fy2024")
   for (wn in WN) {
-    h <- readRDS(file.path(ROOT, "methods/case_predictions", sprintf("heldout_f1030_%s.rds", tag[[wn]])))
+    h <- readRDS(file.path(ROOT, "research/methods/case_predictions", sprintf("heldout_f1030_%s.rds", tag[[wn]])))
     D <- win_data(wn); app <- app_rows(D, wn)
     stopifnot(length(h$ie) == length(app), all(h$ie == D$y[app]), all(h$st == D$st[app]))
     for (s in SEEDS) saveRDS(h$p$expected_dollars, cpath(wn, meth, "ed", "OD", s))   # one fit; seed variance 0
