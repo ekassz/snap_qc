@@ -1,6 +1,6 @@
 # snap_qc
 
-![Map: how many times more error dollars the workbook ranking finds than random sampling at a 10% review volume, by state, with the full per-case model in parentheses; 2.7x nationwide (3.0x for the model)](presentation_figures/state_dollar_recall_map_budget10.png)
+![Map: how many times more error dollars the workbook ranking finds than random sampling at a 10% review volume, by state, with the full per-case model in parentheses; 2.7x nationwide (3.0x for the model)](/research/presentations/presentation_figures/state_dollar_recall_map_budget10.png)
 
 Code and data for modeling SNAP payment errors as interpretable, easy-to-implement flagging rules.
 
@@ -57,7 +57,7 @@ Rscript runners/run_blended_delivery_batch.R > blended_delivery_run.log 2>&1
 
 Tested a full year ahead of the training data (generated on 2022-23, scored on each state's 2024), this recipe beat the national-only list at the 5% capacity (median precision 0.324 vs 0.294, catching 15% vs 12% of error dollars), came out about even at 10% (0.262 vs 0.270), and cleared every one of 18 states' base error rate (national ~11%, a 1.5-3.4x lift over random sampling). Since v2.4.0 the fill walk also applies a **fresh-share floor** (a rule earns its list slot only if at least half of what it flags is new work), validated on two independent eras: about a point of delivered precision at the 5% capacity (median within-state change +0.012, mean +0.015) and half a point at 10% (+0.006 median, +0.009 mean), at unchanged review workload and essentially unchanged dollar recall; the off switch and full readouts are in `modeling_findings.md` sections 33-34. The current lists are the v2.5.0 build: a fresh set of rules generated on the corrected 2022-24 frame, which on the same one-year-ahead design (all 49 states) delivers a median precision of 0.3182 at the 5% capacity and 0.2976 at 10%, beating the v2.4.0 lists paired per state by +0.0232 and +0.0300 median (sections 38-39). Ready-built lists are in [`state_delivery_lists/`](state_delivery_lists/).
 
-![The delivery-list (ranked list) build: generate rule pools, rank them on one confidence scale, fill to the review capacity](presentation_figures/pipeline_option_B.png)
+![The delivery-list (ranked list) build: generate rule pools, rank them on one confidence scale, fill to the review capacity](/research/presentations/presentation_figures/pipeline_option_B.png)
 
 That figure collapses each filter into "passed the filter". [`PIPELINE.md`](PIPELINE.md) is the expanded read: every gate in the order it is applied, the counts entering and leaving each one, what has since been settled by measurement, and what is still open.
 
