@@ -72,9 +72,9 @@ generate -> canonicalize -> dedup -> evaluate -> sweep / shortlist
 | `methods/compare_anyerror_vs_typed_frames_v2.R` | typed vs pooled-target mining -> `methods/compare_anyerror_vs_typed_v2/` |
 | `methods/compare_hh_strata_v2.R` | stratification schemes -> `methods/compare_hh_strata_v2/` |
 | `methods/check_esap_coverage_v2.R` | elderly/disabled coverage parity check |
-| `visualize_state_regression_trees_predicting_dollar_amounts.R` | exploration, NOT rule mining: one `rpart` tree on `total_error_amount` per state -> `5_regression_trees/output/5_regression_trees/output/state_income_error_trees_any_timeper/` |
+| `visualize_state_regression_trees_predicting_dollar_amounts.R` | exploration, NOT rule mining: one `rpart` tree on `total_error_amount` per state -> `5_regression_trees/output/state_income_error_trees_any_timeper/` |
 | `visualize_national_regression_trees_by_type_of_error.R` | exploration, NOT rule mining: one `rpart` tree on `total_error_amount` per error type -> `income_error_trees/` |
-| `5_regression_trees/helpers/5_regression_trees/helpers/tree_visualization_helpers/` | the two scripts above: fitting + split/error-capture metrics (`regression_tree_functions.R`) and the `rpart.plot` wrappers (`regression_tree_plots_simplified.R`) |
+| `5_regression_trees/helpers/tree_visualization_helpers/` | the two scripts above: fitting + split/error-capture metrics (`regression_tree_functions.R`) and the `rpart.plot` wrappers (`regression_tree_plots_simplified.R`) |
 
 Long-running scripts checkpoint mined vocabularies to `.rds` and support `RESUME_FROM_CHECKPOINT` (pre-set it in a runner before `source()`). Comparison outputs from superseded configurations are kept in suffixed/archived copies (e.g., `run1_*` subfolders) — don't delete them.
 

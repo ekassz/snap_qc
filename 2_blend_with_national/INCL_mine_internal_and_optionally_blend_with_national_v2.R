@@ -63,7 +63,7 @@
 # your rules alone. A budget summary prints to the console at the end.
 
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 ## ---- edit these (or pre-set any of them before source()) -------------------
 if (!exists("INTERNAL_CSV"))

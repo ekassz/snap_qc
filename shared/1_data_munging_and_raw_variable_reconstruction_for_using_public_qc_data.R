@@ -57,19 +57,19 @@ modeling_target_year <- 2026
 # 1. Load data
 folder <- paste0(here(), "/")
 
-data_2017 <- read_sav(paste0(folder, "qc_data/qc_pub_fy2017.sav"))
-data_2018 <- read_sav(paste0(folder, "qc_data/qc_pub_fy2018.sav"))
-data_2019 <- read_sav(paste0(folder, "qc_data/qc_pub_fy2019.sav"))
+data_2017 <- read_sav(paste0(folder, "additional_data/qc_data/qc_pub_fy2017.sav"))
+data_2018 <- read_sav(paste0(folder, "additional_data/qc_data/qc_pub_fy2018.sav"))
+data_2019 <- read_sav(paste0(folder, "additional_data/qc_data/qc_pub_fy2019.sav"))
 if (exclude_2020_2021) {
   data_2020 <- NULL
   data_2021 <- NULL
 } else {
-  data_2020 <- read_sav(paste0(folder, "qc_data/qc_pub_fy2020.sav"))
-  data_2021 <- read_sav(paste0(folder, "qc_data/qc_pub_fy2021.sav"))
+  data_2020 <- read_sav(paste0(folder, "additional_data/qc_data/qc_pub_fy2020.sav"))
+  data_2021 <- read_sav(paste0(folder, "additional_data/qc_data/qc_pub_fy2021.sav"))
 }
-data_2022 <- read_sav(paste0(folder, "qc_data/qc_pub_fy2022.sav"))
-data_2023 <- read_sav(paste0(folder, "qc_data/qc_pub_fy2023.sav"))
-data_2024 <- read_sav(paste0(folder, "qc_data/qc_pub_fy2024.sav"))
+data_2022 <- read_sav(paste0(folder, "additional_data/qc_data/qc_pub_fy2022.sav"))
+data_2023 <- read_sav(paste0(folder, "additional_data/qc_data/qc_pub_fy2023.sav"))
+data_2024 <- read_sav(paste0(folder, "additional_data/qc_data/qc_pub_fy2024.sav"))
 
 # Merge all years
 mydata <- bind_rows(
@@ -112,12 +112,12 @@ mydata <- mydata %>%
   left_join(qc_natures %>% rename(nature = description), by = c("NATURE1" = "code"))
 
 # Add in external SNAP data
-source("features.R")
+source("shared/features.R")
 mydata <- add_external_data(mydata)
 
 # Save data as a checkpoint
-saveRDS(mydata, paste0(folder, "all_years.rds"))
-mydata <- readRDS(paste0(folder, "all_years.rds"))
+saveRDS(mydata, paste0(folder, "shared/all_years.rds"))
+mydata <- readRDS(paste0(folder, "shared/all_years.rds"))
 
 # Back out initial-month proration (ALLADJ == 2)
 # RAWBEN is a partial-month benefit here, while FSBEN is always a full month. Restore RAWBEN + AMTADJ when it

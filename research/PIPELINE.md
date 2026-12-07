@@ -3,7 +3,7 @@
 An end-to-end read of the pipeline: what it optimises, every gate in the order it is
 applied, and what we have measured about each one. Written for someone who builds models
 and wants to know why this is shaped the way it is. It is the expanded companion to the
-pipeline figure in the [README](README.md); that figure shows the same
+pipeline figure in the [README](../README.md); that figure shows the same
 flow but collapses each filter into the phrase "passed the filter".
 
 Source: `INCL_build_blended_delivery_list_v2.R`, `rule_mining_helpers.R`. Counts are from

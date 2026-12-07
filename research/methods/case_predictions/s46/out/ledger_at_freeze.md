@@ -3,7 +3,7 @@
 > This is the **full evidence log**: every number, table, caveat, and artifact
 > pointer, in the order the work happened. It is the source of truth and is kept
 > deliberately dense. If you are here to learn the key points, read the shorter
-> **[modeling_findings.md](modeling_findings.md)** instead. It carries the same
+> **[modeling_findings.md](../../../modeling_findings.md)** instead. It carries the same
 > plain-language takeaway for each section and links back here for the detail.
 
 Working notes for the presentation. Each section lists the supporting artifact
