@@ -22,7 +22,7 @@ reg_model_data <- readRDS("reg_model_data.rds")
 RESUME_FROM_CHECKPOINT <- TRUE
 STAGE <- "methods/v270_candidate_lists"
 Sys.setenv(V250_OUT_DIR = STAGE)
-source("methods/v250_build_staged_lists_utilsua_v2.R")
+source("research/methods/v250_build_staged_lists_utilsua_v2.R")
 stopifnot(identical(OUT_DIR, STAGE))
 
 Sys.setenv(V250_STAGE_DIR = file.path(getwd(), STAGE),

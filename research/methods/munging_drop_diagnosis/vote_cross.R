@@ -6,8 +6,8 @@
 # training rows); the vote curve and the size model are fitted on the data
 # frame's FY2022 and scored on its FY2023. Writes only to this folder.
 stopifnot(Sys.getenv("SR_WINDOW") == "fy2022")
-source("methods/v270_seed_replicates/common.R")
-source("methods/vote_scoring/vote_groups.R"); source("methods/vote_scoring/vote_fit.R")
+source("research/methods/v270_seed_replicates/common.R")
+source("research/methods/vote_scoring/vote_groups.R"); source("research/methods/vote_scoring/vote_fit.R")
 OUT <- "methods/munging_drop_diagnosis"
 FRS <- c("f1027", "f1030"); SEEDS <- 117:119
 representable <- function(pool) pool[!grepl("count_divisible_by_100", pool$rule, fixed = TRUE), , drop = FALSE]

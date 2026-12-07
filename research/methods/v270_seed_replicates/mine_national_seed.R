@@ -6,7 +6,7 @@
 # Writes pools/raw_<frame>_seed<seed>.rds (every candidate with train n, k and
 # the artifact counts) and pools/admitted_<frame>_seed<seed>.rds (the admitted
 # pool in the benchmark's cache format). An existing admitted file is kept.
-source("methods/v270_seed_replicates/common.R")
+source("research/methods/v270_seed_replicates/common.R")
 FR <- Sys.getenv("SR_FRAME"); SEED <- as.integer(Sys.getenv("SR_SEED"))
 stopifnot(FR %in% names(FRAMES), !is.na(SEED))
 fn_adm <- pool_file(FR, SEED, "admitted"); fn_raw <- pool_file(FR, SEED, "raw")

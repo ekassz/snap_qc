@@ -13,7 +13,7 @@
 SMOKE <- "--smoke" %in% commandArgs(TRUE)
 HERE <- dirname(normalizePath(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))))
 REPO <- "C:/Users/ericg/snap_qc_v27"
-source(file.path(REPO, "methods/eval_benchmark/score_ranking.R"))
+source(file.path(REPO, "research/methods/eval_benchmark/score_ranking.R"))
 bench <- read_benchmark(file.path(REPO, "additional_data/eval_benchmark_f1109.rds"))
 stopifnot(startsWith(attr(bench, "frame_sha256"), "08e0e825"))
 ROOT <- file.path(HERE, "followup")      # --smoke: fewer draws, results to smoke/, for a dry run on last night's arms before any new arm exists

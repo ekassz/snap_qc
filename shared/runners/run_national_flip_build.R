@@ -42,7 +42,7 @@ cat(sprintf("flip cells lacking a national list: %s\n",
             paste(SELECT_OVERRIDE$state, SELECT_OVERRIDE$budget, collapse = " | ")))
 
 reg_model_data <- readRDS("reg_model_data.rds")
-source("methods/build_national_only_lists_v2.R")
+source("research/methods/build_national_only_lists_v2.R")
 
 STAGE <- "methods/national_only_lists"
 

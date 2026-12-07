@@ -6,7 +6,7 @@
 # checks it reproduces the record. Pairs are same-seed. Writes
 # readout_f1016.md and readout_f1016_*.csv.
 #   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript methods/v270_seed_replicates/readout_f1016.R
-source("methods/v270_seed_replicates/common.R")
+source("research/methods/v270_seed_replicates/common.R")
 D <- "methods/v270_seed_replicates"
 FINAL_RULES_DIR <- "C:/Users/ericg/snap_qc/methods/v270_seed_replicates"   # the final frame's rule-level files (gitignored .rds)
 out <- character(0); say <- function(...) { l <- sprintf(...); cat(l, "\n"); out <<- c(out, l) }

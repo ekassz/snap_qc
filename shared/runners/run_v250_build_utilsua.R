@@ -8,7 +8,7 @@
 setwd("C:/Users/ericg/snap_qc")
 reg_model_data <- readRDS("reg_model_data.rds")
 RESUME_FROM_CHECKPOINT <- TRUE
-source("methods/v250_build_staged_lists_utilsua_v2.R")
+source("research/methods/v250_build_staged_lists_utilsua_v2.R")
 
 STAGE <- "methods/v250_candidate_lists_utilsua"
 Sys.setenv(V250_STAGE_DIR = file.path(getwd(), STAGE),

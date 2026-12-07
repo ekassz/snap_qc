@@ -6,7 +6,7 @@
 # each frame's test year, so the 2x2 separates the training data from the
 # scored data. Readings: national top 5% / 10% by P(error), and the top 5% /
 # 10% within each state (pooled over states, and the median state).
-source("methods/v270_seed_replicates/common.R")
+source("research/methods/v270_seed_replicates/common.R")
 suppressMessages(library(xgboost))
 OUT <- "methods/munging_drop_diagnosis"
 FRS <- c("f1027", "f1030"); THREADS <- 4L

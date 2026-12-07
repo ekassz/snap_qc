@@ -34,7 +34,7 @@ cat(sprintf("[%s] window %s | arm %s | frame %s (%d rows)\n",
             format(Sys.time(), "%H:%M:%S"), WINDOW, ARM, FRAME, nrow(reg_model_data)))
 RESUME_FROM_CHECKPOINT <- TRUE
 Sys.setenv(BENCH_OUT_DIR = sprintf("methods/v270_cpi_benchmark/%s_%s", WINDOW, ARM))
-source(if (WINDOW == "fy2024") "methods/v250_benchmark_2024_utilrel_v2.R"
+source(if (WINDOW == "fy2024") "research/methods/v250_benchmark_2024_utilrel_v2.R"
        else "methods/v250_benchmark_era2_utilsua_variant_v2.R")
 cat(sprintf("[%s] window %s | arm %s DONE -> %s\n",
             format(Sys.time(), "%H:%M:%S"), WINDOW, ARM, Sys.getenv("BENCH_OUT_DIR")))

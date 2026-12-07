@@ -3,7 +3,7 @@
 # Nothing here writes to state_delivery_lists/. Outputs go to research/methods/case_predictions/s46/out[_smoke]/.
 ROOT <- "C:/Users/ericg/snap_qc_v27"
 Sys.setenv(SR_ROOT = ROOT, SR_WINDOW = "fy2024")
-source(file.path(ROOT, "methods/v270_seed_replicates/common.R"))   # VOCAB19, prep_features, income_pile_rows; setwd(ROOT)
+source(file.path(ROOT, "research/methods/v270_seed_replicates/common.R"))   # VOCAB19, prep_features, income_pile_rows; setwd(ROOT)
 suppressMessages({ library(xgboost); library(ranger); library(digest) })
 
 SMOKE <- identical(Sys.getenv("S46_SMOKE"), "1")

@@ -16,7 +16,7 @@ Sys.setenv(NATL_POOL_CACHE = "methods/v270_candidate_lists/cache/national_pool_1
            V250_UTIL_FEATURE = "utilities_sua")
 stopifnot(file.exists(Sys.getenv("NATL_POOL_CACHE")),
           file.exists(Sys.getenv("NATL_FFP_SRC")))
-source("methods/build_national_only_lists_v2.R")
+source("research/methods/build_national_only_lists_v2.R")
 stopifnot(identical(OUT_DIR, STAGE))
 
 ## ---- step 2: characterization (python, stage-dir + glob overrides) ----------

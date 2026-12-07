@@ -15,8 +15,8 @@
 # Opens FY2019 only. Writes methods/vote_scoring/fy2019/explore_*.csv and
 # frozen_seed<seed>.rds.
 Sys.setenv(SR_WINDOW = "fy2019")
-source("methods/v270_seed_replicates/common.R")
-source("methods/vote_scoring/vote_groups.R")
+source("research/methods/v270_seed_replicates/common.R")
+source("research/methods/vote_scoring/vote_groups.R")
 OUT <- "methods/vote_scoring/fy2019"
 MIN_BIN_ERRS <- 50L; BUDGET <- 0.05; B <- 2000L; NFOLD <- 5L; RS <- c(100L, 200L, 300L)
 set.seed(20261028)

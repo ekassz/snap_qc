@@ -19,8 +19,8 @@
 # Writes methods/stability_fy2324[/smoke]/votes_by_state.csv.
 ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
 Sys.setenv(SR_ROOT = ROOT, SR_WINDOW = "stab23")
-source("methods/v270_seed_replicates/common.R")
-source("methods/vote_scoring/vote_groups.R"); source("methods/vote_scoring/vote_fit.R")
+source("research/methods/v270_seed_replicates/common.R")
+source("research/methods/vote_scoring/vote_groups.R"); source("research/methods/vote_scoring/vote_fit.R")
 VOTE_CAP <- 7L; BUDGETS_V <- c(0.05, 0.10)
 representable <- function(pool) pool[!grepl("count_divisible_by_100", pool$rule, fixed = TRUE), , drop = FALSE]
 WB <- "research/methods/case_predictions/s46/out_f1109_wb"

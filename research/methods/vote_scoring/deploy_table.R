@@ -16,8 +16,8 @@
 # alone). The workbook applies the same cap (make_vote.py, MIN(Votes, 7)). The FY2023 check also reports the
 # uncapped size model's gain, for comparison (columns *_uncapped).
 stopifnot(Sys.getenv("SR_WINDOW") == "fy2022")
-source("methods/v270_seed_replicates/common.R")
-source("methods/vote_scoring/vote_groups.R"); source("methods/vote_scoring/vote_fit.R")
+source("research/methods/v270_seed_replicates/common.R")
+source("research/methods/vote_scoring/vote_groups.R"); source("research/methods/vote_scoring/vote_fit.R")
 OUT <- "methods/vote_scoring/deploy"
 if (SMOKE) OUT <- file.path(OUT, "smoke")
 dir.create(OUT, showWarnings = FALSE)

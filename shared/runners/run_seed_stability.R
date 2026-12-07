@@ -5,5 +5,5 @@ reg_model_data <- readRDS("reg_model_data.rds")
 cat(sprintf("reg_model_data loaded: %d rows, %d cols\n",
             nrow(reg_model_data), ncol(reg_model_data)))
 RESUME_FROM_CHECKPOINT <- TRUE   # a killed run resumes at the last finished stage
-source("methods/seed_stability_v2.R", echo = FALSE)
+source("research/methods/seed_stability_v2.R", echo = FALSE)
 cat("\n=== seed stability run complete ===\n")

@@ -1,7 +1,7 @@
 # Scores a case ranking on the evaluation benchmark (additional_data/eval_benchmark_<TAG>.rds), the way findings
 # §46-§52 and the results map do. Built 2026-11-12 with build_eval_benchmark.R.
 #
-#   source("methods/eval_benchmark/score_ranking.R")
+#   source("research/methods/eval_benchmark/score_ranking.R")
 #   bench <- read_benchmark()                                   # additional_data/eval_benchmark_f1109.rds
 #   tab <- score_ranking(bench, score, year = "2024")            # per state, at 5% and 10%
 #   summarise_ranking(tab)                                      # pooled and median-state figures

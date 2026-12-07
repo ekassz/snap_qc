@@ -1,7 +1,7 @@
 # WA's two preauthorization tests (note from WA, 2026-10-31) on f1027 and f1030,
 # FY2022-24: does the recreation change (419044a) take them away?
 #   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript methods/munging_drop_diagnosis/wa_rules.R
-source("methods/munging_drop_diagnosis/probe_lib.R")
+source("research/methods/munging_drop_diagnosis/probe_lib.R")
 OUT <- "methods/munging_drop_diagnosis"
 RULES <- list(
   test1_old = function(d) d$earned_by_hh_size > 300 & d$rawben_rel_max > 0.6 & d$shelter_expenses_by_hh_size < 300,

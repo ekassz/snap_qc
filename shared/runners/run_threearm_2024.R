@@ -4,4 +4,4 @@
 setwd(dirname(dirname(normalizePath(sub("--file=", "",
   grep("^--file=", commandArgs(FALSE), value = TRUE)[1])))))
 reg_model_data <- readRDS("reg_model_data.rds")
-source("methods/threearm_lists_2024_v2.R")
+source("research/methods/threearm_lists_2024_v2.R")

@@ -13,8 +13,8 @@
 ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
 SET <- commandArgs(TRUE)[1]; stopifnot(SET %in% c("map", "y2y"))
 Sys.setenv(SR_ROOT = ROOT, SR_WINDOW = if (SET == "map") "fy2024" else "stab24")
-source("methods/v270_seed_replicates/common.R")
-source("methods/vote_scoring/vote_groups.R"); source("methods/vote_scoring/vote_fit.R")
+source("research/methods/v270_seed_replicates/common.R")
+source("research/methods/vote_scoring/vote_groups.R"); source("research/methods/vote_scoring/vote_fit.R")
 OUTD <- "methods/included_rules_vote/dedup"; dir.create(OUTD, showWarnings = FALSE)
 representable <- function(pool) pool[!grepl("count_divisible_by_100", pool$rule, fixed = TRUE), , drop = FALSE]
 F <- load_frame("f1109"); tr <- which(F$is_tr); te <- which(F$yr == "2024"); NT <- length(te)

@@ -11,7 +11,7 @@
 # Writes methods/eval_benchmark/state_year_rates_f1109.csv. Run from the repository root.
 suppressMessages(library(haven))
 stopifnot(file.exists("methods/eval_benchmark/score_ranking.R"))
-source("methods/eval_benchmark/score_ranking.R")
+source("research/methods/eval_benchmark/score_ranking.R")
 bench <- read_benchmark()
 YEARS <- c("2017", "2018", "2019", "2022", "2023", "2024")
 fips <- read.csv("additional_data/state_data.csv", check.names = FALSE); names(fips) <- sub("^﻿", "", names(fips))

@@ -9,7 +9,7 @@
 # Nothing is refit; check 1-3 read stored scores. Run from the repository root:
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/eval_benchmark/check_eval_benchmark.R
 REPO <- getwd(); stopifnot(file.exists(file.path(REPO, "methods/eval_benchmark/score_ranking.R")))
-source(file.path(REPO, "methods/eval_benchmark/score_ranking.R"))
+source(file.path(REPO, "research/methods/eval_benchmark/score_ranking.R"))
 bench <- read_benchmark(file.path(REPO, "additional_data/eval_benchmark_f1109.rds"))
 stopifnot(startsWith(attr(bench, "frame_sha256"), "08e0e825"), nrow(bench) == 237557L)
 

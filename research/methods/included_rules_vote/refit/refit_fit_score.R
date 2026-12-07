@@ -16,8 +16,8 @@
 # scorer_A.rds, scorer_B.rds, scorer_A_issued.rds (window A on the issued benefit: the shipping candidate).
 ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
 Sys.setenv(SR_ROOT = ROOT, SR_WINDOW = "fy2022")
-suppressMessages({source("methods/v270_seed_replicates/common.R")
-  source("methods/vote_scoring/vote_groups.R"); source("methods/vote_scoring/vote_fit.R")})
+suppressMessages({source("research/methods/v270_seed_replicates/common.R")
+  source("research/methods/vote_scoring/vote_groups.R"); source("research/methods/vote_scoring/vote_fit.R")})
 SMOKE <- identical(Sys.getenv("SMOKE"), "1")
 VOTE_CAP <- 7L; BUD <- c(0.05, 0.10); NB <- as.integer(Sys.getenv("NBOOT", "2000"))
 SEEDS <- if (SMOKE) 117L else 117:119

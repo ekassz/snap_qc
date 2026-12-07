@@ -5,7 +5,7 @@
 # Rows are matched on fiscal year x state x household number; the label stays
 # the base frame's unless the swap is "label". Probe: FY2022-23 -> FY2024 and
 # three xgboost seeds (117-119), averaged.
-source("methods/munging_drop_diagnosis/probe_lib.R")
+source("research/methods/munging_drop_diagnosis/probe_lib.R")
 OUT <- "methods/munging_drop_diagnosis"
 A <- probe_frame(FRAMES[["f1027"]]); B <- probe_frame(FRAMES[["f1030"]])
 A <- A[A$fiscal_year %in% 2022:2024, ]; B <- B[B$fiscal_year %in% 2022:2024, ]

@@ -7,10 +7,10 @@
 # Writes methods/vote_scoring/deploy/vote_rules_<years>.csv in the delivery-list
 # columns rule_selection.py reads, plus group (e.g. "1-007": size group 1, group 7).
 WINDOW_ARG <- Sys.getenv("SR_WINDOW"); stopifnot(WINDOW_ARG %in% c("fy2024", "deploy"))
-source("methods/v270_seed_replicates/common.R")
+source("research/methods/v270_seed_replicates/common.R")
 # SR_FRAME (2026-10-29): the frame the pool was mined on; f1027 = staging frame eb989fda
 FR <- Sys.getenv("SR_FRAME", "final"); stopifnot(FR %in% names(FRAMES))
-source("methods/vote_scoring/vote_groups.R")
+source("research/methods/vote_scoring/vote_groups.R")
 POOL <- Sys.getenv("VOTE_POOL", c(fy2024 = "methods/v270_cpi_benchmark/fy2024_cpi/cache/bench_national_117.rds",
                                   deploy = pool_file(FR, 117L))[[WINDOW]])   # POOL_DIR (smoke-aware)
 OUT <- "methods/vote_scoring/deploy"

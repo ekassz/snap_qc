@@ -12,8 +12,8 @@
 # Writes research/methods/case_predictions/s46/<S46_OUT>/wb/.
 ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT); Sys.setenv(SR_ROOT = ROOT)
 PHASE <- commandArgs(TRUE)[1]; stopifnot(PHASE %in% c("votes", "score"), Sys.getenv("SR_FRAME") == "f1030", Sys.getenv("SMOKE") == "")
-source("methods/v270_seed_replicates/common.R")
-source("methods/vote_scoring/vote_groups.R"); source("methods/vote_scoring/vote_fit.R")
+source("research/methods/v270_seed_replicates/common.R")
+source("research/methods/vote_scoring/vote_groups.R"); source("research/methods/vote_scoring/vote_fit.R")
 OUT <- file.path(ROOT, "research/methods/case_predictions/s46", Sys.getenv("S46_OUT", "out_a2"), "wb")
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 logf <- file.path(dirname(OUT), "s46_log.txt")

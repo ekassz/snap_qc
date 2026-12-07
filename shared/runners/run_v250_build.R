@@ -12,7 +12,7 @@
 setwd("C:/Users/ericg/snap_qc")
 reg_model_data <- readRDS("reg_model_data.rds")
 RESUME_FROM_CHECKPOINT <- TRUE
-source("methods/v250_build_staged_lists_v2.R")
+source("research/methods/v250_build_staged_lists_v2.R")
 
 ## ---- step 2: characterization (python) --------------------------------------
 cat(sprintf("[%s] step 2: characterization sheet ...\n",

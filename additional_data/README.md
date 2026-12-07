@@ -240,7 +240,7 @@ the $5 cutoff, and the keep and flag rules in words.
 ### How a ranking is scored
 
 ```r
-source("methods/eval_benchmark/score_ranking.R")
+source("research/methods/eval_benchmark/score_ranking.R")
 bench <- read_benchmark()                         # this file
 tab <- score_ranking(bench, score, year = "2024") # per state, at 5% and 10%
 summarise_ranking(tab)                            # pooled and median-state figures

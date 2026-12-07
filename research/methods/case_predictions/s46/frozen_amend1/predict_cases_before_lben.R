@@ -28,7 +28,7 @@
 # e.g.  SR_FRAME=f1030 SR_ROOT=C:/Users/ericg/snap_qc_v27 SR_WINDOW=fy2022 PC_MODE=evaluate \
 #         Rscript research/methods/case_predictions/predict_cases.R
 # SMOKE=1 runs 40-tree engines and 2 folds.
-source("methods/v270_seed_replicates/common.R")
+source("research/methods/v270_seed_replicates/common.R")
 suppressMessages({ library(xgboost); library(ranger) })
 MODE <- Sys.getenv("PC_MODE", "evaluate")
 stopifnot(MODE %in% c("evaluate", "fit", "predict"))

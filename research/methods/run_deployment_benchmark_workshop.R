@@ -8,5 +8,5 @@ TARGETS <- c("Maine", "Maryland", "Missouri", "Massachusetts",
              "District of Columbia", "Tennessee")
 APPROACHES <- c("own_state", "national_all")
 OUT_CSV_NAME <- "deployment_menu_workshop_extension.csv"
-source("methods/deployment_benchmark_train2223_test24.R")
+source("research/methods/deployment_benchmark_train2223_test24.R")
 cat("\n=== workshop extension complete ===\n")

@@ -28,7 +28,7 @@
 #     deploy step computed inside the bundle; a mismatch stops the script.
 #   PC_BUNDLE (default s46/out_f1109/deploy_B_bundle.rds); SNAP_LIST_DIR (default state_delivery_lists).
 #   The frame read for in-sample scoring and the check is the bundle's own (b$frame).
-source("methods/v270_seed_replicates/common.R")   # FRAMES, VOCAB19, prep_features, hh_group_of, flags_for_rules, stamp
+source("research/methods/v270_seed_replicates/common.R")   # FRAMES, VOCAB19, prep_features, hh_group_of, flags_for_rules, stamp
 suppressMessages(library(xgboost))
 MODE <- Sys.getenv("PC_MODE", "predict"); stopifnot(MODE %in% c("predict", "check"))
 OUT <- "research/methods/case_predictions"

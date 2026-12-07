@@ -2,7 +2,7 @@
 # of Ben's recreation commits (built by the munging script in the detached
 # worktree C:/Users/ericg/snap_qc_bisect into C:/Users/ericg/snap_qc_bisect_frames).
 #   SR_ROOT=C:/Users/ericg/snap_qc_v27 Rscript methods/munging_drop_diagnosis/bisect_probe.R
-source("methods/munging_drop_diagnosis/probe_lib.R")
+source("research/methods/munging_drop_diagnosis/probe_lib.R")
 OUT <- "methods/munging_drop_diagnosis"
 DIR <- "C:/Users/ericg/snap_qc_bisect_frames"
 CHECKPOINTS <- c(

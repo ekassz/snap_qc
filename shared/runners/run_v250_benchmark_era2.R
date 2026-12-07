@@ -12,7 +12,7 @@ for (arm in c("baseline", "variant")) {
   e <- new.env(parent = globalenv())
   assign("reg_model_data", reg_model_data, envir = e)
   assign("RESUME_FROM_CHECKPOINT", RESUME_FROM_CHECKPOINT, envir = e)
-  source(if (arm == "baseline") "methods/v250_benchmark_era2_baseline_v2.R"
+  source(if (arm == "baseline") "research/methods/v250_benchmark_era2_baseline_v2.R"
          else "methods/v250_benchmark_era2_utilsua_variant_v2.R", local = e)
   rm(e); invisible(gc())
 }

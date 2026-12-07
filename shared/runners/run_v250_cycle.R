@@ -11,7 +11,7 @@ setwd("C:/Users/ericg/snap_qc")
 reg_model_data <- readRDS("reg_model_data.rds")
 RESUME_FROM_CHECKPOINT <- TRUE
 cat(sprintf("[%s] === CYCLE STEP 1: benchmark ===\n", format(Sys.time(), "%H:%M:%S")))
-source("methods/v250_benchmark_2024_v2.R")
+source("research/methods/v250_benchmark_2024_v2.R")
 rm(list = setdiff(ls(), character(0))); invisible(gc())
 cat(sprintf("[%s] === CYCLE STEP 2: staged production build ===\n",
             format(Sys.time(), "%H:%M:%S")))

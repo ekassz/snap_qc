@@ -1,6 +1,6 @@
 # Shared probe for steps 3-5 of plan.md (2026-10-31): the miners' xgboost
 # settings on VOCAB19, one model per household-size group, FY2022-23 -> FY2024.
-source("methods/v270_seed_replicates/common.R")
+source("research/methods/v270_seed_replicates/common.R")
 suppressMessages(library(xgboost))
 PROBE_THREADS <- 4L
 

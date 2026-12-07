@@ -11,8 +11,8 @@
 # mining years). VS_SMOKE=1 runs every step at token sizes into a smoke folder.
 # Writes methods/vote_scoring/confirm/<window>/*.csv; confirm_readout.R reads them.
 WINDOW_ARG <- Sys.getenv("SR_WINDOW"); stopifnot(WINDOW_ARG %in% c("fy2022", "fy2024"))
-source("methods/v270_seed_replicates/common.R")
-source("methods/vote_scoring/vote_groups.R"); source("methods/vote_scoring/vote_fit.R")
+source("research/methods/v270_seed_replicates/common.R")
+source("research/methods/vote_scoring/vote_groups.R"); source("research/methods/vote_scoring/vote_fit.R")
 suppressPackageStartupMessages({ library(glmnet); library(xgboost); library(Matrix) })
 VS_SMOKE <- identical(Sys.getenv("VS_SMOKE"), "1")
 B <- if (VS_SMOKE) 10L else 2000L; NPERM <- if (VS_SMOKE) 4L else 200L

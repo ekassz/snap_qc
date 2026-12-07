@@ -7,8 +7,8 @@
 # bootstrap. Writes confirm/<window>/top5_cases_seed*.csv (one row per listed
 # case) and confirm/<window>/top5_states.csv (one row per state x seed).
 WINDOW_ARG <- Sys.getenv("SR_WINDOW"); stopifnot(WINDOW_ARG %in% c("fy2022", "fy2024"))
-source("methods/v270_seed_replicates/common.R")
-source("methods/vote_scoring/vote_groups.R"); source("methods/vote_scoring/vote_fit.R")
+source("research/methods/v270_seed_replicates/common.R")
+source("research/methods/vote_scoring/vote_groups.R"); source("research/methods/vote_scoring/vote_fit.R")
 OUT <- file.path("methods/vote_scoring/confirm", WINDOW)
 POOLS <- list(
   fy2022 = c(`117` = "methods/v270_cpi_benchmark/fy2022_cpi/cache/bench_national_117.rds",

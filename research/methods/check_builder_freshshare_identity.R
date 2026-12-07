@@ -12,7 +12,7 @@
 # state_delivery_lists/ is never written. The committed lists are any-error
 # vocabulary, so MINING_FRAMES is pinned to "any_error".
 # Expects `reg_model_data`. Run:
-#   Rscript -e "reg_model_data <- readRDS('reg_model_data.rds'); source('methods/check_builder_freshshare_identity.R')"
+#   Rscript -e "reg_model_data <- readRDS('reg_model_data.rds'); source('research/methods/check_builder_freshshare_identity.R')"
 
 if (!exists("reg_model_data")) reg_model_data <- readRDS("reg_model_data.rds")
 

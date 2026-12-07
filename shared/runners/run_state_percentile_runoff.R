@@ -5,4 +5,4 @@
 setwd("C:/Users/ericg/snap_qc")
 reg_model_data <- readRDS("reg_model_data.rds")
 RESUME_FROM_CHECKPOINT <- TRUE
-source("methods/state_percentile_runoff_v2.R")
+source("research/methods/state_percentile_runoff_v2.R")

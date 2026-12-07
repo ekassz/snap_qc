@@ -58,7 +58,7 @@ characterize <- function(dir, glob) {
 reg_model_data <- readRDS("reg_model_data.rds")
 RESUME_FROM_CHECKPOINT <- TRUE
 Sys.setenv(V250_OUT_DIR = STAGE)
-source("methods/v250_build_staged_lists_utilsua_v2.R")
+source("research/methods/v250_build_staged_lists_utilsua_v2.R")
 stopifnot(identical(OUT_DIR, STAGE), PILE_GATE)
 bs_blend <- bs
 
@@ -83,7 +83,7 @@ Sys.setenv(NATL_POOL_CACHE = file.path(STAGE, "cache", "national_pool_117.rds"),
            NATL_OUT_DIR = NSTAGE,
            NATL_FFP_SRC = file.path(STAGE, "frame_for_profiles.csv"),
            V250_UTIL_FEATURE = "utilities_sua")
-source("methods/build_national_only_lists_v2.R")
+source("research/methods/build_national_only_lists_v2.R")
 stopifnot(identical(OUT_DIR, NSTAGE), PILE_GATE)
 bs_natl <- bs
 

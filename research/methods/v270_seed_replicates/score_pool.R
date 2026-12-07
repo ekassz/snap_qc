@@ -14,7 +14,7 @@
 # SR_POOL=<path> scores another admitted pool file (the three-seed pooled pool,
 # or the benchmark's cached seed-117 pool for the anchor); SR_TAG names its
 # outputs; SR_STATES limits the states (comma-separated); SR_SKIP_RULES=1 skips (a).
-source("methods/v270_seed_replicates/common.R")
+source("research/methods/v270_seed_replicates/common.R")
 FR <- Sys.getenv("SR_FRAME"); SEED <- suppressWarnings(as.integer(Sys.getenv("SR_SEED")))
 stopifnot(FR %in% names(FRAMES))
 POOL <- Sys.getenv("SR_POOL", if (is.na(SEED)) "" else pool_file(FR, SEED, "admitted"))

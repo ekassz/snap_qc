@@ -10,7 +10,7 @@
 # rate with the mark; (b) a probe on the marks alone; (c) the share of the main
 # probe's top-5% errors that carry a mark; (d) the main probe's FY2024 reading
 # on cases with no mark on either frame.
-source("methods/munging_drop_diagnosis/probe_lib.R")
+source("research/methods/munging_drop_diagnosis/probe_lib.R")
 OUT <- "methods/munging_drop_diagnosis"
 MARKS <- c("unc_at_max", "unc_at_min", "shelter_at_cap", "small_amount")
 marks_of <- function(d) {

@@ -12,7 +12,7 @@
 # its weight sits on a state's top 2% of cases; it is kept for the link to how B was chosen.
 HERE <- dirname(normalizePath(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))))
 REPO <- "C:/Users/ericg/snap_qc_v27"
-source(file.path(REPO, "methods/eval_benchmark/score_ranking.R"))
+source(file.path(REPO, "research/methods/eval_benchmark/score_ranking.R"))
 bench <- read_benchmark(file.path(REPO, "additional_data/eval_benchmark_f1109.rds"))
 stopifnot(startsWith(attr(bench, "frame_sha256"), "08e0e825"))
 RES <- file.path(HERE, "results"); dir.create(RES, showWarnings = FALSE)

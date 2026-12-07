@@ -19,7 +19,7 @@ src <- sub('FRAMES[["f1030"]]', "FRAMES[[frame]]", src, fixed = TRUE); src <- su
 load_s46 <- eval(parse(text = src)); FRAME <- "f1109"
 stopifnot(startsWith(digest(file = FRAMES[["f1109"]], algo = "sha256"), "08e0e825"))
 
-source(file.path(REPO, "methods/eval_benchmark/score_ranking.R"))
+source(file.path(REPO, "research/methods/eval_benchmark/score_ranking.R"))
 bench <- read_benchmark(file.path(REPO, "additional_data/eval_benchmark_f1109.rds"))
 stopifnot(startsWith(attr(bench, "frame_sha256"), "08e0e825"), nrow(bench) == 237557L)
 meth <- method_of(); stopifnot(meth == "holdout")

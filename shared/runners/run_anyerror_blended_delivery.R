@@ -12,4 +12,4 @@
 # States run alphabetically. Pre-set DELIVERY_STATES before source() to pick a
 # subset; the national pool is always built over all 49 regardless.
 reg_model_data <- readRDS("reg_model_data.rds")
-source("methods/build_anyerror_blended_delivery_v2.R")
+source("research/methods/build_anyerror_blended_delivery_v2.R")

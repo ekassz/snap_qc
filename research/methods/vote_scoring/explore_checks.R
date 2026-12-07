@@ -2,7 +2,7 @@
 # the curve's top bins (seed 117), and every confirmation pool's mining years (n and k re-derived for 300 rules).
 #   Rscript methods/vote_scoring/explore_checks.R > methods/vote_scoring/fy2019/logs/explore_checks.log
 Sys.setenv(SR_WINDOW = "fy2019")
-source("methods/v270_seed_replicates/common.R"); source("methods/vote_scoring/vote_groups.R")
+source("research/methods/v270_seed_replicates/common.R"); source("research/methods/vote_scoring/vote_groups.R")
 F <- load_frame("final"); te <- which(F$yr == "2019")
 cat(sprintf("FY2019 random ordering: $%.2f per reviewed case\n", sum(F$ed[te]) / length(te)))
 g <- readRDS("methods/vote_scoring/fy2019/explore_groups.rds")[["117"]]

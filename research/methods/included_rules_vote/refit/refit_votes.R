@@ -9,8 +9,8 @@
 ROOT <- "C:/Users/ericg/snap_qc_v27"; setwd(ROOT)
 SEED <- as.integer(commandArgs(TRUE)[1]); stopifnot(SEED %in% 117:119)
 Sys.setenv(SR_ROOT = ROOT, SR_WINDOW = "fy2022")
-source("methods/v270_seed_replicates/common.R")
-source("methods/vote_scoring/vote_groups.R"); source("methods/vote_scoring/vote_fit.R")
+source("research/methods/v270_seed_replicates/common.R")
+source("research/methods/vote_scoring/vote_groups.R"); source("research/methods/vote_scoring/vote_fit.R")
 stopifnot(identical(TRAIN_YEARS, c("2017", "2018", "2019")))
 OUTD <- "methods/included_rules_vote/refit"; dir.create(OUTD, showWarnings = FALSE)
 representable <- function(pool) pool[!grepl("count_divisible_by_100", pool$rule, fixed = TRUE), , drop = FALSE]
