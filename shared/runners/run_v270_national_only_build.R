@@ -8,7 +8,7 @@
 # to the shipped characterization sheet. Nothing is committed.
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" runners/run_v270_national_only_build.R > v270_national_only_build.log 2>&1
 setwd("C:/Users/ericg/snap_qc")
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 STAGE <- "methods/v270_national_only_lists"
 Sys.setenv(NATL_POOL_CACHE = "methods/v270_candidate_lists/cache/national_pool_117.rds",
            NATL_OUT_DIR = STAGE,

@@ -30,7 +30,7 @@
 # Run from the worktree root. Outputs -> methods/cpi_inflate_test/out/.
 
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 ERA   <- Sys.getenv("CPI_ERA"); ARM <- Sys.getenv("CPI_ARM")
 SMOKE <- identical(Sys.getenv("SMOKE"), "1")

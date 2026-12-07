@@ -6,7 +6,7 @@
 # lists are results FOR the promoted definition; if not, promotion
 # changed the variable and everything downstream must be re-run.
 suppressMessages(library(dplyr))
-d <- readRDS("reg_model_data.rds")
+d <- readRDS("additional_data/reg_model_data.rds")
 stopifnot("utilities_sua" %in% names(d))
 mode_pos <- function(x) {
   x <- round(x[x > 0])

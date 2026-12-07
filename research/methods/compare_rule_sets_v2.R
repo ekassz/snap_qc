@@ -18,7 +18,7 @@
 # ──────────────────────────────────────────────────────────────────────────────
 
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 OLD_CSV <- "inclusion_rules_by_hh_size_v2/run3_singleelement_frame/final_rules_highprecision_all_frames.csv"
 NEW_CSV <- "inclusion_rules_by_hh_size_v2/final_rules_highprecision_all_frames.csv"

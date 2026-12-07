@@ -14,7 +14,7 @@
 # Reads cached mines only. Mines nothing. Expects `reg_model_data` not at all.
 
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 MINES  <- "methods/state_similarity_v2/crossfit_ranking_train2223_test24/mines"
 OUT    <- "methods/national_only_xfit"

@@ -11,7 +11,7 @@
 #
 #   Rscript methods/draw_mine_big_filter_stringently.R
 suppressMessages({library(ggplot2); library(dplyr)})
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 sw <- read.csv("methods/parameter_tuning_v2/v2_lcbz_sweeps.csv", check.names = FALSE)
 

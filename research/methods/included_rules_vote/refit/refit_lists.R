@@ -21,7 +21,7 @@ VK <- readRDS(file.path(OUTD, sprintf("votekeys_seed%d.rds", SEED)))$key; stopif
 stopifnot(file.exists(file.path(POOLS, sprintf("admitted_f1109_seed%d.rds", SEED))),
           identical(attr(readRDS(file.path(POOLS, sprintf("admitted_f1109_seed%d.rds", SEED))), "train_years"),
                     c("2017", "2018", "2019")),
-          startsWith(digest::digest(file = "reg_model_data.rds", algo = "sha256"), "08e0e825"))
+          startsWith(digest::digest(file = "additional_data/reg_model_data.rds", algo = "sha256"), "08e0e825"))
 swap <- function(src, pairs) {
   for (p in pairs) {
     n <- lengths(regmatches(src, gregexpr(p[1], src, fixed = TRUE)))

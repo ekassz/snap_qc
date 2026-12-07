@@ -3,8 +3,8 @@ library(rpart)
 library(rpart.plot)
 
 
-source("regression_tree_plots_simplified.R")
-source("regression_tree_functions.R")
+source("5_regression_trees/helpers/tree_visualization_helpers/regression_tree_plots_simplified.R")
+source("5_regression_trees/helpers/tree_visualization_helpers/regression_tree_functions.R")
 
 states <- unique(reg_model_data$state)
 

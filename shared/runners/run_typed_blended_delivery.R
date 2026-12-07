@@ -12,5 +12,5 @@
 #
 # States run alphabetically. Pre-set DELIVERY_STATES before source() to pick a
 # different subset; the national pool is always mined over all 49 regardless.
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 source("research/methods/build_typed_blended_delivery_v2.R")

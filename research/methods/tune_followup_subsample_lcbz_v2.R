@@ -15,13 +15,13 @@
 #   isolating the exact trade observed) and sweep z in {0.8416 (80%),
 #   1.2816 (90%), 1.645 (95%), 2.326 (99%)} over both.
 #
-# Frame: any_error. Expects `reg_model_data`. Outputs -> methods/parameter_tuning_v2/.
+# Frame: any_error. Expects `reg_model_data`. Outputs -> research/methods/parameter_tuning_v2/.
 # ──────────────────────────────────────────────────────────────────────────────
 
 library(dplyr)
 library(ggplot2)
 library(xgboost)
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 set.seed(117)
 
 ## ── 0. Config ─────────────────────────────────────────────────────────────────

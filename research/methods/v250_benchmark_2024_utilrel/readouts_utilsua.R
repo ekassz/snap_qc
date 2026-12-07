@@ -84,7 +84,7 @@ cat(sprintf("== readout 3a: family representation ==\n"))
 cat(sprintf("  utilities_sua rules in the admitted national pool: %d of %d (%.1f%%) [baseline utilities: 26.9%%]\n\n",
             sum(fam), nrow(pool), 100 * mean(fam)))
 
-d <- readRDS("reg_model_data.rds")
+d <- readRDS("additional_data/reg_model_data.rds")
 # utilities_sua is a frame column since the 2026-08-22 promotion
 # (features.R add_sua_tier); the test-year slice carries it already
 stopifnot("utilities_sua" %in% names(d))

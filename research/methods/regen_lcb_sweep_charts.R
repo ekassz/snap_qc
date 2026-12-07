@@ -3,7 +3,7 @@
 # Plot code mirrors INCL_find_inclusion_rules_by_hh_size_v2.R.
 
 suppressMessages({library(dplyr); library(ggplot2)})
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 FOLDERS <- c("inclusion_rules_by_hh_size_v2",
              "inclusion_rules_by_hh_size_v2/run3_singleelement_frame")

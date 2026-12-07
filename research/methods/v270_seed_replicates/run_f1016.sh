@@ -48,15 +48,15 @@ step() {   # step <label> <logfile> <env assignments...> -- <script>
 }
 finish() { kill $WATCH 2>/dev/null; stamp "=== f1016 chain $1"; exit 0; }
 
-# 1. frame rebuild (writes reg_model_data.rds to this worktree's root)
+# 1. frame rebuild (writes additional_data/reg_model_data.rds)
 if [ "$SKIP_REBUILD" != "1" ]; then
   touch "$L/rebuild_start"
   step "frame rebuild" "$L/munging.log" SR_DUMMY=1 -- 1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R || finish "STOPPED (rebuild failed)"
   grep -A1 "CHECK" "$L/munging.log" | head -20 >> "$LOG"
-  [ reg_model_data.rds -nt "$L/rebuild_start" ] || finish "STOPPED (reg_model_data.rds was not rewritten)"
-  cp reg_model_data.rds "$FRAME_COPY" || finish "STOPPED (frame copy failed)"
+  [ additional_data/reg_model_data.rds -nt "$L/rebuild_start" ] || finish "STOPPED (additional_data/reg_model_data.rds was not rewritten)"
+  cp additional_data/reg_model_data.rds "$FRAME_COPY" || finish "STOPPED (frame copy failed)"
 fi
-FH=$(sha256sum /c/Users/ericg/snap_qc/reg_model_data.rds | cut -c1-16)
+FH=$(sha256sum /c/Users/ericg/snap_qc/additional_data/reg_model_data.rds | cut -c1-16)
 stamp "frames: f1016 $(sha256sum "$FRAME_COPY" | cut -c1-16) | final $FH (expected 1dbe8733ad0f30bc)"
 [ "$FH" = "1dbe8733ad0f30bc" ] || finish "STOPPED (the final frame in the main checkout is not the v2.7 final frame)"
 

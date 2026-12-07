@@ -6,7 +6,7 @@
 # Output: presentation_figures/replication_selection_studies.png
 
 suppressMessages({library(dplyr); library(ggplot2)})
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 lab23 <- "judged on 2023 (chose the config)"
 lab24 <- "verdict on 2024 (never judged anything)"

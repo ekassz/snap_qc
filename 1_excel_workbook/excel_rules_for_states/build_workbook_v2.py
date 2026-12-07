@@ -9,7 +9,7 @@ in tuning.py never fires at public-QC sample sizes and cannot re-run inside
 Excel on a state's pasted data, so the workbook no longer carries it. The
 workbook measures the delivered lists; it does not modify them. tuning.py
 stays in the package for pipeline-side use on a state's internal data
-(methods/tuning_principles.md).
+(research/methods/tuning_principles.md).
 
 Sheets produced (names from workbook_layout.py):
   Step 3. Select Rules   the effective rule list (blended delivery list after
@@ -83,11 +83,11 @@ def _find_repo(start):
         cands += [d, os.path.join(d, 'snap_qc')]
         d = os.path.dirname(d)
     for c in cands:
-        if (os.path.isfile(os.path.join(c, 'reg_model_data.rds'))
-                and os.path.isfile(os.path.join(c, 'rule_mining_helpers.R'))):
+        if (os.path.isfile(os.path.join(c, 'additional_data', 'reg_model_data.rds'))
+                and os.path.isfile(os.path.join(c, 'shared', 'rule_mining_helpers.R'))):
             return os.path.abspath(c)
-    raise SystemExit('cannot find the snap_qc checkout (needs reg_model_data.rds, '
-                     'written by the munging script, and rule_mining_helpers.R); '
+    raise SystemExit('cannot find the snap_qc checkout (needs additional_data/reg_model_data.rds, '
+                     'written by the munging script, and shared/rule_mining_helpers.R); '
                      'set SNAP_REPO')
 
 
@@ -118,7 +118,7 @@ STRATA       = ['1', '2-3', '4+']
 NSLOTS       = 4               # condition slots in the grid engine
 
 # The tuning contract. Defaults live in tuning.TuningConfig (and are documented
-# in methods/tuning_principles.md); states.py may override per deployment.
+# in research/methods/tuning_principles.md); states.py may override per deployment.
 TCFG         = tuning.TuningConfig(**getattr(STATE_REGISTRY, 'TUNING', {}))
 PREC_FLOOR   = TCFG.min_variant_precision   # applied to a BOUND, not raw precision
 MIN_FLAGGED  = TCFG.min_support             # the non-negotiable support floor
@@ -128,7 +128,7 @@ RECALL_FLOOR = 0.0                          # v1 device; the objective is dollar
 # ══════════════════════════════════════════════════════════════════════════════
 # 1. LOAD THE STATE DATASET from the munged modelling frame
 #
-# The delivery rules were mined on reg_model_data.rds, whose variables the
+# The delivery rules were mined on additional_data/reg_model_data.rds, whose variables the
 # munging script restores to their pre-QC-process values
 # (1_data_munging_..._for_using_public_qc_data.R, correct_variables <- TRUE).
 # Scoring them against anything else compares thresholds to a different scale:
@@ -156,7 +156,7 @@ def _rscript():
         elif shutil.which(c):
             return shutil.which(c)
     raise SystemExit('Rscript not found; set RSCRIPT to its full path. The state '
-                     'frame comes from reg_model_data.rds via export_state_frame.R.')
+                     'frame comes from additional_data/reg_model_data.rds via export_state_frame.R.')
 
 
 def _export_frame():
@@ -978,7 +978,7 @@ wb.calculation.fullCalcOnLoad = True
 # always refused, and it could not re-run inside Excel on a state's pasted
 # data anyway. The workbook measures the delivered lists; it does not modify
 # them. The tuning machinery stays in tuning.py for pipeline-side use on a
-# state's internal data (methods/tuning_principles.md).
+# state's internal data (research/methods/tuning_principles.md).
 # ══════════════════════════════════════════════════════════════════════════════
 is_err_all = (df['over_threshold'] == 1).values
 ed_all = np.where(is_err_all, df['total_error_amount'].fillna(0).values, 0)

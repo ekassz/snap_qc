@@ -49,21 +49,21 @@ high-frequency read-only commands.
 
 The pipeline reads two things:
 
-1. **`reg_model_data.rds`** at the workspace root — the built modelling frame,
-   gitignored and NOT in the image. It rides in through the workspace bind
+1. **`additional_data/reg_model_data.rds`** — the built modelling frame,
+   tracked in the repo. It rides in through the workspace bind
    mount, so if it's present on the host it's present in the container.
    **Almost all current work** (auditions, sweeps, benchmarks, delivery
    builds) reads only this file.
-2. **Raw QC `.sav` files** at `qc_data/` — needed only to *rebuild*
-   `reg_model_data.rds` from scratch. These are tracked in the repo, so they
-   arrive through the workspace bind mount at `/workspace/qc_data` with no
+2. **Raw QC `.sav` files** at `additional_data/qc_data/` — needed only to *rebuild*
+   `additional_data/reg_model_data.rds` from scratch. These are tracked in the repo, so they
+   arrive through the workspace bind mount at `/workspace/additional_data/qc_data` with no
    extra setup. The munging script resolves its paths with `here()`, which is
    `/workspace` in this container, so an in-container rebuild just works.
 
 The `QC_DATA_DIR` env var and the `/data/qc` bind mount predate the `here()`
 change and are now vestigial — nothing reads them. They are left in place
 because they cost nothing; ignore them unless you keep raw data outside the
-repo, in which case symlink it to `/workspace/qc_data`.
+repo, in which case symlink it to `/workspace/additional_data/qc_data`.
 
 ## Resuming long jobs
 

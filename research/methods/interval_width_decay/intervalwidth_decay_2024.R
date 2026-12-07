@@ -20,7 +20,7 @@ pool <- readRDS(POOL)
 cat(sprintf("pool: %d rules (train era 2022-2023)\n", nrow(pool)))
 
 # held-out year: FY2024, all states, pipeline error convention
-d <- readRDS("reg_model_data.rds")
+d <- readRDS("additional_data/reg_model_data.rds")
 h <- d %>% filter(as.character(fiscal_year) == "2024")
 hh_num <- suppressWarnings(as.numeric(as.character(h$cert_HH_size_FS_n)))
 h$hh_group <- ifelse(hh_num <= 1, "1", ifelse(hh_num <= 3, "2-3", "4+"))

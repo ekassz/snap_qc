@@ -71,7 +71,7 @@ The rules tab presents a POTENTIAL rule list for the state to evaluate; nothing 
 ### The Data-tab contract
 
 The light-yellow block is what a state supplies: 23 columns carrying generic
-reported-value concept names in `features.R`'s `state_col_map` style —
+reported-value concept names in `shared/features.R`'s `state_col_map` style —
 `HOUSEHOLD_SIZE`, `EARNED_INCOME`, `UNEARNED_INCOME`, `MEDICAL_DEDUCTION`,
 `DEPENDENT_CARE_DEDUCTION`, `CHILD_SUPPORT_EXPENSES` (child support
 payments; in most cases the same as the deduction amount, and the original
@@ -130,7 +130,7 @@ python 1_excel_workbook/excel_rules_for_states/crosscheck_rules.py WA   # exit 0
 
 Re-implements the workbook's EFFECTIVE rule list
 (`.build/effective_rules_<ABBR>.csv`) independently in R
-(`crosscheck_rules.R`) over the same years of `reg_model_data.rds`, with the
+(`crosscheck_rules.R`) over the same years of `additional_data/reg_model_data.rds`, with the
 miner's own `prep_features()`, and compares per rule (n flagged, errors,
 dollars, precision, recall, dollar recall, workload) plus the all-rules union
 overall and per stratum, recomputed from the workbook's RuleFlags hit
@@ -145,7 +145,7 @@ the same numbers as formulas, verified by the open-in-Excel stage.
 
 The workbook measures the delivered rule lists; it does not modify them
 (decision 2026-08-16). Two measured reasons. First, at public-QC sample sizes
-the guarded tuning in `tuning.py` (methods/tuning_principles.md) can never
+the guarded tuning in `tuning.py` (research/methods/tuning_principles.md) can never
 act: on Washington's 92-rule list the widest rule flags 33 tuning-year cases
 against an n >= 30 support floor, threshold moves were zero at every floor
 swept, and every tuned arm failed its held-out gate — so a tuning tab only
@@ -167,7 +167,7 @@ are not a supported way to change a rule.
 
 | Stage | Script | Does |
 |---|---|---|
-| 1 | `build_workbook_v2.py` | Exports the state's rows from `reg_model_data.rds` (via `export_state_frame.R` + the miner's `prep_features()`), derives the effective rule list from the blended delivery CSV (`rule_selection.py`: div-100 drop, bbce strip, buffer promotion, dollars-caught sort), scores every rule at its delivered thresholds, writes every sheet. |
+| 1 | `build_workbook_v2.py` | Exports the state's rows from `additional_data/reg_model_data.rds` (via `export_state_frame.R` + the miner's `prep_features()`), derives the effective rule list from the blended delivery CSV (`rule_selection.py`: div-100 drop, bbce strip, buffer promotion, dollars-caught sort), scores every rule at its delivered thresholds, writes every sheet. |
 | 2 | `make_live.py` | Data becomes an Excel table; the rules tab and the Dashboard recompute from it by column NAME, so pasted rows flow through. Shares its rule-to-formula translation with stage 3 via `live_formulas.py`. |
 | 3 | `make_input_workbook.py` | Appends the raw FNS block + benefit-chain helpers, turns every feature column into a formula (including the recomputed QC outcome), validates the formulas against the frame, adds Start Here / the Step 1 dictionary / FederalTables / the Step 5 screening tabs / the Step 6 share-back tab. |
 | 4 | `postprocess_workbook.py` | Drops the stale calc chain (its checkbox stage is retired: Include? is plain TRUE/FALSE since 2026-08-18). Applied to every stage's output. |
@@ -183,7 +183,7 @@ pip install -r 1_excel_workbook/excel_rules_for_states/requirements.txt
 ```
 
 Needs the snap_qc repo checked out (found by walking up from this package, or
-`SNAP_REPO`), `reg_model_data.rds` built in it (gitignored, written by the
+`SNAP_REPO`), `additional_data/reg_model_data.rds` built in it (tracked, written by the
 munging script), `Rscript` on the path or `RSCRIPT` set; the `.sav` files are no
 longer read by any stage. The per-state frame export is cached under
 `.frames/`; pass `--refresh` (or set `SNAP_REFRESH_FRAME=1`) after the

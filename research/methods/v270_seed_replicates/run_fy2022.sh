@@ -26,9 +26,9 @@ rm -f "$SENT"; : > "$PIDS"
 CUTOFF=${SR_CUTOFF:-0600}; CUTOFF_END=${SR_CUTOFF_END:-1200}
 stamp() { echo "[$(date '+%F %T %Z')] $*" >> "$LOG"; }
 stamp "=== FY2022 window night start${SMOKE:+ (SMOKE)} on branch $(git rev-parse --abbrev-ref HEAD) at $(git rev-parse --short HEAD)"
-stamp "frames: final $(sha256sum reg_model_data.rds | cut -c1-16) | cpioff $(sha256sum archive_data/reg_model_data_cpioff_2026-10-03.rds | cut -c1-16) | f0925 $(sha256sum archive_data/reg_model_data_pre_fycpi_2026-09-28.rds | cut -c1-16) | f0928 $(sha256sum archive_data/reg_model_data_pre_octcpi_2026-09-29.rds | cut -c1-16) | f0929 $(sha256sum archive_data/reg_model_data_pre_suatol_2026-09-29.rds | cut -c1-16)"
+stamp "frames: final $(sha256sum additional_data/reg_model_data.rds | cut -c1-16) | cpioff $(sha256sum archive_data/reg_model_data_cpioff_2026-10-03.rds | cut -c1-16) | f0925 $(sha256sum archive_data/reg_model_data_pre_fycpi_2026-09-28.rds | cut -c1-16) | f0928 $(sha256sum archive_data/reg_model_data_pre_octcpi_2026-09-29.rds | cut -c1-16) | f0929 $(sha256sum archive_data/reg_model_data_pre_suatol_2026-09-29.rds | cut -c1-16)"
 # refuse to start unless every frame is the one the cached pools and checks were built on
-for pair in "reg_model_data.rds:1dbe8733ad0f30bc" "archive_data/reg_model_data_cpioff_2026-10-03.rds:2093ce1e7a817208"             "archive_data/reg_model_data_pre_fycpi_2026-09-28.rds:c4f715f59aef8291" "archive_data/reg_model_data_pre_octcpi_2026-09-29.rds:fdbc4508a2136370"             "archive_data/reg_model_data_pre_suatol_2026-09-29.rds:a0fd4f4dd643a0b2"; do
+for pair in "additional_data/reg_model_data.rds:1dbe8733ad0f30bc" "archive_data/reg_model_data_cpioff_2026-10-03.rds:2093ce1e7a817208"             "archive_data/reg_model_data_pre_fycpi_2026-09-28.rds:c4f715f59aef8291" "archive_data/reg_model_data_pre_octcpi_2026-09-29.rds:fdbc4508a2136370"             "archive_data/reg_model_data_pre_suatol_2026-09-29.rds:a0fd4f4dd643a0b2"; do
   f=${pair%%:*}; want=${pair##*:}; got=$(sha256sum "$f" | cut -c1-16)
   if [ "$got" != "$want" ]; then stamp "ABORT: $f has hash $got, expected $want; no mining started"; exit 1; fi
 done

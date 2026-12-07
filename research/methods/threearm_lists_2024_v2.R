@@ -26,7 +26,7 @@
 # Expects `reg_model_data`. Run via runners/run_threearm_2024.R.
 
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 SEED        <- 117
 BUDGETS     <- c(0.05, 0.10)

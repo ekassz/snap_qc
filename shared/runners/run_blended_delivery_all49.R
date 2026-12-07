@@ -11,11 +11,11 @@
 # Delete methods/delivery_pools_2022_2024_v3 before running (national
 # re-mines ~once, then each state mines only its own small pool).
 MINING_FRAMES <- "any_error"
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 STATES <- sort(unique(as.character(
   reg_model_data$state[reg_model_data$fiscal_year %in% c("2022","2023","2024")])))
 for (DELIVERY_STATE in STATES) {
   cat(sprintf("\n########## %s ##########\n", DELIVERY_STATE))
-  source("INCL_build_blended_delivery_list_v2.R")
+  source("research/INCL_build_blended_delivery_list_v2.R")
 }
 cat(sprintf("\n=== all-49 delivery rebuild complete (%d states) ===\n", length(STATES)))

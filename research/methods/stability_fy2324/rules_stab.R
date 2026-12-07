@@ -51,7 +51,7 @@ if (identical(Sys.getenv("PARSE_ONLY"), "1")) {
 stopifnot(file.exists(file.path(POOL_DIR, "admitted_f1109_seed117.rds")),
           identical(attr(readRDS(file.path(POOL_DIR, "admitted_f1109_seed117.rds")), "train_years"),
                     c("2017", "2018", "2019", "2022")),
-          startsWith(digest::digest(file = "reg_model_data.rds", algo = "sha256"), "08e0e825"))
+          startsWith(digest::digest(file = "additional_data/reg_model_data.rds", algo = "sha256"), "08e0e825"))
 Sys.setenv(SEL_WINDOW = "w1719", SEL_TAG = if (SMOKE_RUN) "rules_smoke" else "rules")
 cat(sprintf("[%s] gate_removal_test.R: running with %d substitutions\n", format(Sys.time(), "%H:%M:%S"), length(SWAPS)))
 eval(parse(text = src), envir = globalenv())

@@ -2663,7 +2663,7 @@ raised the other first-run arms' standard errors by 7 to 21%.
   until FY2025 data arrive. The blend was the best of several arms on the
   tests, which flatters it. One frame (f1109).
 - **Decision.** The blend is kept as a documented candidate for others to
-  test (`methods/challenger_blend_candidate/`). Model B and the state
+  test (`research/methods/challenger_blend_candidate/`). Model B and the state
   package are unchanged.
 
 -> detailed record: modeling_findings_detailed.md section 54.

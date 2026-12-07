@@ -15,7 +15,7 @@ library(dplyr)
 library(ggplot2)
 library(ranger)
 library(xgboost)
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 set.seed(117)
 
 ## ── 0. Config ─────────────────────────────────────────────────────────────────

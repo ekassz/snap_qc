@@ -1,5 +1,5 @@
 # Independent R re-implementation of a state's delivery rules over
-# reg_model_data.rds, for cross-checking the workbook's Summary (National)
+# additional_data/reg_model_data.rds, for cross-checking the workbook's Summary (National)
 # tab. Driven by crosscheck_rules.py; can also run standalone:
 #
 #   Rscript crosscheck_rules.R --state "Washington" --csv <delivery.csv> \
@@ -25,7 +25,7 @@ ROLE  <- arg("role", "core")
 if (is.null(STATE) || is.null(CSV) || is.null(OUT)) stop("need --state, --csv, --out")
 
 setwd(REPO)
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 FEATURES <- c(
   "HH_size_n", "children_i", "elderly_disabled_i", "total_deductions_by_hh_size",
@@ -39,7 +39,7 @@ FEATURES <- c(
 
 # utilities_sua is a frame column since the 2026-08-22 promotion
 # (features.R add_sua_tier); the cross-check reads it like any feature
-d <- readRDS("reg_model_data.rds") %>%
+d <- readRDS("additional_data/reg_model_data.rds") %>%
   filter(as.character(state) == STATE, as.character(fiscal_year) %in% YEARS)
 stopifnot("utilities_sua" %in% names(d))
 pf <- prep_features(d, FEATURES)

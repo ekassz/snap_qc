@@ -5,7 +5,7 @@
 # Output: presentation_figures/engines_concept_diagram.png
 
 suppressMessages(library(ggplot2))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 tree <- function(cx, cy, h = 1.6, w = 1.15, fill = "#88a8c8") {
   data.frame(x = c(cx - w / 2, cx + w / 2, cx), y = c(cy, cy, cy + h),

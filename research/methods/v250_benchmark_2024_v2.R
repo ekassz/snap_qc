@@ -46,7 +46,7 @@
 # Expects `reg_model_data`. Outputs -> methods/v250_benchmark_2024/.
 
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 SMOKE <- identical(Sys.getenv("SMOKE"), "1")
 

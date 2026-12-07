@@ -4,7 +4,7 @@
 # Output: presentation_figures/evaluation_ladder.png
 
 suppressMessages(library(ggplot2))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 rungs <- data.frame(
   y = 1:5,

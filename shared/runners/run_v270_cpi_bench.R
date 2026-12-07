@@ -27,7 +27,7 @@ stopifnot(WINDOW %in% c("fy2024", "fy2019", "fy2022"), ARM %in% c("nominal", "cp
 if (WINDOW == "fy2022")
   Sys.setenv(BENCH_TRAIN_YEARS = "2017,2018,2019", BENCH_TEST_YEAR = "2022",
              BENCH_EXPECT = "116060,10920,36851,3985")
-FRAME <- if (ARM == "nominal") "archive_data/reg_model_data_pre_cpi_rebuild_2026-09-24.rds" else "reg_model_data.rds"
+FRAME <- if (ARM == "nominal") "archive_data/reg_model_data_pre_cpi_rebuild_2026-09-24.rds" else "additional_data/reg_model_data.rds"
 stopifnot(file.exists(FRAME))
 reg_model_data <- readRDS(FRAME)
 cat(sprintf("[%s] window %s | arm %s | frame %s (%d rows)\n",

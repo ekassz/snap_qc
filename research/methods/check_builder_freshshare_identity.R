@@ -12,9 +12,9 @@
 # state_delivery_lists/ is never written. The committed lists are any-error
 # vocabulary, so MINING_FRAMES is pinned to "any_error".
 # Expects `reg_model_data`. Run:
-#   Rscript -e "reg_model_data <- readRDS('reg_model_data.rds'); source('research/methods/check_builder_freshshare_identity.R')"
+#   Rscript -e "reg_model_data <- readRDS('additional_data/reg_model_data.rds'); source('research/methods/check_builder_freshshare_identity.R')"
 
-if (!exists("reg_model_data")) reg_model_data <- readRDS("reg_model_data.rds")
+if (!exists("reg_model_data")) reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 
 STATES <- c("Connecticut", "Michigan", "California")
 MODES  <- list(use_false  = list(use = FALSE, thr = 0.60),  # FALSE ignores the threshold
@@ -31,7 +31,7 @@ for (S in STATES) for (mn in names(MODES)) {
   assign("SORT_WALK_USE_FRESH_SHARE", MODES[[mn]]$use, envir = e)
   assign("SORT_WALK_MIN_FRESH_SHARE", MODES[[mn]]$thr, envir = e)
   assign("out_dir", TMP, envir = e)
-  source("INCL_build_blended_delivery_list_v2.R", local = e)
+  source("research/INCL_build_blended_delivery_list_v2.R", local = e)
   for (b in c("05", "10")) {
     n_tot <- n_tot + 1L
     fn  <- sprintf("blended_delivery_%s_2022_2024_budget%s.csv", gsub(" ", "_", S), b)

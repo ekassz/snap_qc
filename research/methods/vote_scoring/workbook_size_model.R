@@ -8,7 +8,7 @@
 #   Rscript methods/vote_scoring/workbook_size_model.R
 # Writes methods/vote_scoring/workbook_size_coefs_fy2022_24.csv.
 setwd("C:/Users/ericg/snap_qc")
-d <- readRDS("reg_model_data.rds")
+d <- readRDS("additional_data/reg_model_data.rds")
 d <- d[as.character(d$fiscal_year) %in% c("2022", "2023", "2024"), ]
 num <- function(x) { x <- suppressWarnings(as.numeric(as.character(x))); x[is.na(x)] <- 0; x }
 ie <- !is.na(d$over_threshold) & d$over_threshold != 0

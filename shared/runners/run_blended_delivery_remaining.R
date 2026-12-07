@@ -4,7 +4,7 @@
 # national pool is already cached (pool_national_anyerror_fdr10.rds), so each
 # state here only mines its own small pool. Outputs -> state_delivery_lists/.
 MINING_FRAMES <- "any_error"
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 for (DELIVERY_STATE in c("Alabama", "Arkansas", "Delaware", "Florida",
                          "Georgia", "Idaho", "Illinois", "Indiana", "Iowa",
                          "Kansas", "Kentucky", "Montana", "Nebraska", "Nevada",
@@ -14,6 +14,6 @@ for (DELIVERY_STATE in c("Alabama", "Arkansas", "Delaware", "Florida",
                          "South Dakota", "Utah", "Vermont", "West Virginia",
                          "Wisconsin", "Wyoming")) {
   cat(sprintf("\n########## %s ##########\n", DELIVERY_STATE))
-  source("INCL_build_blended_delivery_list_v2.R")
+  source("research/INCL_build_blended_delivery_list_v2.R")
 }
 cat("\n=== remaining-states delivery build complete ===\n")

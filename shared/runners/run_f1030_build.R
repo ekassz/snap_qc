@@ -54,7 +54,7 @@ characterize <- function(dir, glob) {
 }
 
 ## ---- 1. blended lists -------------------------------------------------------
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 RESUME_FROM_CHECKPOINT <- TRUE
 Sys.setenv(V250_OUT_DIR = STAGE)
 source("research/methods/v250_build_staged_lists_utilsua_v2.R")

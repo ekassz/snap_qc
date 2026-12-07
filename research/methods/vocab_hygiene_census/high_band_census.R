@@ -3,7 +3,7 @@
 # threshold (utilities >= mode - 200) can be applied uniformly or must be
 # targeted at multi-schedule states (VA/TN hh-size variants, NY regions).
 suppressMessages(library(dplyr))
-d <- readRDS("reg_model_data.rds") %>%
+d <- readRDS("additional_data/reg_model_data.rds") %>%
   filter(as.character(fiscal_year) %in% c("2022", "2023", "2024"),
          utilities > 0)
 a <- d %>%

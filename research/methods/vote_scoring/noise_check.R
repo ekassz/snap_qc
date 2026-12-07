@@ -5,7 +5,7 @@
 # nationally and we compute error dollars per reviewed case and the share of error dollars found.
 # Uncertainty: resample cases within each state 2,000 times (ties broken at random in each draw).
 # No rule pool and no score is involved, so this opens nothing the study will test.
-# Usage (repo root): Rscript methods/vote_scoring/noise_check.R reg_model_data.rds v27_1dbe8733
+# Usage (repo root): Rscript research/methods/vote_scoring/noise_check.R additional_data/reg_model_data.rds v27_1dbe8733
 suppressPackageStartupMessages(library(dplyr))
 args <- commandArgs(TRUE); FRAME <- args[1]; LABEL <- args[2]
 d <- readRDS(FRAME)

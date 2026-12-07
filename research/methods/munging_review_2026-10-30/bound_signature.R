@@ -3,7 +3,7 @@
 # maximum (unc_rawben_rel_max in [1, 1.01)), for errors vs clean cases? A value that only error cases take is a
 # reconstruction artifact the rule miner can use. Writes nothing.
 setwd("C:/Users/ericg/snap_qc_v27")
-for (f in c("archive_data/reg_model_data_f1027_eb989fda.rds", "reg_model_data.rds")) {
+for (f in c("archive_data/reg_model_data_f1027_eb989fda.rds", "additional_data/reg_model_data.rds")) {
   d <- readRDS(f)
   err <- d$over_threshold %in% 1
   atmax <- (d$rawben >= d$maximum_benefit_for_HH_size) %in% TRUE

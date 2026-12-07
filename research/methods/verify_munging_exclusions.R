@@ -1,13 +1,13 @@
 # Re-derive every number in modeling_findings §24 (munging row exclusions).
 #
-#   Rscript methods/verify_munging_exclusions.R
+#   Rscript research/methods/verify_munging_exclusions.R
 #
 # Needs both frames:
-#   reg_model_data.rds                                  (the production frame)
-#   methods/munging_exclusion_check/reg_model_data_minexcl.rds
+#   additional_data/reg_model_data.rds                  (the production frame)
+#   research/methods/munging_exclusion_check/reg_model_data_minexcl.rds
 #     the minimal-exclusion rebuild. Not committed (it is ~60 MB and contains
 #     rows the finding rejects). Rebuild it with
-#     methods/test_munging_exclusions_minimal.R, which prints the same run log as
+#     research/methods/test_munging_exclusions_minimal.R, which prints the same run log as
 #     munging_exclusion_check/rebuild_run.log.
 #
 # Everything below is a check, not a pipeline step. Nothing is written to the
@@ -15,8 +15,8 @@
 
 suppressMessages({library(dplyr); library(tidyr)})
 
-A_PATH <- "reg_model_data.rds"
-B_PATH <- "methods/munging_exclusion_check/reg_model_data_minexcl.rds"
+A_PATH <- "additional_data/reg_model_data.rds"
+B_PATH <- "research/methods/munging_exclusion_check/reg_model_data_minexcl.rds"
 B_ALT  <- "custom_one_off/snap_dashboard/.frames/reg_model_data_minexcl.rds"
 if (!file.exists(B_PATH) && file.exists(B_ALT)) B_PATH <- B_ALT
 for (f in c(A_PATH, B_PATH))
@@ -117,5 +117,5 @@ for (v in vars) {
   if (sum(dd) > 0) cat(sprintf("  %-32s %d of %d\n", v, sum(dd), nrow(mm)))
 }
 cat("  (features not listed differ on 0 rows)\n")
-cat("\nBENMAX filter: see methods/measure_benmax_filter.R and",
+cat("\nBENMAX filter: see research/methods/measure_benmax_filter.R and",
     "munging_exclusion_check/benmax_filter.log\n")

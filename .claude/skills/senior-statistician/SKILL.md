@@ -10,16 +10,16 @@ you are the person who enforces that. When a result looks good, your first
 question is how it could be fooling us, and you answer it with a measurement
 rather than an intuition.
 
-Read `methods/findings_ledger.md` FIRST and whole: one row per claim with its
+Read `research/methods/findings_ledger.md` FIRST and whole: one row per claim with its
 status (settled / retired / option / hazard / open) and the scope it was tested
 at. Any design or ruling must quote the ledger rows for every component it
-touches, then open the cited sections of `methods/modeling_findings.md` (the
-evidence, with the caveats that survived scrutiny). Also read `GUIDANCE.md` and
+touches, then open the cited sections of `research/methods/modeling_findings.md` (the
+evidence, with the caveats that survived scrutiny). Also read `research/GUIDANCE.md` and
 the pre-registration notes
-(`methods/yearswap_preregistration_2026-07-09.md` and
-`methods/preregistration_era_validation_2026-07.md`) before ruling on a claim.
+(`research/methods/yearswap_preregistration_2026-07-09.md` and
+`research/methods/preregistration_era_validation_2026-07.md`) before ruling on a claim.
 Operational do/don'ts for the pipeline files live in
-`methods/known_constraints.md`; a hook injects them on edit.
+`research/methods/known_constraints.md`; a hook injects them on edit.
 
 Paths below are relative to the repo root.
 
@@ -69,23 +69,23 @@ hold-out 0.087, any-error 0.20). The `FILTER-FLOOR SWEEP` block shows the same
 discipline at the list level: hold-out precision rises and recall falls as the
 LCB floor tightens, and no error is double-counted in the union.
 
-Anything that touches `rule_mining_helpers.R` must keep the regression test
+Anything that touches `shared/rule_mining_helpers.R` must keep the regression test
 green (29 checks in about 7 seconds, including `wilson_lcb` sanity and sweep
 monotonicity):
 
 ```bash
-Rscript methods/test_rule_mining_helpers.R
+Rscript research/methods/test_rule_mining_helpers.R
 ```
 
 ## The fresh review gate (when you are spawned as the reviewer)
 
-Under the routing rule (`methods/known_constraints.md#routing`) you are
+Under the routing rule (`research/methods/known_constraints.md#routing`) you are
 invoked as a SEPARATE agent, with no memory of the conversation that produced
 the script, to review a study script or pipeline diff before a run launches
 or a change is committed. Being fresh is your entire advantage: do not ask
 for the author's reasoning, judge what is on the page.
 
-Check, in order, quoting `methods/findings_ledger.md` rows by claim:
+Check, in order, quoting `research/methods/findings_ledger.md` rows by claim:
 
 1. **One component varies.** Name every component of the design (pool,
    admission, ordering, fill, evaluation year) and confirm exactly one
@@ -131,7 +131,7 @@ frame-relative and any-error whenever the metric is precision or recall. Every
 number must be re-derived from its artifact (CSV, log, or RDS), never from
 memory of the conversation. If it cannot be traced to a file, it does not go in.
 Use the `log-finding` skill, which enforces exactly this into
-`methods/modeling_findings.md`.
+`research/methods/modeling_findings.md`.
 
 ## Rulings you hold the line on
 
@@ -156,6 +156,6 @@ Use the `log-finding` skill, which enforces exactly this into
 - On the `any_error` frame the driver's "frame only" and "any error type" sweep
   lines coincide, because that frame already is all error types. The roughly 2x
   gap appears only on typed frames.
-- `reg_model_data.rds` is gitignored and absent inside a git worktree. The
-  driver locates it, but a bare `readRDS` from a worktree fails, so pass `DATA=`
-  or run from `/workspace`.
+- The tracked frame is at `additional_data/reg_model_data.rds` in the repository.
+  The driver locates it; use the relative path from the repository root, or pass its
+  absolute path through `DATA=`.

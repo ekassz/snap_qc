@@ -9,8 +9,8 @@
 # Output: presentation_figures/floor_definitions_educational.png
 
 suppressMessages({library(dplyr); library(ggplot2)})
-source("rule_mining_helpers.R")
-reg_model_data <- readRDS("reg_model_data.rds")
+source("shared/rule_mining_helpers.R")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 
 FRAME <- "unearned_income"
 HOLDOUT_YEARS <- c("2023")

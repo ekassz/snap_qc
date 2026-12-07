@@ -1,7 +1,7 @@
 # Known constraints for the pipeline files
 
 Operational rules derived from measured findings. Each line carries its source:
-`§N` is a section of `methods/modeling_findings.md` (and its detailed
+`§N` is a section of `research/methods/modeling_findings.md` (and its detailed
 companion); other sources are named. The findings docs own the evidence; this
 file is the distillate that must be in front of anyone editing these files.
 A hook in `.claude/settings.json` injects the matching section whenever one of
@@ -24,12 +24,12 @@ or changes a constraint.
   caught in review before the state re-mine (§37).
 - Dedup deliberately keeps overlapping rules of different structure (states
   want substitutes). Never re-prune a pooled rule set with a joint lasso
-  (CLAUDE.md, design decision).
+  (.claude/CLAUDE.md, design decision).
 - `flags_for_rules()` OOMs this 29 GB host on national-scale pools. Heavy
   callers must go through `reduce_flags_for_rules()`, the chunked reducer
   (RESUME.md, 2026-07-22 builder fix).
 - After ANY change to this file, run
-  `Rscript methods/test_rule_mining_helpers.R` and get 29 of 29 PASS
+  `Rscript research/methods/test_rule_mining_helpers.R` and get 29 of 29 PASS
   (27 through 2026-08-12; +2 on 2026-08-13 covering per-element threshold
   formatting and binary-indicator normalization).
 
@@ -39,7 +39,7 @@ or changes a constraint.
   finer splits add compute, not signal (§11). elderly/disabled is a feature,
   not a stratum (§8).
 - `second_element_i` must never enter the feature set; state reporting of it
-  is inconsistent (CLAUDE.md, 2026-07-07 frame rebuild).
+  is inconsistent (.claude/CLAUDE.md, 2026-07-07 frame rebuild).
 - Verify every name in the `features` vector against the frame's columns
   before mining: `prep_features()` drops unknown names silently. The
   vector's three `raw*_by_hh_size` names never existed in the frame, so
@@ -49,7 +49,7 @@ or changes a constraint.
   on FY2022-23 only, applied unchanged to FY2024; defined in §35) cost a
   moderate, sign-consistent amount (mean negative in every seed, both
   budgets, ten evaluation states); `shelter_expenses_p` added nothing.
-  The pooled-years within-state percentile construction (features.R,
+  The pooled-years within-state percentile construction (shared/features.R,
   the as-built `_p` columns) was NOT what those arms tested; §37 tested
   it 2026-08-11 (EXPLORATORY, 48 states, single seed): precision a wash
   at 5%, and of 495 deployed `_p` conditions only 2 are high-tail - the
@@ -86,7 +86,7 @@ or changes a constraint.
   (RESUME.md, 2026-07-22; the unpatched path OOM'd this host).
 - `state_delivery_lists/` is a public, user-consumed artifact. Any schema,
   filename, or content change is a MINOR version bump and a project-lead decision;
-  present it, do not push it (VERSIONING.md; CLAUDE.md).
+  present it, do not push it (VERSIONING.md; .claude/CLAUDE.md).
 - Every delivery build must keep the reconstruction-artifact gates on until
   the residual mismatch rows are gone (571 rows at error rate 0.750 as of
   the 2026-08-13 frame): tag at >= 0.25 mm-share of flags or errors, drop
@@ -99,7 +99,7 @@ or changes a constraint.
 
 - `reg_model_data.rds` is saved by this script and only this script. Never
   hand-build or hand-save the frame; one code path writes it (§10;
-  CLAUDE.md).
+  .claude/CLAUDE.md).
 - FY2020 and FY2021 stay excluded (decision, not measurement), and the
   benefit-reconciliation filter stays on; the exclusions are validity guards,
   additive-only on the six kept years (§24).
@@ -130,7 +130,7 @@ or changes a constraint.
   FY2024 file recoded it, so rules on it read the data era. The mining
   feature is `bbce_state_i`, computed here as the state-year share of
   `cat_elig >= 1` reaching 0.5 (§39).
-- `utilities_sua` (the SUA tier) is defined ONCE, in `features.R`
+- `utilities_sua` (the SUA tier) is defined ONCE, in `shared/features.R`
   (`add_sua_tier`: the review year's `max_sua` anchor from
   `additional_data/state_sua.csv` and a $10 tolerance), and written into
   the frame by this script. Changing the anchor table or the tolerance
@@ -152,7 +152,7 @@ or changes a constraint.
   thresholds must read the rds, or parse the CSV with
   `float_precision="round_trip"`, or take a `%.17g` export.
 
-## methods/add_refill_metrics_v2.R {#refill-metrics}
+## research/methods/add_refill_metrics_v2.R {#refill-metrics}
 
 - The stratum comes from `cert_HH_size_FS_n` via `hh_group_of` (<=1, <=3,
   else 4+). Using `HH_size_n` is wrong (handoff 2026-08-04; Michigan
@@ -161,15 +161,15 @@ or changes a constraint.
   evaluator.
 - The refill walk is core then buffer in rank order, capacity
   `floor(budget * n_rows)`. Assert results against
-  `methods/anyerror_blended_holdout_2024/holdout_metrics.json`; Michigan at
+  `research/methods/anyerror_blended_holdout_2024/holdout_metrics.json`; Michigan at
   the 10% budget must reproduce 19 rules, 86 cases, 24 errors, precision
   0.2791 (handoff 2026-08-04).
 
-## New study scripts under methods/ or runners/ {#new-study}
+## New study scripts under research/methods/ or shared/runners/ {#new-study}
 
 - Invoke the `principal-data-scientist` skill before writing the script;
   study scripts are written under that framing (routing rule below).
-- Read `methods/findings_ledger.md` before designing; check the retired and
+- Read `research/methods/findings_ledger.md` before designing; check the retired and
   hazard rows for every component the study touches.
 - The four-item design note goes to the project lead before any run that costs a night:
   the question in one sentence; what varies with exactly one component
@@ -180,7 +180,7 @@ or changes a constraint.
   invalidated the 2026-08-04 cross-fit study (RESUME.md; §30).
 - Evaluate at review budgets (5% / 10% of caseload) as well as filter floors
   (§12, §14), and quote any-error precision beside frame-relative (§6).
-- Study outputs stay in `methods/`: no writes to `state_delivery_lists/`, no
+- Study outputs stay in `research/methods/`: no writes to `state_delivery_lists/`, no
   CHANGELOG entry, no version bump. Promotion is a project-lead decision
   (VERSIONING.md).
 - **Mandatory shipping companions** (2026-08-07): the pre-registered
@@ -204,7 +204,7 @@ or changes a constraint.
 ## Routing: who writes, who reviews {#routing}
 
 Adopted 2026-08-05. Two treatments, applied to three classes of work: new
-study scripts under `methods/` or `runners/`, edits to the six protected
+study scripts under `research/methods/` or `shared/runners/`, edits to the six protected
 pipeline files above, and any script that precedes an overnight run.
 Everything else (figure regens, doc tooling, one-off reshapes) runs without
 this ceremony.
@@ -215,7 +215,7 @@ this ceremony.
   studies) or before the change is committed (for pipeline edits), spawn a
   SEPARATE agent with no shared conversation context. Give it the script or
   diff and the four-item design note, and instruct it to load the
-  senior-statistician skill and `methods/findings_ledger.md`. It verifies:
+  senior-statistician skill and `research/methods/findings_ledger.md`. It verifies:
   exactly one component varies; support after any split is computed (rows AND
   events per unit); no retired or hazard ledger row is re-opened; results
   will be read at review budgets with any-error metrics beside

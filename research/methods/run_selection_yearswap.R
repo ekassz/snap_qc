@@ -4,7 +4,7 @@
 # those verdicts hold on a year that never influenced any design decision.
 # Patches each study's year config and output folder; everything else
 # identical (same seeds, grids, screens).
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 cat(sprintf("reg_model_data loaded: %d rows, %d cols\n",
             nrow(reg_model_data), ncol(reg_model_data)))
 

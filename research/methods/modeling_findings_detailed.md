@@ -339,7 +339,7 @@ we learned is recoverable. Each points to its numbered section.
   promoted on held-back years, improve fit and not the share. A blend of
   xgboost and CatBoost (+0.7 points at 10%, standard error 0.5) reads
   "promising" on three further years and is kept as a documented candidate
-  (`methods/challenger_blend_candidate/`); B and the state package are
+  (`research/methods/challenger_blend_candidate/`); B and the state package are
   unchanged.
 
 Charting/documentation conventions (2026-07-12): state-by-state charts list
@@ -6697,7 +6697,7 @@ years. A state-by-state reading was added afterwards.
 Every learner was fit on exactly the rows and input columns B used
 (exported from the frozen §46 code), tuned on the held-back training year,
 refit on all training years and scored once on the test years. Design note
-and two pre-run reviews: `methods/challenger_blend_candidate/design_note_first_run.md`.
+and two pre-run reviews: `research/methods/challenger_blend_candidate/design_note_first_run.md`.
 TabPFN and Synthefy Nori were not run: both need a GPU at these training
 sizes and the machine has none; TabPFN's current weights also bar
 production use without a commercial license.
@@ -6730,7 +6730,7 @@ production use without a commercial license.
 A senior statistician and a principal data scientist, both fresh to the
 work, asked whether CatBoost and BART were tuned well and whether their
 half point at 10% was real
-(`methods/challenger_blend_candidate/reviews/followup_statistician_review.md`,
+(`research/methods/challenger_blend_candidate/reviews/followup_statistician_review.md`,
 `followup_principal_ds_review.md`).
 
 - The half point is carried by California, New York and Florida on the map
@@ -6757,7 +6757,7 @@ half point at 10% was real
 ### Step 3: the follow-up run (2026-11-13/14)
 
 Design, reading rules and the two pre-run reviews:
-`methods/challenger_blend_candidate/design_note_followup.md`. Each piece was
+`research/methods/challenger_blend_candidate/design_note_followup.md`. Each piece was
 judged on the held-back years by a written rule (seed-paired mean
 difference better by more than 2 standard errors on both FY2018 and FY2023,
 5 seeds; era pieces on FY2023 only), frozen in `results/promoted.json`,
@@ -6975,7 +6975,7 @@ with four times the sweeps and a tuned prior; xgboost re-tuned on f1109.
 documented candidate." Model B and the state package are unchanged. The
 exploration of other learners is closed until new data arrive.
 
-**Artifacts.** `methods/challenger_blend_candidate/`: `README.md` (the
+**Artifacts.** `research/methods/challenger_blend_candidate/`: `README.md` (the
 candidate, its evidence and how to test it); `design_note_first_run.md`,
 `design_note_followup.md`, `design_note_blend_validation.md`;
 `benchmark_README.md` (the working folder's full record); `reviews/` (the

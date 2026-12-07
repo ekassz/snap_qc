@@ -20,7 +20,7 @@ rm -f "$SENT"; : > "$PIDS"
 CUTOFF=${SR_CUTOFF:-0600}; CUTOFF_END=${SR_CUTOFF_END:-1200}
 stamp() { echo "[$(date '+%F %T %Z')] $*" >> "$LOG"; }
 stamp "=== seed replicates start${SMOKE:+ (SMOKE)} on branch $(git rev-parse --abbrev-ref HEAD) at $(git rev-parse --short HEAD)"
-stamp "frames: final $(sha256sum reg_model_data.rds | cut -c1-16) | f0925 $(sha256sum archive_data/reg_model_data_pre_fycpi_2026-09-28.rds | cut -c1-16)"
+stamp "frames: final $(sha256sum additional_data/reg_model_data.rds | cut -c1-16) | f0925 $(sha256sum archive_data/reg_model_data_pre_fycpi_2026-09-28.rds | cut -c1-16)"
 stamp "study scripts (untracked): $(cat $D/common.R $D/mine_national_seed.R $D/score_pool.R $D/score_pooled.R $D/readout.R $D/run_seed_replicates.sh | sha256sum | cut -c1-16)"
 
 WATCH=""

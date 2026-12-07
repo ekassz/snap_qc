@@ -14,7 +14,7 @@
 # Reads methods/state_similarity_v2/transfer_benchmark/budgeted_menu_results.csv.
 
 suppressMessages({library(dplyr); library(ggplot2); library(tidyr)})
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 out <- "methods/state_similarity_v2/transfer_benchmark"
 
 bud <- read.csv(file.path(out, "budgeted_menu_results.csv"), stringsAsFactors = FALSE)

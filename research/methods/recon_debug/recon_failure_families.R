@@ -1,7 +1,7 @@
 # Corrected decomposition: for each clean-case mismatch, is the failure in
 # (A) the net->benefit step even using the RECORDED net income, or
 # (B) our income/deduction rebuild of net income itself?
-d <- readRDS("reg_model_data.rds")
+d <- readRDS("additional_data/reg_model_data.rds")
 yrs <- d$fiscal_year %in% c(2022, 2023, 2024)
 ie  <- !is.na(d$over_threshold) & d$over_threshold != 0
 d <- d[yrs, ]; ie <- ie[yrs]

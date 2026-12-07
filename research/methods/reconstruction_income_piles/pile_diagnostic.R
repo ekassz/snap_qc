@@ -33,7 +33,7 @@
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/reconstruction_income_piles/pile_diagnostic.R > methods/reconstruction_income_piles/pile_diagnostic.log 2>&1
 setwd("C:/Users/ericg/snap_qc")
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 OUT <- "methods/reconstruction_income_piles"
 LCB_Z <- 2.326; TAG <- 0.25
 stamp <- function(...) cat(sprintf("[%s] %s\n", format(Sys.time(), "%H:%M:%S"), sprintf(...)))
@@ -43,7 +43,7 @@ hh_group_of <- function(n) {
 }
 
 ## ---- frame and pile flags ---------------------------------------------------
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 stopifnot(nrow(reg_model_data) == 231619L)
 adf0 <- reg_model_data %>% filter(fiscal_year %in% c("2022", "2023", "2024"))
 stopifnot(nrow(adf0) == 115559L)

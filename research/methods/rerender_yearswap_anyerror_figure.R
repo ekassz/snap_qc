@@ -2,7 +2,7 @@
 # with a correct x-axis year (the original render inherited a hardcoded
 # "(2023)" label; source script now fixed). No mining.
 suppressMessages({library(dplyr); library(ggplot2)})
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 out_dir <- "methods/compare_anyerror_vs_typed_v2/yearswap_train2223_test24"
 overall <- read.csv(file.path(out_dir, "anyerror_vs_typed_sweep.csv"),
                     stringsAsFactors = FALSE)

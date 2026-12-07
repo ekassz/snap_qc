@@ -114,7 +114,7 @@ mydata <- mydata %>%
   )
 
 # Add in external SNAP data
-source("features.R")
+source("shared/features.R")
 mydata <- add_external_data(mydata)
 
 # Save data as a checkpoint

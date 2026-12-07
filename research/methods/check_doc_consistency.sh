@@ -15,17 +15,17 @@
 # audit (numbers-trace + completeness + right-altitude), which should still run at
 # each validated-change/release. See the log-finding skill's "Propagate" step.
 #
-# Usage:  methods/check_doc_consistency.sh   (exits non-zero if any check fails)
+# Usage:  research/methods/check_doc_consistency.sh   (exits non-zero if any check fails)
 
 set -u
-cd "$(dirname "$0")/.." || exit 2   # repo root
+cd "$(dirname "$0")/../.." || exit 2   # repo root
 
 fail=0
 
 # Reader-facing docs that must contain no em-dashes.
-READER_DOCS=(README.md GUIDANCE.md PIPELINE.md methods/modeling_findings.md methods/modeling_findings_detailed.md methods/findings_ledger.md methods/known_constraints.md)
+READER_DOCS=(README.md research/GUIDANCE.md research/PIPELINE.md research/methods/modeling_findings.md research/methods/modeling_findings_detailed.md research/methods/findings_ledger.md research/methods/known_constraints.md)
 # Derived docs that only CITE the findings; they must not assert a retired claim.
-DERIVED_DOCS=(README.md GUIDANCE.md PIPELINE.md)
+DERIVED_DOCS=(README.md research/GUIDANCE.md research/PIPELINE.md)
 
 echo "== 1. em-dash check (docs must contain none) =="
 for f in "${READER_DOCS[@]}"; do
@@ -39,7 +39,7 @@ for f in "${READER_DOCS[@]}"; do
 done
 
 echo "== 2. retired-claim check (derived docs must not assert a retired claim) =="
-CLAIMS=methods/retired_claims.txt
+CLAIMS=research/methods/retired_claims.txt
 if [ -f "$CLAIMS" ]; then
   found=0
   while IFS= read -r line; do
@@ -57,7 +57,7 @@ else
 fi
 
 echo "== 3. GUIDANCE citation check (every bullet must cite a findings section) =="
-if [ -f GUIDANCE.md ]; then
+if [ -f research/GUIDANCE.md ]; then
   # a bullet runs from '- **' to the next bullet or heading; each must contain a §
   read -r bad n <<EOF2
 $(awk '
@@ -66,7 +66,7 @@ $(awk '
   /^#/      { flush(); next }
   { if (buf != "") buf = buf " " $0 }
   END { flush(); print bad+0, n+0 }
-' GUIDANCE.md)
+' research/GUIDANCE.md)
 EOF2
   if [ "${bad:-0}" -ne 0 ]; then
     echo "  FAIL: $bad of $n GUIDANCE bullet(s) carry no § citation"; fail=1
@@ -76,8 +76,8 @@ EOF2
 fi
 
 echo "== 4. findings summary check (every detailed section has a plain-language entry) =="
-DET=methods/modeling_findings_detailed.md
-SUM=methods/modeling_findings.md
+DET=research/methods/modeling_findings_detailed.md
+SUM=research/methods/modeling_findings.md
 if [ -f "$DET" ] && [ -f "$SUM" ]; then
   # numbered sections are the '## N.' headings in each file
   secs() { grep -oE '^## [0-9]+\.' "$1" | grep -oE '[0-9]+' | sort -u; }

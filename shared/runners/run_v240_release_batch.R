@@ -6,12 +6,12 @@
 # the v3 caches, so this is a walk-only rebuild: same vocabulary, same
 # consumed workload per state (the pass-zero construction), new rule
 # composition where the floor binds.
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 MINING_FRAMES <- "any_error"
 states <- sort(unique(as.character(reg_model_data$state)))
 cat(sprintf("v2.4.0 release batch: %d states\n", length(states)))
 for (DELIVERY_STATE in states) {
   cat(sprintf("\n########## %s ##########\n", DELIVERY_STATE))
-  source("INCL_build_blended_delivery_list_v2.R")
+  source("research/INCL_build_blended_delivery_list_v2.R")
 }
 cat("\n=== v2.4.0 release batch complete ===\n")

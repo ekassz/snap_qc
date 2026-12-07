@@ -1,7 +1,7 @@
 ###oVERISSUANCE earned grid###
 
-source("apply_overissuance_thresholds_to_test_data.R")
-source("grid_search_overissuance_detection_v3.R")
+source("research/methods/legacy_exploration/helper_functions/apply_overissuance_thresholds_to_test_data.R")
+source("research/methods/legacy_exploration/archive/grid_search_overissuance_detection_v3.R")
 grid_search_data <- income_and_clean_data %>% filter(year %in% c("2021","2022","2023"))
 
 grid_search_data <- grid_search_data %>% filter(timeper1=="at time of most recent action by agency" | is.na(timeper1))

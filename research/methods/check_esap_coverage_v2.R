@@ -15,7 +15,7 @@
 # ──────────────────────────────────────────────────────────────────────────────
 
 library(dplyr)
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 HOLDOUT_YEARS <- c("2023")
 TARGET_IS_ERROR <- quote(!is.na(over_threshold) & over_threshold != 0)

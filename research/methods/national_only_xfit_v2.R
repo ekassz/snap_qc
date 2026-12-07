@@ -31,7 +31,7 @@
 # Expects `reg_model_data`.
 
 suppressMessages({ library(dplyr) })
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 TRAIN_YEARS <- c("2022", "2023")
 TEST_YEAR   <- "2024"

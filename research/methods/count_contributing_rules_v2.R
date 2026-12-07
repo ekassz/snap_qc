@@ -11,7 +11,7 @@
 #     contributing_rules_summary.csv
 
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 EXAMPLE_STATES <- c("District of Columbia", "Louisiana", "California")
 BUDGETS <- c(0.05, 0.10)

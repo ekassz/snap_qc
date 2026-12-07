@@ -7,7 +7,7 @@
 #   Rscript methods/v270_seed_replicates/frame_check_cpioff.R
 setwd("C:/Users/ericg/snap_qc")
 a <- readRDS("archive_data/cpioff_build_2026-10-03/reg_model_data.rds")
-b <- readRDS("reg_model_data.rds")
+b <- readRDS("additional_data/reg_model_data.rds")
 ok <- TRUE
 chk <- function(lab, cond) { cat(sprintf("CHECK %-62s %s\n", lab, if (isTRUE(cond)) "PASS" else "FAIL")); if (!isTRUE(cond)) ok <<- FALSE }
 same <- function(x, y) isTRUE(all.equal(x, y, check.attributes = FALSE))

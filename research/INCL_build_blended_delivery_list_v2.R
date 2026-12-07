@@ -27,7 +27,7 @@
 # across states.
 
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 set.seed(117)
 
 if (!exists("DELIVERY_STATE")) DELIVERY_STATE <- "Connecticut"

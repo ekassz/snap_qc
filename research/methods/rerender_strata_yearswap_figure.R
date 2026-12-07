@@ -2,7 +2,7 @@
 # correct year labels (the in-flight run loaded the script before the
 # subtitle was made dynamic). No mining.
 suppressMessages({library(dplyr); library(ggplot2)})
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 out_dir <- "methods/compare_hh_strata_v2/yearswap_train2223_test24"
 sweeps <- read.csv(file.path(out_dir, "strata_sweeps.csv"), stringsAsFactors = FALSE)
 

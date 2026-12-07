@@ -15,7 +15,7 @@
 #   two_regime_handoff.csv
 
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 TARGETS <- c("Louisiana", "Washington", "Virginia", "Arizona", "Connecticut",
              "Michigan", "North Carolina", "California", "Texas",

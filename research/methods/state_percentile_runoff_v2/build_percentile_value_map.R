@@ -24,7 +24,7 @@ VARS <- c(rawgrinc_p  = "rawgross",
           rawcsded_p  = "rawcsded",
           rawrent_p   = "rawrent")
 
-d <- readRDS("reg_model_data.rds")
+d <- readRDS("additional_data/reg_model_data.rds")
 stopifnot(all(VARS %in% names(d)))
 size_col <- if ("rawusize" %in% names(d)) "rawusize" else "cert_HH_size_FS_n"
 

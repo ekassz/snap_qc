@@ -2,7 +2,7 @@
 # (+ Minnesota). The national pool is mined once and cached, so each
 # additional state only mines its own pool. Outputs -> state_delivery_lists/.
 # MINING_FRAMES can be pre-set before source() (default: all five frames).
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 for (DELIVERY_STATE in c(# priority states first (2026-07-14)
                          "Arizona", "Connecticut", "Massachusetts", "Michigan",
                          "North Carolina", "Washington",
@@ -12,6 +12,6 @@ for (DELIVERY_STATE in c(# priority states first (2026-07-14)
                          "Mississippi", "Missouri", "New Jersey",
                          "Tennessee", "Texas", "Virginia")) {
   cat(sprintf("\n########## %s ##########\n", DELIVERY_STATE))
-  source("INCL_build_blended_delivery_list_v2.R")
+  source("research/INCL_build_blended_delivery_list_v2.R")
 }
 cat("\n=== delivery batch complete ===\n")

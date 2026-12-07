@@ -34,7 +34,7 @@ stopifnot(nrow(SELECT_OVERRIDE) == 4L)
 cat(sprintf("flip cells lacking a national list: %s\n",
             paste(SELECT_OVERRIDE$state, SELECT_OVERRIDE$budget, collapse = " | ")))
 
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 STAGE <- "methods/v270_national_flip_lists"
 Sys.setenv(NATL_POOL_CACHE = "methods/v270_candidate_lists/cache/national_pool_117.rds",
            NATL_OUT_DIR = STAGE,

@@ -27,7 +27,7 @@ SELECT_OVERRIDE <- rbind(missing, CONTROL)
 cat(sprintf("building %d missing cells + control %s %.0f%%: %s\n", nrow(missing), CONTROL$state,
             100 * CONTROL$budget, paste(missing$state, missing$budget, collapse = " | ")))
 
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 STAGE <- "methods/v270_national_only_fill_lists"
 unlink(STAGE, recursive = TRUE)
 Sys.setenv(NATL_POOL_CACHE = "methods/v270_candidate_lists/cache/national_pool_117.rds",

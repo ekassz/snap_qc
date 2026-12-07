@@ -4,7 +4,7 @@
 suppressMessages(library(dplyr))
 setwd("C:/Users/ericg/snap_qc_v27")
 out <- "methods/munging_review_2026-10-30/scratch/"
-b <- readRDS("reg_model_data.rds")                                   # new (Ben's code)
+b <- readRDS("additional_data/reg_model_data.rds")                                   # new (Ben's code)
 a <- readRDS("archive_data/reg_model_data_f1027_eb989fda.rds")       # old (eb989fda)
 fin <- readRDS("final.rds")                                          # new, pre-rename checkpoint
 cor <- readRDS("corrected.rds")                                      # new, after Step 7/8, before smoothing / 97-26

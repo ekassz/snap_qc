@@ -2,7 +2,7 @@
 # on FY2017-19 agree with the USDA state-options panel's BBCE status (the
 # 2018 edition reports options as of Oct 1 2017, i.e. FY2018)?
 suppressMessages(library(dplyr))
-d <- readRDS("reg_model_data.rds") %>%
+d <- readRDS("additional_data/reg_model_data.rds") %>%
   filter(as.character(fiscal_year) %in% c("2017", "2018", "2019"))
 fl <- d %>%
   group_by(state = as.character(state_name), fy = as.character(fiscal_year)) %>%

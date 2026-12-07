@@ -1,7 +1,7 @@
 """
 Tiered, guarded local tuning of a blended delivery list.
 
-Reference implementation of methods/tuning_principles.md. Given a state's own
+Reference implementation of research/methods/tuning_principles.md. Given a state's own
 internal case frame (data that never helped mine the rules) and the delivery
 list it was handed, this decides how much tuning that data can actually pay for
 and returns the deployable list plus a full audit trail.
@@ -110,7 +110,7 @@ class TuningConfig:
 # ══════════════════════════════════════════════════════════════════════════════
 def wilson_lcb(k: int, n: int, z: float) -> float:
     """One-sided Wilson lower confidence bound on a proportion. Matches
-    wilson_lcb() in rule_mining_helpers.R (0 when n == 0)."""
+    wilson_lcb() in shared/rule_mining_helpers.R (0 when n == 0)."""
     if n <= 0:
         return 0.0
     p = k / n
@@ -364,7 +364,7 @@ class TuningResult:
 
     def audit_lines(self) -> list:
         L = [
-            'TIERED LOCAL TUNING (methods/tuning_principles.md)',
+            'TIERED LOCAL TUNING (research/methods/tuning_principles.md)',
             f'  split                  tune {self.tune_years} -> holdout {self.hold_years} '
             f'({"INTERPOLATED, not forward" if min(self.hold_years) < max(self.tune_years) else "forward, by year"})',
             f'  tier ceiling requested {self.cfg.max_tier}',

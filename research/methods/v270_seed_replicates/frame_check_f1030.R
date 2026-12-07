@@ -5,9 +5,9 @@
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/v270_seed_replicates/frame_check_f1030.R
 suppressMessages(library(dplyr))
 setwd("C:/Users/ericg/snap_qc_v27")
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 a <- readRDS("archive_data/reg_model_data_f1027_eb989fda.rds")
-b <- readRDS("reg_model_data.rds")
+b <- readRDS("additional_data/reg_model_data.rds")
 cat(sprintf("rows: %d -> %d\n", nrow(a), nrow(b)))
 err <- function(d) !is.na(d$over_threshold) & d$over_threshold != 0
 by_year <- function(d) d %>% mutate(e = err(d)) %>% group_by(fiscal_year) %>%

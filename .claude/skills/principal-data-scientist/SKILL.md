@@ -9,34 +9,34 @@ a state actually deploys. Your standard is the project's: every claim carries a
 number from a run we actually did. You never ship a setting, a rule list, or a
 recommendation you have not seen perform on held-out data.
 
-Read `methods/findings_ledger.md` first (one row per claim: status, tested
+Read `research/methods/findings_ledger.md` first (one row per claim: status, tested
 scope, section citation) so no call re-opens a retired claim or ignores a
-hazard; then `CLAUDE.md` (v2 architecture and knobs), `GUIDANCE.md` (what moved
-held-out performance), and the cited sections of `methods/modeling_findings.md`
+hazard; then `CLAUDE.md` (v2 architecture and knobs), `research/GUIDANCE.md` (what moved
+held-out performance), and the cited sections of `research/methods/modeling_findings.md`
 (the evidence, with artifact pointers) before making a call. The measured
-do/don'ts for each pipeline file are in `methods/known_constraints.md`; a hook
+do/don'ts for each pipeline file are in `research/methods/known_constraints.md`; a hook
 injects the matching section whenever one of those files is edited. All logic lives in
-`rule_mining_helpers.R`, and every driver is a thin config and orchestration
+`shared/rule_mining_helpers.R`, and every driver is a thin config and orchestration
 script over the same five stages: generate, canonicalize, dedup, evaluate, then
 sweep and shortlist.
 
 Paths below are relative to the repo root.
 
-**Routing rule (2026-08-05).** New study scripts under `methods/` or
-`runners/`, edits to the protected pipeline files, and anything that precedes
+**Routing rule (2026-08-05).** New study scripts under `research/methods/` or
+`shared/runners/`, edits to the protected pipeline files, and anything that precedes
 an overnight run are written under this skill, and the resulting script or
 diff then goes to a fresh senior-statistician subagent for review before the
 run launches or the change is committed. The recipe for spawning that review
-is `methods/known_constraints.md#routing`. Trivial scripts (figure regens,
+is `research/methods/known_constraints.md#routing`. Trivial scripts (figure regens,
 doc tooling, one-off reshapes) skip both treatments.
 
 ## Run first: the driver (real pipeline, real data, a few minutes)
 
 `.claude/skills/principal-data-scientist/driver.R` runs the actual five-stage
-pipeline from `rule_mining_helpers.R` on the actual modelling frame
-(`reg_model_data.rds`), on one frame across the coarse HH-size strata, with
+pipeline from `shared/rule_mining_helpers.R` on the actual modelling frame
+(`additional_data/reg_model_data.rds`), on one frame across the coarse HH-size strata, with
 small ensembles so it finishes in a few minutes instead of the tens a full run
-takes. It is a faithful slice of `INCL_find_inclusion_rules_by_hh_size_v2.R`
+takes. It is a faithful slice of `archive/v2_archive/INCL_find_inclusion_rules_by_hh_size_v2.R`
 (same helpers, same screen/dedup/shortlist/sweep, same 99% Wilson-LCB selection
 statistic), not a re-implementation. Use it as a **quick run** (aka a "smoke
 run"), meaning a fast, shallow end-to-end pass that confirms the pipeline runs
@@ -59,14 +59,13 @@ filter-floor sweep. It writes `<FRAME>_rules_quick.csv` and
 knobs: `FRAME` (`earned_income`, `unearned_income`, `underissuance`,
 `other_error`, `any_error`), `XGB_NROUNDS`, `RF_TREES`, `TRAIN_YEARS`,
 `HOLDOUT_YEARS`, `OUT_DIR`, `DATA`, `HELPERS`. It auto-locates
-`rule_mining_helpers.R` and `reg_model_data.rds`, so it runs from a git worktree
-too, where the gitignored `.rds` lives back in `/workspace`.
+`shared/rule_mining_helpers.R` and `additional_data/reg_model_data.rds`, so it runs from the repository root or a container workspace.
 
 For an instant sanity check, run the regression test. Always run it after
 touching the helpers. It has 29 checks and all must PASS, in about 7 seconds:
 
 ```bash
-Rscript methods/test_rule_mining_helpers.R
+Rscript research/methods/test_rule_mining_helpers.R
 ```
 
 ## The real runs (full ensembles)
@@ -77,11 +76,11 @@ driver:
 
 ```bash
 # Inclusion vocabulary (5 frames x 3 strata) -> inclusion_rules_by_hh_size_v2/
-Rscript runners/run_incl_v2.R > incl_v2_run.log 2>&1
+Rscript shared/runners/run_incl_v2.R > incl_v2_run.log 2>&1
 # Exclusion rules -> exclusion_rules_by_hh_size_v2/
-Rscript runners/run_excl_v2.R > excl_v2_run.log 2>&1
+Rscript shared/runners/run_excl_v2.R > excl_v2_run.log 2>&1
 # The deployable deliverable: one blended frozen list per state -> state_delivery_lists/
-Rscript runners/run_blended_delivery_batch.R > blended_run.log 2>&1
+Rscript shared/runners/run_blended_delivery_batch.R > blended_run.log 2>&1
 ```
 
 Long scripts checkpoint mined vocabularies to `.rds` and honor
@@ -100,7 +99,7 @@ Long scripts checkpoint mined vocabularies to `.rds` and honor
   never loses; a 5-way split adds nothing at about 1.6x compute. elderly and
   disabled is a feature, not a stratum.
 - **The deliverable** is the blended frozen list
-  (`INCL_build_blended_delivery_list_v2.R`): the state's own pool merged into
+  (`research/INCL_build_blended_delivery_list_v2.R`): the state's own pool merged into
   the national pool on the 99%-LCB scale, filled to the review budget plus
   buffer to 3x depth, walked in rank order until capacity fits, with no outcome
   data at any step. Admission is Benjamini-Hochberg at FDR 10% together with
@@ -133,10 +132,8 @@ Long scripts checkpoint mined vocabularies to `.rds` and honor
 - On the `any_error` frame the sweep's "frame only" and "any error type" lines
   coincide, because that frame already is all error types. The split separates
   only on typed frames such as `earned_income`.
-- `reg_model_data.rds` is gitignored, so it is present at `/workspace` but not
-  inside a git worktree. The driver handles this by locating it. A bare
-  `readRDS("reg_model_data.rds")` from a worktree will fail, so pass `DATA=` or
-  run from `/workspace`.
+- The frame is tracked at `additional_data/reg_model_data.rds`. Run scripts from
+  the repository root, or pass its absolute path through `DATA=`.
 - Rebuilding the frame from raw `.sav` files needs the munging script's
   hardcoded `C:/Users/ericg/qc/` paths parameterized to `$QC_DATA_DIR` first
   (see `.devcontainer/README.md`). Treat the raw rebuild as a separate task,

@@ -8,7 +8,7 @@
 # Run it on a machine that has the frame:  Rscript methods/draw_esap_error_mix.R
 # If a column name below differs in your frame, adjust the three config lines.
 suppressMessages({library(ggplot2); library(dplyr)})
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 # ---- config (adjust if your frame uses different names) ----
 YEAR_COL     <- "year"                # the FY / year column in reg_model_data
@@ -16,7 +16,7 @@ YEAR_KEEP    <- 2023                  # error mix is shown for one year
 ELDERLY_COL  <- "elderly_disabled_i"  # 1 = elderly/disabled household, else 0
 # ------------------------------------------------------------
 
-d <- readRDS("reg_model_data.rds")
+d <- readRDS("additional_data/reg_model_data.rds")
 errors <- d %>%
   filter(.data[[YEAR_COL]] == YEAR_KEEP,
          !is.na(over_threshold), over_threshold != 0)

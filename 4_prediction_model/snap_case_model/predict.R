@@ -5,8 +5,8 @@
 #   Rscript predict.R --state WA --input my_cases.csv --output out.csv
 #   Rscript predict.R --check                                          confirms this install reproduces the example
 #
-# From R:
-#   source("predict.R")
+# From the repository root in R:
+#   source("4_prediction_model/snap_case_model/predict.R")
 #   pred <- predict_error(read_cases("my_cases.csv"), state = "Washington")
 #
 # The input is one row per case with the columns in templates/input_columns.csv (the same

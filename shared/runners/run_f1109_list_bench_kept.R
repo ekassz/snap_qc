@@ -18,7 +18,7 @@ SMOKE_RUN <- identical(Sys.getenv("SMOKE"), "1")
 OUT <- "methods/f1109_list_bench"; BENCH_DIR <- file.path(OUT, "bench")
 BENCH_RUN_DIR <- if (SMOKE_RUN) file.path(BENCH_DIR, "smoke") else BENCH_DIR
 stopifnot(unname(tools::md5sum("reg_model_data.rds")) == unname(tools::md5sum("additional_data/reg_model_data.rds")),
-          startsWith(digest::digest(file = "reg_model_data.rds", algo = "sha256"), "08e0e825"))
+          startsWith(digest::digest(file = "additional_data/reg_model_data.rds", algo = "sha256"), "08e0e825"))
 
 swap <- function(src, pairs) {
   for (p in pairs) {

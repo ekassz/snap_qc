@@ -22,7 +22,7 @@
 # No writes to state_delivery_lists/, no CHANGELOG entry, no version bump.
 
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 ## ---- config -----------------------------------------------------------------
 SMOKE <- identical(Sys.getenv("SMOKE"), "1")

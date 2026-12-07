@@ -10,7 +10,7 @@
 # Reads the cached raw vocabulary. No mining, runs in seconds. Prints the table
 # recorded in modeling_findings_detailed.md section 25.
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 RAW <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24/fdr_raw_vocab"
 ALPHA <- 0.10

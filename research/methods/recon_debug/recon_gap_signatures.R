@@ -1,7 +1,7 @@
 # Debugging clues for the raw-side benefit reconstruction (for Ben).
 # Clean cases only where noted: no-error rows, where the label cannot
 # explain a recreated-vs-recorded gap.
-d <- readRDS("reg_model_data.rds")
+d <- readRDS("additional_data/reg_model_data.rds")
 cat("net/benefit-ish columns:", paste(grep("net|NET", names(d), value = TRUE), collapse = ", "), "\n\n")
 
 yrs <- d$fiscal_year %in% c(2022, 2023, 2024)

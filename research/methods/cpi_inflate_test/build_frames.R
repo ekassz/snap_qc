@@ -4,14 +4,14 @@
 # writes every frame. Run from the worktree root (here() must resolve to the
 # worktree so the canonical frame in the main checkout is never touched).
 #
-#   Rscript methods/cpi_inflate_test/build_frames.R full  nominal
-#   Rscript methods/cpi_inflate_test/build_frames.R tail  nominal   # identity check of the tail path
-#   Rscript methods/cpi_inflate_test/build_frames.R tail  2019
-#   Rscript methods/cpi_inflate_test/build_frames.R tail  2024
+#   Rscript research/methods/cpi_inflate_test/build_frames.R full  nominal
+#   Rscript research/methods/cpi_inflate_test/build_frames.R tail  nominal   # identity check of the tail path
+#   Rscript research/methods/cpi_inflate_test/build_frames.R tail  2019
+#   Rscript research/methods/cpi_inflate_test/build_frames.R tail  2024
 #
 # mode "full": every expression (raw .sav -> frame), ~35 min.
 # mode "tail": libraries, flags, `folder`, function definitions and
-#   source("features.R") from the head, then everything from the final.rds
+#   source("shared/features.R") from the head, then everything from the final.rds
 #   read onward (the CPI step sits after that checkpoint), ~1 min. Needs a
 #   prior "full" run in this worktree.
 # arm "nominal": cpi_inflate_vars <- FALSE. arm "<year>": TRUE with
@@ -24,8 +24,8 @@ ARM_CPI    <- !identical(ARM, "nominal")
 ARM_TARGET <- if (ARM_CPI) as.integer(ARM) else NA_integer_
 stopifnot(!ARM_CPI || !is.na(ARM_TARGET))
 
-SCRIPT  <- "1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R"
-OUT_DIR <- "methods/cpi_inflate_test/frames"
+SCRIPT  <- "shared/1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R"
+OUT_DIR <- "research/methods/cpi_inflate_test/frames"
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
 stopifnot(file.exists(SCRIPT),
           normalizePath(here::here()) == normalizePath(getwd()),
@@ -74,5 +74,5 @@ cat(sprintf("\narm %s (%s): cpi_inflate_vars = %s, modeling_target_year = %s\n",
 
 out <- file.path(OUT_DIR, sprintf("reg_model_data_%s%s.rds", ARM,
                                   if (MODE == "tail" && ARM == "nominal") "_tailcheck" else ""))
-file.rename("reg_model_data.rds", out)
+file.rename("additional_data/reg_model_data.rds", out)
 cat("frame ->", out, ":", nrow(reg_model_data), "rows\n")

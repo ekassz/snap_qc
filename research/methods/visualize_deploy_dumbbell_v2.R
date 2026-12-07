@@ -9,7 +9,7 @@
 # Writes deploy_national_dumbbell_budget10.png to the same folder.
 
 suppressMessages({library(dplyr); library(ggplot2)})
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 out <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 
 d <- bind_rows(

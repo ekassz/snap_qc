@@ -17,7 +17,7 @@
 #
 #   Rscript methods/draw_states_two_regimes.R
 suppressMessages({library(ggplot2); library(dplyr)})
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 BUDGET <- 0.05
 ta <- read.csv("methods/threearm_2024/threearm_results_2024.csv") %>%

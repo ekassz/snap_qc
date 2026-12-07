@@ -24,7 +24,7 @@
 # Expects `reg_model_data`. Outputs -> methods/state_remine_v2/.
 
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 ## ---- config -----------------------------------------------------------------
 SMOKE <- identical(Sys.getenv("SMOKE"), "1")

@@ -273,7 +273,7 @@ def main():
     # erratum in methods/rule_error_profiles/README.md), so no allowlist is
     # needed: this helper reads a %.17g full-precision frame export with
     # round_trip parsing and must agree with the corrected artifact and with
-    # the R evaluator (reg_model_data.rds is the source of truth).
+    # the R evaluator (additional_data/reg_model_data.rds is the source of truth).
     prof = pd.read_csv(PROFILES)
     tr = prof[prof["era"] == "train_2022_23"].set_index(["hh", "rule"])
     n_ok, n_flag_ok, bad = 0, 0, []

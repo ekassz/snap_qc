@@ -22,7 +22,8 @@ stamp0 <- function(...) cat(sprintf("[%s] %s\n", format(Sys.time(), "%H:%M:%S"),
 stopifnot(!identical(Sys.getenv("V250_PILE_GATE"), "0"))
 dir.create(file.path(STAGE, "cache"), recursive = TRUE, showWarnings = FALSE)   # kept on a rerun: resume
 # the working frame must be the tracked staging frame (eb989fda, c058459)
-stopifnot(unname(tools::md5sum("reg_model_data.rds")) == unname(tools::md5sum("additional_data/reg_model_data.rds")))
+FRAME_PATH <- "additional_data/reg_model_data.rds"
+stopifnot(file.exists(FRAME_PATH))
 stamp0("frame = additional_data/reg_model_data.rds (eb989fda); mining into %s (%d pools cached by an earlier attempt)",
        STAGE, length(Sys.glob(file.path(STAGE, "cache", "*_117.rds"))))
 
@@ -53,7 +54,7 @@ characterize <- function(dir, glob) {
 }
 
 ## ---- 1. blended lists -------------------------------------------------------
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS(FRAME_PATH)
 RESUME_FROM_CHECKPOINT <- TRUE
 Sys.setenv(V250_OUT_DIR = STAGE)
 source("research/methods/v250_build_staged_lists_utilsua_v2.R")

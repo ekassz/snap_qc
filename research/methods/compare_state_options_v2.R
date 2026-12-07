@@ -14,7 +14,7 @@
 # ──────────────────────────────────────────────────────────────────────────────
 
 suppressMessages({library(dplyr); library(ggplot2)})
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 set.seed(117)
 
 STATES <- c("Washington", "Connecticut", "North Carolina", "Louisiana",

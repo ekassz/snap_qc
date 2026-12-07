@@ -35,7 +35,7 @@
 # (pool x frame x era), so a re-launch resumes from the last finished frame.
 
 suppressMessages({ library(dplyr); library(jsonlite) })
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 set.seed(117)
 
 ALL_YEARS    <- c("2022", "2023", "2024")

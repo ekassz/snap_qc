@@ -10,7 +10,7 @@
 #         methods/yearswap_vocab/unearned_income_rules_2223.csv
 
 suppressMessages({library(dplyr); library(ggplot2)})
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 set.seed(117)
 
 FRAME <- "unearned_income"

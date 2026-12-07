@@ -12,7 +12,7 @@
 # Reads methods/v250_benchmark_2024/v250_benchmark_2024.json
 
 suppressMessages({library(dplyr); library(ggplot2)})
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 out <- "methods/v250_benchmark_2024"
 
 d <- jsonlite::fromJSON(file.path(out, "v250_benchmark_2024.json"))$records

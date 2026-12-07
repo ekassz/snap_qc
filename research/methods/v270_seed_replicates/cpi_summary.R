@@ -4,15 +4,15 @@
 # per-seed state lists on disk. Error dollars caught = sum over states of the
 # list's dollar recall times the state's test-year error dollars (identical in
 # every frame: same cases, same error amounts).
-#   Rscript methods/v270_seed_replicates/cpi_summary.R
-# Writes methods/v270_seed_replicates/cpi_summary_by_seed.csv and
+#   Rscript research/methods/v270_seed_replicates/cpi_summary.R
+# Writes research/methods/v270_seed_replicates/cpi_summary_by_seed.csv and
 # cpi_summary_contrasts.csv.
 suppressMessages(library(dplyr))
 options(width = 220)
-setwd("C:/Users/ericg/snap_qc")
-W <- list(fy2024 = list(dir = "methods/v270_seed_replicates", test = "2024"),
-          fy2022 = list(dir = "methods/v270_seed_replicates/fy2022", test = "2022"))
-fr <- readRDS("reg_model_data.rds")
+
+W <- list(fy2024 = list(dir = "research/methods/v270_seed_replicates", test = "2024"),
+          fy2022 = list(dir = "research/methods/v270_seed_replicates/fy2022", test = "2022"))
+fr <- readRDS("additional_data/reg_model_data.rds")
 rows <- list()
 for (w in names(W)) {
   d <- fr[as.character(fr$fiscal_year) == W[[w]]$test, ]
@@ -26,7 +26,7 @@ for (w in names(W)) {
         flagged = sum(y$n_flagged), precision = sum(y$n_errors_caught) / sum(y$n_flagged), error_dollars = sum(y$dollar_recall * D[y$state]),
         all_error_dollars = sum(D[y$state])) } }
 }
-r <- bind_rows(rows); write.csv(r, "methods/v270_seed_replicates/cpi_summary_by_seed.csv", row.names = FALSE)
+r <- bind_rows(rows); write.csv(r, "research/methods/v270_seed_replicates/cpi_summary_by_seed.csv", row.names = FALSE)
 pair <- function(w, A, B, b) {
   a <- r[r$window == w & r$frame == A & r$budget == b, ]; z <- r[r$window == w & r$frame == B & r$budget == b, ]
   m <- merge(a, z, by = "seed", suffixes = c("_a", "_b")); if (!nrow(m)) return(NULL)
@@ -43,7 +43,7 @@ pair <- function(w, A, B, b) {
 }
 cs <- bind_rows(lapply(names(W), function(w) bind_rows(lapply(c(0.05, 0.10), function(b) bind_rows(
   pair(w, "cpioff", "final", b), pair(w, "f0925", "f0928", b), pair(w, "f0928", "f0929", b), pair(w, "f0929", "final", b), pair(w, "f0925", "final", b))))))
-write.csv(cs, "methods/v270_seed_replicates/cpi_summary_contrasts.csv", row.names = FALSE)
+write.csv(cs, "research/methods/v270_seed_replicates/cpi_summary_contrasts.csv", row.names = FALSE)
 print(cs %>% select(window, before, after, budget, seeds, precision_before, precision_after, rel_precision_pooled, d_errors_by_seed, d_errors_mean, flagged_per_list_set), row.names = FALSE)
 cat("\n"); print(cs %>% filter(before == "cpioff") %>% select(window, budget, dollars_before, dollars_after, rel_dollars_by_seed, rel_dollars_pooled, share_dollars_before, share_dollars_after), row.names = FALSE)
 cat("\nseed spread (range of errors caught across three seeds of one frame):\n")

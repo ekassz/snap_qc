@@ -7,7 +7,7 @@
 #          _rows.png
 
 suppressMessages(library(ggplot2))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 lv <- data.frame(
   n = 1:5,

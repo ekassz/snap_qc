@@ -34,7 +34,7 @@
 # ──────────────────────────────────────────────────────────────────────────────
 
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 set.seed(117)
 
 TARGETS <- c("Louisiana", "Washington", "Virginia", "Arizona", "Connecticut",

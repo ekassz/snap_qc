@@ -1,8 +1,8 @@
 library(dplyr)
 library(purrr)
 library(tidyr)
-source("apply_thresholds_to_test_data.R")
-source("grid_search_underissuance_detection_v2.R")
+source("research/methods/legacy_exploration/helper_functions/apply_thresholds_to_test_data.R")
+source("research/methods/legacy_exploration/archive/grid_search_underissuance_detection_v2.R")
 
 income_and_clean_data <- reg_model_data %>%
   filter(

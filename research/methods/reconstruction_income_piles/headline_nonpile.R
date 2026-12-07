@@ -8,9 +8,9 @@
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/reconstruction_income_piles/headline_nonpile.R
 setwd("C:/Users/ericg/snap_qc")
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 PKG <- "1_excel_workbook/excel_rules_for_states"
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 adf0 <- reg_model_data %>% filter(fiscal_year %in% c("2022", "2023", "2024"))
 vocab <- c("HH_size_n", "children_i", "elderly_disabled_i", "total_deductions_by_hh_size",
            "expedited_i", "bbce_state_i", "rawben_rel_max", "medical_deductions",

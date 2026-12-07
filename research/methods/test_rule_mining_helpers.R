@@ -1,4 +1,4 @@
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 set.seed(42)
 ok <- function(name, cond) cat(sprintf("%-52s %s\n", name, if (isTRUE(cond)) "PASS" else "FAIL"))
 

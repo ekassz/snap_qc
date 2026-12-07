@@ -1,19 +1,19 @@
 """Characterization columns for the STAGED v2.5.0 candidate lists.
 
-Step 2 of runners/run_v250_build.R. Reuses the validated section-29 machinery
-(methods/rule_error_profiles.py: code maps, load_variances, characterize,
+Step 2 of shared/runners/run_v250_build.R. Reuses the validated section-29 machinery
+(research/methods/rule_error_profiles.py: code maps, load_variances, characterize,
 wilson) on the NEW staged lists' rules. Differences from that pipeline, all
 deliberate:
-  - frame: reads methods/v250_candidate_lists/frame_for_profiles.csv, a
+  - frame: reads research/methods/v250_candidate_lists/frame_for_profiles.csv, a
     full-precision (round-trip) export written by the build driver from
-    reg_model_data.rds (the source of truth; the stale top-level CSV predates
+    additional_data/reg_model_data.rds (the source of truth; the stale top-level CSV predates
     the 2026-08-08 frame rebuild and lacks the per-size income features);
   - rules: the distinct (hh, rule) pairs across the staged lists, evaluated
     with pandas.eval exactly as stage 1 does;
   - no stage-1 scorecard assertions (they pin the OLD shipped lists) and no
     field_evidence stage; era all_2022_24 only (the pooled era the shipped
     characterization sheet reports).
-Output: methods/v250_candidate_lists/rule_characterization_v250.csv
+Output: research/methods/v250_candidate_lists/rule_characterization_v250.csv
 (one row per (hh, rule), every share with its Wilson interval).
 """
 import glob
@@ -24,7 +24,8 @@ import numpy as np
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "methods"))
+REPO_ROOT = os.path.dirname(ROOT)
+sys.path.insert(0, REPO_ROOT)
 import research.methods.rule_error_profiles as rep  # noqa: E402
 
 STAGE_DIR = os.environ.get(
@@ -81,7 +82,7 @@ def main():
     print("variance records: %d | unmapped natures: %s"
           % (len(v), sorted(int(x) for x in unmapped) or "none"))
 
-    fips = pd.read_csv(os.path.join(ROOT, "additional_data", "state_data.csv"),
+    fips = pd.read_csv(os.path.join(REPO_ROOT, "additional_data", "state_data.csv"),
                        encoding="utf-8-sig")
     name2fips = dict(zip(fips["state"], fips["fips"].astype(float)))
     key = ["fips", "yrmonth", "hhldno"]

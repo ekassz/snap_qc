@@ -1,6 +1,6 @@
 ---
 name: log-finding
-description: Record an empirical finding from a run or study into the project's findings docs — a plain-language takeaway in methods/modeling_findings.md plus the full evidence in methods/modeling_findings_detailed.md — using the repo's evidence conventions: verified numbers, every arm of every comparison shown, artifact pointers, honest caveats.
+description: Record an empirical finding from a run or study into the project's findings docs — a plain-language takeaway in research/methods/modeling_findings.md plus the full evidence in research/methods/modeling_findings_detailed.md — using the repo's evidence conventions: verified numbers, every arm of every comparison shown, artifact pointers, honest caveats.
 ---
 
 You are recording an empirical finding for the SNAP QC rule-mining project.
@@ -14,10 +14,10 @@ without asking you a follow-up question.
 
 ## Where it goes (two files, kept in sync)
 
-- **`methods/modeling_findings_detailed.md`** — the complete evidence log: full
+- **`research/methods/modeling_findings_detailed.md`** — the complete evidence log: full
   numbers, every arm of every comparison, tables, caveats, and artifact paths. This
   is the source of truth. Write it first.
-- **`methods/modeling_findings.md`** — the plain-language version: a tagged
+- **`research/methods/modeling_findings.md`** — the plain-language version: a tagged
   **Takeaway**, the load-bearing numbers only, and a link to the detailed section.
   No artifact-path dumps here.
 
@@ -29,12 +29,12 @@ The Takeaway blockquote text is identical in both files.
    RDS), never from memory of the conversation. If a number cannot be traced to a
    file in the repo, do not record it.
 
-2. **Draft the detailed entry** in `methods/modeling_findings_detailed.md` — extend
+2. **Draft the detailed entry** in `research/methods/modeling_findings_detailed.md` — extend
    an existing numbered section if the finding belongs to one, else append a new
    numbered section. Then run the completeness checklist below over it and fill every
    gap before moving on.
 
-3. **Write the plain-language layer** in `methods/modeling_findings.md`: the same
+3. **Write the plain-language layer** in `research/methods/modeling_findings.md`: the same
    section number and header, a 1-3 sentence **Takeaway** tagged either *about the
    data* (a result likely to hold regardless of pipeline) or *about our pipeline* (a
    modeling choice that may not generalize), the few numbers that carry the point, and
@@ -43,38 +43,38 @@ The Takeaway blockquote text is identical in both files.
    takeaway layer, not just the record.
 
 4. **Propagate (this is how the docs avoid drift):**
-   - **Update the ledger.** `methods/findings_ledger.md` carries one row per claim
+   - **Update the ledger.** `research/methods/findings_ledger.md` carries one row per claim
      (status, tested scope, section citation). Add or update the row(s) this finding
      touches: a new claim gets a row, a replication updates the scope column, a
      retirement flips the status. A finding without a ledger row is invisible at
      planning time.
    - **Update the constraints file if the finding is operational.** If the finding
      adds, changes, or retires a do/don't on one of the protected pipeline files,
-     reconcile the matching section of `methods/known_constraints.md` (the hook in
+     reconcile the matching section of `research/methods/known_constraints.md` (the hook in
      `.claude/settings.json` injects it on every edit to those files).
-   - **Update GUIDANCE.md if the row is in its scope.** GUIDANCE.md renders the
+   - **Update research/GUIDANCE.md if the row is in its scope.** research/GUIDANCE.md renders the
      ledger's deployment-relevant settled / option / hazard rows for state
      analysts. After updating the ledger row, ask one question: is this row in
      that scope? If yes, add or reconcile the matching GUIDANCE point (each point
      carries its `§N` and closes with status + tested scope); if the row was
      retired, the point must come out and its phrasing goes to
-     `methods/retired_claims.txt`.
+     `research/methods/retired_claims.txt`.
    - **Cite, don't restate.** The findings docs own every number. When a reader doc
-     (README.md, GUIDANCE.md, a deck) states a number, it must carry its source
+     (README.md, research/GUIDANCE.md, a deck) states a number, it must carry its source
      `§N` citation. Never let a derived doc originate a number or silently diverge
      from the findings value.
    - If the finding changes a default (engine setting, floor, stratum scheme), update
      the CLAUDE.md knob table / architecture notes to match.
    - **If the finding supersedes or retires a prior claim,** grep the derived docs for
      the old claim, number, or term and reconcile each: run `grep -n` across
-     README.md, GUIDANCE.md, and the deck text. A retired claim left standing in a
+     README.md, research/GUIDANCE.md, and the deck text. A retired claim left standing in a
      derived doc is the main way these docs drift (it is exactly how a strata claim
      retired in the findings stayed asserted in GUIDANCE). Add the old assertion to
-     `methods/retired_claims.txt` so the consistency checker guards against its return.
+     `research/methods/retired_claims.txt` so the consistency checker guards against its return.
    - Check whether the decks (`slides/how_to_use_*.pptx`, `slides/workshop_*.pptx`,
      `slides/lessons_*.pptx`) quote numbers this finding supersedes. Do NOT edit decks
      silently; list the affected slides for the user.
-   - Before finishing, run `methods/check_doc_consistency.sh` (flags em-dashes and any
+   - Before finishing, run `research/methods/check_doc_consistency.sh` (flags em-dashes and any
      retired phrasing that reached a reader doc). At each validated-change or release,
      also re-run the full reader-expectation audit (numbers-trace, completeness,
      right-altitude), not just this checker.

@@ -18,7 +18,7 @@
 # A step-2/3/4 failure leaves the staged lists intact; rerun after fixing.
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" runners/run_v270_build.R > v270_build.log 2>&1
 setwd("C:/Users/ericg/snap_qc")
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 RESUME_FROM_CHECKPOINT <- TRUE
 STAGE <- "methods/v270_candidate_lists"
 Sys.setenv(V250_OUT_DIR = STAGE)

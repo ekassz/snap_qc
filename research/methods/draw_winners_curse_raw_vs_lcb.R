@@ -12,7 +12,7 @@
 # Needs reg_model_data.rds present. Takes a few minutes (1000 rounds + 1000 trees).
 #   Rscript methods/draw_winners_curse_raw_vs_lcb.R
 suppressMessages({library(ggplot2); library(dplyr); library(ranger); library(xgboost)})
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 YEAR_COL <- "fiscal_year"; TRAIN_YEARS <- c("2022","2024"); HOLDOUT_YEARS <- c("2023")
 TARGET_IS_ERROR <- quote(!is.na(over_threshold) & over_threshold != 0)
@@ -29,7 +29,7 @@ XGB <- list(nrounds=1000,max_depth=4,eta=0.02,subsample=0.20)
 RF  <- list(num_trees=1000,max_depth=4,mtry=2,min_node_size=20)
 LCB_Z <- 2.326; MIN_TRAIN_FLAGGED <- 10; SIGNIF_DIGITS <- 3
 
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 frame_df <- reg_model_data %>%
   filter(error_status %in% c("earned_overissuance","unearned_overissuance",
                              "underissuance","other_error","no_error"),

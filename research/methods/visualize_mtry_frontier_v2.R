@@ -6,7 +6,7 @@
 # Output: methods/parameter_tuning_v2/mtry_frontier.png
 
 suppressMessages({library(dplyr); library(ggplot2)})
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 sw <- read.csv("methods/parameter_tuning_v2/v2_tuning_sweeps.csv",
                stringsAsFactors = FALSE) %>%
   filter(engine == "ranger", param == "mtry")

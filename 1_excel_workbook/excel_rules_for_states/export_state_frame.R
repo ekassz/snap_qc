@@ -4,22 +4,22 @@
 # The dashboard used to rebuild its features from the public .sav files in
 # Python. That reproduced the row universe exactly but not the feature values:
 # it skipped the pre-QC variable restoration that
-# 1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R
+# shared/1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R
 # performs (correct_variables <- TRUE), so 21 of Washington's 114 core rules
 # never fired at all. The delivery rules were mined on the restored values, so
 # the dashboard has to score against the same ones. This script is the bridge.
 #
 # Two things are deliberately delegated rather than reimplemented:
-#   * the frame itself comes from reg_model_data.rds, saved by the munging
+#   * the frame itself comes from additional_data/reg_model_data.rds, saved by the munging
 #     script, so no variable is derived twice;
 #   * the 0/1 coercion of logicals and two-level factors comes from
-#     prep_features() in rule_mining_helpers.R, the same function the delivery
+#     prep_features() in shared/rule_mining_helpers.R, the same function the delivery
 #     builder calls, so rule text and column values cannot drift apart.
 #
 # Usage (paths relative to the snap_qc repo root, which must be the working
 # directory or passed as --repo):
 #
-#   Rscript export_state_frame.R --state "Washington" --out wa_frame.csv \
+#   Rscript 1_excel_workbook/excel_rules_for_states/export_state_frame.R --state "Washington" --out wa_frame.csv \
 #           [--years 2022,2023,2024] [--repo /path/to/snap_qc]
 
 suppressMessages(library(dplyr))
@@ -38,15 +38,15 @@ REPO  <- arg("repo", getwd())
 if (is.null(STATE) || is.null(OUT)) stop("need --state and --out")
 
 setwd(REPO)
-if (!file.exists("rule_mining_helpers.R"))
+if (!file.exists("shared/rule_mining_helpers.R"))
   stop("run from the snap_qc repo root, or pass --repo")
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
-RDS <- "reg_model_data.rds"
+RDS <- "additional_data/reg_model_data.rds"
 if (!file.exists(RDS))
   stop(RDS, " not found. It is written by ",
-       "1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R ",
-       "and is gitignored, so it has to be built (or copied) before this runs.")
+       "shared/1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R ",
+       "so run that script before this runs.")
 
 # The feature vocabulary the delivery lists were mined with. This is the union
 # of every variable appearing in the 49 tracked blended budget10 lists as of
@@ -74,7 +74,7 @@ cat(sprintf("frame: %d rows\n", nrow(d)))
 
 # utilities_sua (the SUA tier) is a frame column since the 2026-08-22
 # promotion: features.R add_sua_tier() is the single definition and the
-# munging script writes it into reg_model_data.rds. Nothing is recomputed
+# munging script writes it into additional_data/reg_model_data.rds. Nothing is recomputed
 # here; a frame predating the promotion fails loudly.
 stopifnot("utilities_sua" %in% names(d))
 

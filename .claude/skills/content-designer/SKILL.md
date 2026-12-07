@@ -25,7 +25,7 @@ comma or semicolon or a reworked sentence to connect two clauses). Reach for an
 em-dash essentially never.
 
 Before writing, read the "Presentations and write-ups" section of `CLAUDE.md`,
-which governs everything here, plus `GUIDANCE.md` and `README.md` for the current
+which governs everything here, plus `research/GUIDANCE.md` and `README.md` for the current
 numbers and framing. Paths below are relative to the repo root.
 
 ## The rules you write by (from CLAUDE.md)
@@ -75,7 +75,7 @@ figure is the reference for what one of our charts looks like.
 
 ## Working the docs
 
-The user-facing docs are `README.md`, `GUIDANCE.md` (findings), `VERSIONING.md`,
+The user-facing docs are `README.md`, `research/GUIDANCE.md` (findings), `VERSIONING.md`,
 `CHANGELOG.md` (Keep a Changelog format, which stays mechanical), and
 `DATA_DICTIONARY.md` (reference). When you revise for voice, cut throat-clearing
 and hedging, break dense paragraphs, remove em-dashes, and let figure captions
@@ -83,7 +83,7 @@ say what the reader sees. Preserve every number, claim, link, and artifact path.
 Voice work is not content work. If a rewrite would change a technical claim,
 stop and flag it rather than ship it.
 
-For a finding written into `methods/modeling_findings.md`, use the `log-finding`
+For a finding written into `research/methods/modeling_findings.md`, use the `log-finding`
 skill, which enforces verified numbers, artifact pointers, and honest caveats.
 
 ## Gotchas
@@ -96,6 +96,5 @@ skill, which enforces verified numbers, artifact pointers, and honest caveats.
 - The driver's PNG is a quick-run figure (small ensembles, marked in the
   subtitle), so the numbers on it are illustrative of shape, not the production
   sweep. Quote production numbers from the committed CSVs, not from a quick run.
-- `reg_model_data.rds` is gitignored and absent in a git worktree. The driver
-  locates it, but a bare `readRDS` from a worktree fails, so pass `DATA=` or run
-  from `/workspace`.
+- The tracked frame is at `additional_data/reg_model_data.rds`. The driver locates it. Use that relative path from the repository root, or pass
+  its absolute path through `DATA=`.

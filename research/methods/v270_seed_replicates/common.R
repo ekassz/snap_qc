@@ -10,7 +10,7 @@
 # staging worktree; the frame files below are absolute so they resolve from either.
 setwd(Sys.getenv("SR_ROOT", "C:/Users/ericg/snap_qc"))
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 BENCH <- "methods/v250_benchmark_2024_utilrel_v2.R"
 WANT <- c("LCB_Z", "FDR_ALPHA", "MIN_N", "TRAIN_YEARS", "TEST_YEAR", "XGB", "RF",
@@ -83,7 +83,7 @@ FRAMES <- c(
   f0925 = "archive_data/reg_model_data_pre_fycpi_2026-09-28.rds",   # built 2026-09-25: annual-average CPI keyed on the review month's calendar year
   f0928 = "archive_data/reg_model_data_pre_octcpi_2026-09-29.rds",  # built 2026-09-28: CPI keyed on FISCAL year + SUA tier on review-year amounts (step 1)
   f0929 = "archive_data/reg_model_data_pre_suatol_2026-09-29.rds",  # built 2026-09-29: October CPI keyed on fiscal year, no SUA tolerance (step 2)
-  final = "reg_model_data.rds",                                      # built 2026-09-29: October CPI keyed on fiscal year, $10 SUA-tier tolerance (step 3)
+  final = "additional_data/reg_model_data.rds",                                      # built 2026-09-29: October CPI keyed on fiscal year, $10 SUA-tier tolerance (step 3)
   f1016 = "archive_data/reg_model_data_f1016_2026-10-16.rds")        # built 2026-10-16 on staging-v2.7 b53f340: the final frame's code plus Ben's lookup-table audit and homeless / child-support reconstruction fixes
 FRAMES <- setNames(file.path("C:/Users/ericg/snap_qc", FRAMES), names(FRAMES))
 # f1027 (2026-10-29): the staging frame itself, built 2026-10-27 on Ben's reconstruction fixes

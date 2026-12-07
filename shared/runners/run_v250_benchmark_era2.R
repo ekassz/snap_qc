@@ -4,7 +4,7 @@
 # ~8 h; each arm checkpoints per unit. SMOKE=1 smokes both arms.
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" runners/run_v250_benchmark_era2.R > v250_era2.log 2>&1
 setwd("C:/Users/ericg/snap_qc")
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 RESUME_FROM_CHECKPOINT <- TRUE
 for (arm in c("baseline", "variant")) {
   cat(sprintf("\n[%s] ===== ERA-2 ARM: %s =====\n",

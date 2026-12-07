@@ -30,7 +30,7 @@ uses_util <- vapply(pool$rule, function(r) {
 pool <- pool[uses_util, ]
 cat(sprintf("utilities-conditioning pool rules: %d\n", nrow(pool)))
 
-d <- readRDS("reg_model_data.rds")
+d <- readRDS("additional_data/reg_model_data.rds")
 anchors <- d %>%
   filter(as.character(fiscal_year) %in% c("2023", "2024"), utilities > 0) %>%
   group_by(state = as.character(state), fy = as.character(fiscal_year)) %>%

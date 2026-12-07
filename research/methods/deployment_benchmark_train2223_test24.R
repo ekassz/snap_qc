@@ -31,7 +31,7 @@
 # ──────────────────────────────────────────────────────────────────────────────
 
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 set.seed(117)
 
 # TARGETS / APPROACHES / OUT_CSV_NAME can be pre-set in a runner before

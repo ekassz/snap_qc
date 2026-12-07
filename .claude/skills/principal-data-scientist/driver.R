@@ -3,7 +3,7 @@
 #
 # It runs the REAL v2 five-stage rule-mining pipeline
 # (generate -> canonicalize -> dedup -> evaluate -> sweep) from
-# rule_mining_helpers.R on the REAL modelling frame (reg_model_data.rds), on
+# rule_mining_helpers.R on the REAL modelling frame (additional_data/reg_model_data.rds), on
 # ONE frame x the coarse HH-size strata, with SMALL ensembles so it finishes in
 # ~1 min instead of the ~tens of minutes a full 5-frame / 1000-tree run takes.
 # It is a faithful slice of INCL_find_inclusion_rules_by_hh_size_v2.R, not a
@@ -31,7 +31,7 @@
 #   TRAIN_YEARS  comma list              (default 2022,2024)
 #   HOLDOUT_YEARS comma list             (default 2023)
 #   OUT_DIR      where the CSV + PNG land (default $CLAUDE_JOB_DIR/tmp or ./driver_out)
-#   DATA         path to reg_model_data.rds (auto-located otherwise)
+#   DATA         path to additional_data/reg_model_data.rds (auto-located otherwise)
 #   HELPERS      path to rule_mining_helpers.R (auto-located otherwise)
 
 suppressWarnings(suppressMessages({
@@ -42,16 +42,17 @@ suppressWarnings(suppressMessages({
 envc  <- function(k) { v <- Sys.getenv(k); if (nzchar(v)) v else NULL }
 
 ## â”€â”€ Locate inputs (robust to running from a git worktree) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-# rule_mining_helpers.R is tracked, so it sits next to us; reg_model_data.rds is
-# gitignored, so in a worktree it lives back in the primary checkout (/workspace).
+# The tracked helper and frame live at shared/rule_mining_helpers.R and
+# additional_data/reg_model_data.rds, respectively.
 find_first <- function(cands) { for (p in cands) if (nzchar(p) && file.exists(p)) return(p); NA_character_ }
 helpers <- envc("HELPERS") %||% find_first(c(
-  "rule_mining_helpers.R", "/workspace/rule_mining_helpers.R",
-  file.path(dirname(dirname(dirname(getwd()))), "rule_mining_helpers.R")))
+  "shared/rule_mining_helpers.R", "/workspace/shared/rule_mining_helpers.R",
+  file.path(dirname(dirname(dirname(getwd()))), "shared", "rule_mining_helpers.R")))
 data_rds <- envc("DATA") %||% find_first(c(
-  "reg_model_data.rds", "/workspace/reg_model_data.rds"))
+  "additional_data/reg_model_data.rds", "/workspace/additional_data/reg_model_data.rds",
+  file.path(dirname(dirname(dirname(getwd()))), "additional_data", "reg_model_data.rds")))
 if (is.na(helpers))  stop("cannot locate rule_mining_helpers.R (set HELPERS=)")
-if (is.na(data_rds)) stop("cannot locate reg_model_data.rds (set DATA=); ",
+if (is.na(data_rds)) stop("cannot locate additional_data/reg_model_data.rds (set DATA=); ",
                           "almost all work reads this file (see .devcontainer/README.md)")
 source(helpers)
 

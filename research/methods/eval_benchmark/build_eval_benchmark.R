@@ -21,8 +21,8 @@ TAG <- if (length(args) >= 1) args[1] else "f1109"
 FRAME <- if (length(args) >= 2) args[2] else "additional_data/reg_model_data.rds"
 GAP_CUT <- 5
 OUTF <- file.path("additional_data", sprintf("eval_benchmark_%s.rds", TAG))
-stopifnot(file.exists("rule_mining_helpers.R"), file.exists(FRAME))
-source("rule_mining_helpers.R")   # income_pile_rows()
+stopifnot(file.exists("shared/rule_mining_helpers.R"), file.exists(FRAME))
+source("shared/rule_mining_helpers.R")   # income_pile_rows()
 sha <- digest::digest(file = FRAME, algo = "sha256")
 if (TAG == "f1109") stopifnot(startsWith(sha, "08e0e825"))
 

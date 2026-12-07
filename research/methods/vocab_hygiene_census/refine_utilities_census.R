@@ -10,7 +10,7 @@ suppressMessages(library(dplyr))
 MAX_TIERS <- 6
 OUT_DIR <- "methods/vocab_hygiene_census"
 
-d <- readRDS("reg_model_data.rds")
+d <- readRDS("additional_data/reg_model_data.rds")
 tiers <- d %>%
   filter(as.character(fiscal_year) %in% c("2022", "2023", "2024"),
          utilities > 0) %>%

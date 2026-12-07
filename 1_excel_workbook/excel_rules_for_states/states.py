@@ -127,7 +127,7 @@ STATES = {a: {**_default_entry(a), **OVERRIDES.get(a, {})} for a in _STATES}
 
 # ── v2 tuning contract (build_workbook_v2.py) ─────────────────────────────────
 # Overrides for tuning.TuningConfig; anything omitted keeps that dataclass's
-# default. The defaults are the validated ones (methods/tuning_principles.md) and
+# default. The defaults are the validated ones (research/methods/tuning_principles.md) and
 # the floors below them are not meant to be loosened per state: min_support,
 # min_admitted_for_tier2 and the holdout gate are what stop a small sample from
 # turning the search into a fishing expedition.

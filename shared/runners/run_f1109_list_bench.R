@@ -25,7 +25,7 @@ BENCH_RUN_DIR <- if (SMOKE_RUN) file.path(BENCH_DIR, "smoke") else BENCH_DIR   #
 dir.create(BENCH_DIR, recursive = TRUE, showWarnings = FALSE)
 # the working frame must be the tracked staging frame, f1109 (sha256 08e0e825...)
 stopifnot(unname(tools::md5sum("reg_model_data.rds")) == unname(tools::md5sum("additional_data/reg_model_data.rds")),
-          startsWith(digest::digest(file = "reg_model_data.rds", algo = "sha256"), "08e0e825"))
+          startsWith(digest::digest(file = "additional_data/reg_model_data.rds", algo = "sha256"), "08e0e825"))
 
 swap <- function(src, pairs) {
   for (p in pairs) {
@@ -43,7 +43,7 @@ run <- function(file, pairs) {
 F1109_ROWS <- list(c("stopifnot(nrow(reg_model_data) == 231619L)", "stopifnot(nrow(reg_model_data) == 237557L)"))
 
 if (STAGE == "bench") {
-  reg_model_data <- readRDS("reg_model_data.rds")
+  reg_model_data <- readRDS("additional_data/reg_model_data.rds")
   RESUME_FROM_CHECKPOINT <- TRUE
   Sys.setenv(BENCH_OUT_DIR = BENCH_DIR)          # the script appends smoke/ itself under SMOKE=1
   run("methods/v250_benchmark_2024_utilrel_v2.R", c(F1109_ROWS, list(

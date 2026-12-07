@@ -15,7 +15,7 @@
 # is not recoverable when option selections wrap across lines.
 #
 # Usage:
-#   source("snap_state_options_pipeline.R")
+#   source("additional_data/snap_state_options_pipeline.R")
 #   res <- run_pipeline(".")             # reads the sources listed in EDITIONS
 #   res$wide; res$long; res$diagnostics
 #

@@ -26,7 +26,7 @@
 # re-mine with no design change moves.
 
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 SMOKE <- identical(Sys.getenv("SMOKE"), "1")
 OUT <- "methods/cpi_inflate_test/out"
 IN  <- if (SMOKE) file.path(OUT, "smoke") else OUT

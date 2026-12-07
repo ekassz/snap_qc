@@ -6,7 +6,7 @@
 # Output: blend_vs_state_vs_national_budget05/10.png
 
 suppressMessages({library(dplyr); library(ggplot2); library(tidyr)})
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 out <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 
 natl <- read.csv(file.path(out, "frozen_list_results.csv")) %>%

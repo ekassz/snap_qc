@@ -32,9 +32,9 @@ untouched apart from a stderr warning about which frame it is on.
 
 ### What we found
 
-The workbook rebuilt its features in Python from `qc_data/*.sav`: rent, utilities,
+The workbook rebuilt its features in Python from `additional_data/qc_data/*.sav`: rent, utilities,
 earned income, deductions, then benefit ratios on top of those. We compared that
-reconstruction against `reg_model_data.rds`, the frame the R pipeline mines rules
+reconstruction against `additional_data/reg_model_data.rds`, the frame the R pipeline mines rules
 on, joining row by row on `yrmonth + hhldno + stratum`.
 
 The **rows** matched perfectly. Both had 2,356 Washington cases for FY2022-24,
@@ -58,7 +58,7 @@ Everything not in that list agreed on all 2,356 rows: `children_i`, `cat_elig`,
 
 ### The cause, and how we pinned it
 
-`1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R` runs
+`shared/1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R` runs
 with `correct_variables <- TRUE`. For each case it reads the QC error elements and
 restores the field to its pre-QC-process value, iterating until the benefit it
 recomputes from the restored fields matches its target, then snaps utilities to the
@@ -94,15 +94,15 @@ scale, applied to the unrestored scale, can simply never match anything.
 
 ### How it works now
 
-`export_state_frame.R` pulls the state's rows out of `reg_model_data.rds` and
-applies `prep_features()` from `rule_mining_helpers.R`. That second part matters:
+`export_state_frame.R` pulls the state's rows out of `additional_data/reg_model_data.rds` and
+applies `prep_features()` from `shared/rule_mining_helpers.R`. That second part matters:
 `prep_features()` is the same function the delivery-list builder calls, and it is
 what turns logicals and two-level factors into the 0/1 columns the rule text refers
 to (for Washington it reports `homeless coerced to 0/1 (1 = "TRUE")`). Calling the
 miner's own function means the coercion cannot drift away from the rule text. The
 export is cached under `.frames/` and rebuilt with `SNAP_REFRESH_FRAME=1`.
 
-Cost of this approach: v2 needs `Rscript` on the path and `reg_model_data.rds`
+Cost of this approach: v2 needs `Rscript` on the path and `additional_data/reg_model_data.rds`
 present. It no longer opens the `.sav` files at all.
 
 ### Why *this* frame and not more data
@@ -138,7 +138,7 @@ additive-only. The rows it keeps reproduce the production frame's rows and error
 exactly, year by year, zero mismatches. We know precisely what it removes and that
 it perturbs nothing else.
 
-Full record: `methods/modeling_findings.md` §24.
+Full record: `research/methods/modeling_findings.md` §24.
 
 ---
 
@@ -410,9 +410,9 @@ python snap_dashboard/support_floor_sweep.py WA    # the floor table above
 ```
 
 Numbers in Part 1's data-source section come from
-`methods/modeling_findings.md` §24 and the logs in
-`methods/munging_exclusion_check/`. Numbers in Parts 2 and 3 come from
+`research/methods/modeling_findings.md` §24 and the logs in
+`research/methods/munging_exclusion_check/`. Numbers in Parts 2 and 3 come from
 `.build/support_floor_sweep.log`, `.build/splits.log` and the Tuning Audit sheet of
 the built workbook. The winner's-curse and support-floor evidence predating this
-work is in `methods/modeling_findings.md` §1, §9 and §19, and the design reasoning
-is in `methods/tuning_principles.md`.
+work is in `research/methods/modeling_findings.md` §1, §9 and §19, and the design reasoning
+is in `research/methods/tuning_principles.md`.

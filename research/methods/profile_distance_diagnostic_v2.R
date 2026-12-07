@@ -55,7 +55,7 @@
 # Read-only everywhere else. No CHANGELOG, no version bump.
 
 suppressMessages({ library(dplyr); library(Matrix) })
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 t0 <- Sys.time()
 SMOKE <- Sys.getenv("SMOKE", "0") == "1"
@@ -110,7 +110,7 @@ features <- c(
 )
 
 ## ── 0. frame ──────────────────────────────────────────────────────────────────
-if (!exists("reg_model_data")) reg_model_data <- readRDS("reg_model_data.rds")
+if (!exists("reg_model_data")) reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 pf  <- prep_features(reg_model_data %>% filter(fiscal_year %in% ALL_YEARS), features)
 adf <- pf$data
 st  <- as.character(adf$state)

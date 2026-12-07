@@ -2,11 +2,11 @@
 # findings_guard.sh: puts the repo's measured constraints in front of the model
 # at the moment it edits a protected pipeline file or creates a study script.
 #
-# PreToolUse (Edit|Write): looks up the file in methods/known_constraints.md
+# PreToolUse (Edit|Write): looks up the file in research/methods/known_constraints.md
 #   and injects the matching section as additionalContext. Full text once per
 #   session per file, a one-line pointer on repeats.
 # PostToolUse (Edit|Write): after any edit to rule_mining_helpers.R, reminds
-#   that the 27-check regression test is owed.
+#   that the 29-check regression test is owed.
 #
 # Fails safe: on any parsing problem it stays silent and exits 0. It never
 # blocks a tool call.
@@ -36,7 +36,7 @@ ROOT=${CLAUDE_PROJECT_DIR:-}
 if [ -z "$ROOT" ]; then
   ROOT=$(cd "$(dirname "$0")/../.." 2>/dev/null && pwd) || exit 0
 fi
-CF="$ROOT/methods/known_constraints.md"
+CF="$ROOT/research/methods/known_constraints.md"
 [ -f "$CF" ] || exit 0
 
 anchor=""
@@ -49,12 +49,12 @@ case "$BASE" in
   add_refill_metrics_v2.R) anchor="refill-metrics" ;;
 esac
 
-# A Write of an R or Python script under methods/ or runners/ is (usually) a
+# A Write of an R or Python script under research/methods/ or shared/runners/ is (usually) a
 # new study coming into existence: inject the planning gate.
 if [ -z "$anchor" ] && [ "$TOOL" = "Write" ]; then
   case "$FILE" in
-    */methods/legacy_exploration/*) : ;;
-    */methods/*.R|*/methods/*.py|*/runners/*.R) anchor="new-study" ;;
+    */research/methods/legacy_exploration/*) : ;;
+    */research/methods/*.R|*/research/methods/*.py|*/shared/runners/*.R) anchor="new-study" ;;
   esac
 fi
 
@@ -74,7 +74,7 @@ section_text() {
 
 if [ "$EVENT" = "PostToolUse" ]; then
   if [ "$BASE" = "rule_mining_helpers.R" ]; then
-    emit "rule_mining_helpers.R was modified. Before this change is done, run the regression test and get 27 of 27 PASS: Rscript methods/test_rule_mining_helpers.R"
+    emit "rule_mining_helpers.R was modified. Before this change is done, run the regression test and get 29 of 29 PASS: Rscript research/methods/test_rule_mining_helpers.R"
   fi
   exit 0
 fi
@@ -87,16 +87,16 @@ mkdir -p "$MARKDIR" 2>/dev/null || exit 0
 MARK="$MARKDIR/$SESSION.$anchor"
 
 if [ -e "$MARK" ]; then
-  emit "Reminder: measured constraints apply to this file; they were shown earlier this session. Source: methods/known_constraints.md#$anchor"
+  emit "Reminder: measured constraints apply to this file; they were shown earlier this session. Source: research/methods/known_constraints.md#$anchor"
   exit 0
 fi
 
 TEXT=$(section_text "$anchor")
 if [ -n "$TEXT" ]; then
   : > "$MARK" 2>/dev/null
-  emit "MEASURED CONSTRAINTS for the file being modified (from methods/known_constraints.md; each line cites its finding). These are settled by experiment; do not relax one without a new finding.
+  emit "MEASURED CONSTRAINTS for the file being modified (from research/methods/known_constraints.md; each line cites its finding). These are settled by experiment; do not relax one without a new finding.
 
-Routing (methods/known_constraints.md#routing): work in this file is written under the principal-data-scientist skill (invoke it now if this session has not), and the change is reviewed by a fresh senior-statistician subagent before any run or commit.
+Routing (research/methods/known_constraints.md#routing): work in this file is written under the principal-data-scientist skill (invoke it now if this session has not), and the change is reviewed by a fresh senior-statistician subagent before any run or commit.
 
 $TEXT"
 fi

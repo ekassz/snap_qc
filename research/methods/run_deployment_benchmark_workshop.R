@@ -3,7 +3,7 @@
 # and New Jersey already are). Only the approaches the workshop charts use --
 # the shared national_all pool comes from cache, so this just mines six small
 # own-state pools and scores.
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 TARGETS <- c("Maine", "Maryland", "Missouri", "Massachusetts",
              "District of Columbia", "Tennessee")
 APPROACHES <- c("own_state", "national_all")

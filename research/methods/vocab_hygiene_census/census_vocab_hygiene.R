@@ -44,7 +44,7 @@ lists <- bind_rows(lapply(files, function(f) {
 cat(sprintf("delivered core rules: %d across %d states\n",
             nrow(lists), length(files)))
 
-d <- readRDS("reg_model_data.rds")
+d <- readRDS("additional_data/reg_model_data.rds")
 smd <- read.csv("additional_data/standard_medical_deductions.csv",
                 check.names = FALSE)
 

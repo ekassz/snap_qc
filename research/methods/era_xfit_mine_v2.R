@@ -7,7 +7,7 @@
 #     raw_xfit_national.rds   (n/k measured on the held-out half)
 
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 set.seed(117)
 
 TRAIN_YEARS <- c("2017", "2018")

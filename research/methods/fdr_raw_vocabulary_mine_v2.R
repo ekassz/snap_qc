@@ -15,7 +15,7 @@
 # these through the identical downstream pipeline.
 
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 set.seed(117)
 
 TARGETS <- c("Massachusetts", "Michigan", "North Carolina", "Connecticut",

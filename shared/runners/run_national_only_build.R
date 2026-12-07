@@ -11,7 +11,7 @@
 # Usage:
 #   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" runners/run_national_only_build.R > national_only_build.log 2>&1
 setwd("C:/Users/ericg/snap_qc")
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 source("research/methods/build_national_only_lists_v2.R")
 
 STAGE <- "methods/national_only_lists"

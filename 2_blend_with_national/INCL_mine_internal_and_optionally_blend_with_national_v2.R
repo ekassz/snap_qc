@@ -12,7 +12,7 @@
 # Benjamini-Hochberg FDR 10% against the stratum base rate AND n >= 30,
 # ranked by the one-sided 99% Wilson lower confidence bound of precision.
 # The national side is the published pool artifact
-# state_delivery_lists/national_rule_pool_2022_2024_v270.rds (the admitted
+# archive/national_rule_pool_2022_2024_v270.rds (the admitted
 # candidate rules behind the shipped v2.7 lists, mined 2026-09-24 on the
 # CPI-adjusted public frame: dollar fields in 2026 dollars, utilities as the
 # SUA tier). The v2.5.0 pool (raw utilities dollars, 60,920 rules) is kept
@@ -69,7 +69,7 @@ source("shared/rule_mining_helpers.R")
 if (!exists("INTERNAL_CSV"))
   INTERNAL_CSV  <- "internal_cases.csv"                # your case file
 if (!exists("NATIONAL_POOL"))
-  NATIONAL_POOL <- "state_delivery_lists/national_rule_pool_2022_2024_v270.rds"
+  NATIONAL_POOL <- "archive/national_rule_pool_2022_2024_v270.rds"
 if (!exists("OUT_CSV"))
   OUT_CSV       <- "blended_rules_ranked.csv"
 if (!exists("BUDGET"))

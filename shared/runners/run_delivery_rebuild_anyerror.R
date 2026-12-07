@@ -3,7 +3,7 @@
 # with the full provenance schema (pool / engines / mined_frames /
 # n_flagged_state / n_new_at_rank).
 MINING_FRAMES <- "any_error"
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 for (DELIVERY_STATE in c("Arizona", "California", "Colorado", "Connecticut",
                          "District of Columbia", "Louisiana", "Maine",
                          "Maryland", "Massachusetts", "Michigan", "Minnesota",
@@ -11,6 +11,6 @@ for (DELIVERY_STATE in c("Arizona", "California", "Colorado", "Connecticut",
                          "North Carolina", "Tennessee", "Texas", "Virginia",
                          "Washington")) {
   cat(sprintf("\n########## %s ##########\n", DELIVERY_STATE))
-  source("INCL_build_blended_delivery_list_v2.R")
+  source("research/INCL_build_blended_delivery_list_v2.R")
 }
 cat("\n=== any-error delivery rebuild complete ===\n")

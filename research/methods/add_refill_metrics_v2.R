@@ -27,7 +27,7 @@
 # adding fields and changing none of the existing ones.
 
 suppressMessages({ library(dplyr); library(jsonlite) })
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 BENCH_DIR    <- "methods/anyerror_blended_holdout_2024"
 HOLDOUT_YEAR <- "2024"

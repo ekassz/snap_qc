@@ -17,7 +17,7 @@
 # ──────────────────────────────────────────────────────────────────────────────
 
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 YEARS      <- c("2017", "2018", "2019", "2022", "2023", "2024")  # all available
 FOCAL      <- "Louisiana"

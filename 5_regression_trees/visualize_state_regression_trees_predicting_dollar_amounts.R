@@ -5,7 +5,7 @@ library(rpart.plot)
 source("5_regression_trees/helpers/tree_visualization_helpers/regression_tree_plots_simplified.R")
 source("5_regression_trees/helpers/tree_visualization_helpers/regression_tree_functions.R")
 
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 states <- unique(reg_model_data$state)
 
 reg_model_data$deductions_by_hh_size = reg_model_data$fstotded/reg_model_data$cert_HH_size_FS_n

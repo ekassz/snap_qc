@@ -19,14 +19,14 @@ These combine into a per-rule review-mode indicator (pre-authorization desk work
 versus post-authorization fieldwork) rather than being left as raw columns.
 
 STAGES
-  1  flagged sets: the refill walk from methods/add_refill_metrics_v2.R, per
+  1  flagged sets: the refill walk from research/methods/add_refill_metrics_v2.R, per
      state and budget, asserted against holdout_metrics.json so drift fails loudly
   2  profiles: join to the QC variance records, explode to one row per variance,
      tabulate per rule on two eras (FY2022-23 and FY2024)
   3  promotion criteria: concentration, era-stability, discrimination
 
-Run stage 1 alone to validate:  python methods/rule_error_profiles.py --stage 1 --states Michigan
-Full national build:            python runners/run_rule_error_profiles.py
+Run stage 1 alone to validate:  python research/methods/rule_error_profiles.py --stage 1 --states Michigan
+Full national build:            python shared/runners/run_rule_error_profiles.py
 
 LEVELS. AGENCY/DISCOV/VERIF/TIMEPER/ELEMENT are recorded PER VARIANCE and a case
 carries up to nine, so every tabulation below is variance-level unless the column
@@ -47,9 +47,10 @@ import pandas as pd
 import pyreadstat
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO_ROOT = os.path.dirname(ROOT)
 BENCH = os.path.join(ROOT, "methods", "anyerror_blended_holdout_2024")
-FRAME = os.path.join(ROOT, "reg_model_data.csv")
-QCDIR = os.path.join(ROOT, "qc_data")
+FRAME = os.path.join(REPO_ROOT, "reg_model_data.csv")
+QCDIR = os.path.join(REPO_ROOT, "additional_data", "qc_data")
 OUT = os.path.join(ROOT, "methods", "rule_error_profiles")
 
 BUDGETS = [5, 10]
@@ -75,7 +76,7 @@ HH_LEVELS = ("1", "2-3", "4+")
 
 
 def hh_group_of(n):
-    """Same mapping as methods/add_refill_metrics_v2.R. HH_size_n is the wrong
+    """Same mapping as research/methods/add_refill_metrics_v2.R. HH_size_n is the wrong
     column to use here; the stratum comes from cert_HH_size_FS_n."""
     n = pd.to_numeric(n, errors="coerce")
     return np.where(n.isna(), None, np.where(n <= 1, "1", np.where(n <= 3, "2-3", "4+")))
@@ -137,7 +138,7 @@ def bucket(series, mapping, unknown="unknown"):
 def refill(idx_list, n_rows, budget_frac):
     """Core then buffer in rank order: take a rule when it adds unflagged cases
     and the running total still fits floor(budget * n_rows). Mirrors the walk in
-    methods/add_refill_metrics_v2.R exactly."""
+    research/methods/add_refill_metrics_v2.R exactly."""
     cap = int(np.floor(budget_frac * n_rows))
     un = np.zeros(n_rows, dtype=bool)
     taken = []
@@ -156,8 +157,8 @@ def refill(idx_list, n_rows, budget_frac):
 def load_frame():
     # float_precision="round_trip" so the parser adds no error of its own (the
     # default and "high" C parsers land 1 ULP low on many decimals; see
-    # methods/known_constraints.md#munging and the erratum in
-    # methods/rule_error_profiles/README.md). NOTE: reg_model_data.rds is the
+    # research/methods/known_constraints.md#munging and the erratum in
+    # research/methods/rule_error_profiles/README.md). NOTE: additional_data/reg_model_data.rds is the
     # source of truth; the on-disk CSV is a 15-significant-digit export, so a
     # regeneration from it will still miss cases sitting 1-2 ULP above a rule
     # threshold (the 2026-08-06 erratum's two cases) until the CSV is
@@ -695,7 +696,7 @@ def main():
     print("variance records: %d | unmapped natures: %s"
           % (len(v), sorted(int(x) for x in unmapped) or "none"))
 
-    fips = pd.read_csv(os.path.join(ROOT, "additional_data", "state_data.csv"),
+    fips = pd.read_csv(os.path.join(REPO_ROOT, "additional_data", "state_data.csv"),
                        encoding="utf-8-sig")
     name2fips = dict(zip(fips["state"], fips["fips"].astype(float)))
     key = ["fips", "yrmonth", "hhldno"]

@@ -3,7 +3,7 @@
 # have a tied top count (mode_pos tie rule would fire), and is any mode
 # <= 200 (tier 1 would be definitionally empty under the $200 band)?
 suppressMessages(library(dplyr))
-d <- readRDS("reg_model_data.rds") %>%
+d <- readRDS("additional_data/reg_model_data.rds") %>%
   filter(as.character(fiscal_year) %in% c("2017", "2018", "2019"),
          utilities > 0)
 a <- d %>%

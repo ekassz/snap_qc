@@ -5,8 +5,8 @@ rules, but export_vote_rules.R writes only training precision and its lower
 bound, so the characterization columns (error $ per flag, national error cases,
 elements, natures, overissuance / agency / case-file / certification shares)
 were blank for them. This runs the same characterization the delivery lists get
-(methods/v250_characterize_lists.py, FY2022-24 national frame, merged as in
-runners/run_f1109_build.R) on the vote rules, and adds dollars_per_flag_train:
+(research/methods/v250_characterize_lists.py, FY2022-24 national frame, merged as in
+shared/runners/run_f1109_build.R) on the vote rules, and adds dollars_per_flag_train:
 over-threshold error $ caught per flagged case on that frame, in the rule's
 household-size group. Descriptive only: no rule, flag or vote changes.
 
@@ -15,9 +15,9 @@ Output: deploy/vote_rules_fy2022_2024_char.csv (same rows, eight columns added);
         the work folder deploy/vote_char/ keeps the characterization sheet.
 Check:  dollars_per_flag_train computed this way must reproduce the mined value
         on the national-pool rules of the blended lists in LISTS: the f1109
-        build's folder (runners/run_f1109_build.R), which also holds the frame
-        export; set SNAP_LIST_DIR=methods/f1104_lists to rerun on f1104.
-Run:    python methods/vote_scoring/characterize_vote_rules.py
+        build's folder (shared/runners/run_f1109_build.R), which also holds the frame
+        export; set SNAP_LIST_DIR=research/methods/f1104_lists to rerun on f1104.
+Run:    python research/methods/vote_scoring/characterize_vote_rules.py
 """
 import glob
 import os
@@ -29,6 +29,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+REPO_ROOT = os.path.dirname(ROOT)
 DEPLOY = os.path.join(ROOT, "methods", "vote_scoring", "deploy")
 LISTS = os.path.join(ROOT, os.environ.get("SNAP_LIST_DIR", os.path.join("methods", "f1109_lists")))
 SRC = os.environ.get("VOTE_RULES_IN", os.path.join(DEPLOY, "vote_rules_fy2022_2024.csv"))
@@ -37,7 +38,7 @@ WORK = os.path.join(DEPLOY, "vote_char")
 CURATED = ["n_error_cases", "element_groups_to_75", "nature_groups_to_75",
            "found_in_case_record", "share_overissuance",
            "timing_at_certification", "cause_agency"]
-sys.path.insert(0, os.path.join(ROOT, "methods"))
+sys.path.insert(0, REPO_ROOT)
 import research.methods.rule_error_profiles as rep  # noqa: E402
 from research.methods.v250_characterize_lists import FEATURES19  # noqa: E402
 

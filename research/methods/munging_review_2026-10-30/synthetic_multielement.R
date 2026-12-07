@@ -2,13 +2,13 @@
 # Takes clean cases (raw = FS), injects errors in two Step 7 variables, writes the synthetic RAWBEN, AMOUNT1-2,
 # E_FINDG1-2 and NATURE1-2 under several AMOUNT reporting patterns, runs the tracked recreate_elements(), and
 # measures recovery of the injected raw values. Reads the tracked script and the all_years.rds checkpoint;
-# writes ONLY to methods/munging_review_2026-10-30/scratch/.
-#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/munging_review_2026-10-30/synthetic_multielement.R [n]
+# writes ONLY to research/methods/munging_review_2026-10-30/scratch/.
+#   "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" research/methods/munging_review_2026-10-30/synthetic_multielement.R [n]
 args <- commandArgs(TRUE)
 n_cases <- if (length(args)) as.integer(args[1]) else 600
-setwd("C:/Users/ericg/snap_qc_v27")
-out <- "methods/munging_review_2026-10-30/scratch/"
-src <- readLines("1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R")
+
+out <- "research/methods/munging_review_2026-10-30/scratch/"
+src <- readLines("shared/1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R")
 call_line <- grep("^  mydata <- recreate_elements\\(mydata\\)", src)
 stopifnot(length(call_line) == 1)
 # libraries/flags (lines up to "# 1. Load data"), then the checkpoint, then filters through Step 6 / Step 7 defs
@@ -17,7 +17,7 @@ pre_file <- paste0(out, "pre7.rds")
 if (!file.exists(pre_file)) {
   eval(parse(text = src[1:(load_line - 1)]))
   folder <- paste0(here::here(), "/")
-  source("features.R")
+  source("shared/features.R")
   mydata <- readRDS(paste0(folder, "all_years.rds"))
   body <- src[filt_line:(call_line - 1)]
   stopifnot(!any(grepl("saveRDS|write\\.csv|writeLines", body)))

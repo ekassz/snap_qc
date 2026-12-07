@@ -72,8 +72,8 @@ def find_repo(start):
         cands += [d, os.path.join(d, 'snap_qc')]
         d = os.path.dirname(d)
     for c in cands:
-        if (os.path.isfile(os.path.join(c, 'reg_model_data.rds'))
-                and os.path.isfile(os.path.join(c, 'rule_mining_helpers.R'))):
+        if (os.path.isfile(os.path.join(c, 'additional_data', 'reg_model_data.rds'))
+                and os.path.isfile(os.path.join(c, 'shared', 'rule_mining_helpers.R'))):
             return os.path.abspath(c)
     raise SystemExit('cannot find the snap_qc checkout; set SNAP_REPO')
 

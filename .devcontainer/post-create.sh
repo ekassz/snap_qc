@@ -51,23 +51,23 @@ fi
 
 # --- data presence report ------------------------------------------------
 echo
-if [ -f /workspace/reg_model_data.rds ]; then
-  echo "reg_model_data.rds present -> all v2 auditions/sweeps/benchmarks can run."
+if [ -f /workspace/additional_data/reg_model_data.rds ]; then
+  echo "additional_data/reg_model_data.rds present -> all v2 auditions/sweeps/benchmarks can run."
 else
-  echo "reg_model_data.rds MISSING. Copy it into the workspace root, or rebuild it"
+  echo "additional_data/reg_model_data.rds MISSING. Restore it from the repo or rebuild it"
   echo "  from the raw QC files (see note below)."
 fi
-if ls /workspace/qc_data/*.sav >/dev/null 2>&1; then
-  echo "raw QC .sav files present at /workspace/qc_data (tracked in the repo)."
+if ls /workspace/additional_data/qc_data/*.sav >/dev/null 2>&1; then
+  echo "raw QC .sav files present at /workspace/additional_data/qc_data (tracked in the repo)."
   echo "  The munging script resolves paths with here(), which is /workspace in"
   echo "  this container, so rebuilding reg_model_data works with no extra setup."
 elif [ -d /data/qc/qc_data ] && ls /data/qc/qc_data/*.sav >/dev/null 2>&1; then
   echo "raw QC .sav files mounted at /data/qc/qc_data, but the munging script"
-  echo "  reads here()/qc_data (= /workspace/qc_data). Symlink or copy them there"
+  echo "  reads here()/additional_data/qc_data (= /workspace/additional_data/qc_data). Symlink or copy them there"
   echo "  to rebuild in-container. See .devcontainer/README.md."
 else
-  echo "raw QC .sav files not found at /workspace/qc_data."
-  echo "  Not needed for work that reads reg_model_data.rds, which is almost all of it."
+  echo "raw QC .sav files not found at /workspace/additional_data/qc_data."
+  echo "  Not needed for work that reads additional_data/reg_model_data.rds, which is almost all of it."
 fi
 echo
 echo "== post-create done. See RESUME.md for where the work stands. =="

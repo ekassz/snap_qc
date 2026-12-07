@@ -21,7 +21,7 @@
 #   SEL_WINDOW=w1719 "C:\Program Files\R\R-4.5.1\bin\Rscript.exe" methods/reconstruction_income_piles/gate_removal_test.R
 setwd("C:/Users/ericg/snap_qc")
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 WINDOW <- Sys.getenv("SEL_WINDOW")
 stopifnot(WINDOW %in% c("w2224", "w1719"))
@@ -52,7 +52,7 @@ hh_group_of <- function(n) {
 stamp <- function(...) cat(sprintf("[%s] %s\n", format(Sys.time(), "%H:%M:%S"), sprintf(...)))
 
 ## ---- frame ------------------------------------------------------------------
-reg_model_data <- readRDS("reg_model_data.rds")
+reg_model_data <- readRDS("additional_data/reg_model_data.rds")
 stopifnot(nrow(reg_model_data) == 231619L)
 adf0 <- reg_model_data %>% filter(fiscal_year %in% c(W$train, W$test))
 adf <- prep_features(adf0, VOCAB19)$data

@@ -8,7 +8,7 @@
 # Writes methods/state_error_accounting/visibility_dotplot_2022_2024.png
 
 suppressMessages({library(dplyr); library(ggplot2)})
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 acct <- "methods/state_error_accounting"
 d <- read.csv(file.path(acct, "visibility_by_state_2022_2024.csv"),

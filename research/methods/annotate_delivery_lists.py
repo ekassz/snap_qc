@@ -24,7 +24,7 @@ not recommend: nothing here marks a rule as suitable or unsuitable.
 
 All four are computed on the NATIONAL FY2022-24 pool, not per state. Per-state
 characterization does not work: the median deployed (rule, state) pair flags 3
-cases. See methods/modeling_findings.md section 29.
+cases. See research/methods/modeling_findings.md section 29.
 
 Two cautions the section records and a reader of these files should carry:
 
@@ -34,9 +34,9 @@ Two cautions the section records and a reader of these files should carry:
     profiles belong to narrow rules, which are also the least precisely estimated.
   - n_error_cases_national is written alongside, so the shares can be read with
     their support. Rules with very few national error cases carry wide intervals;
-    the full intervals are in methods/rule_error_profiles/rule_characterization.csv.
+    the full intervals are in research/methods/rule_error_profiles/rule_characterization.csv.
 
-Run: python runners/run_annotate_delivery_lists.py
+Run: python research/methods/annotate_delivery_lists.py
 """
 
 import csv
@@ -47,11 +47,12 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, REPO_ROOT)
 import research.methods.rule_error_profiles as R  # noqa: E402
 
 ROOT = R.ROOT
-TARGETS = [os.path.join(ROOT, "state_delivery_lists", "*.csv"),
+TARGETS = [os.path.join(REPO_ROOT, "state_delivery_lists", "*.csv"),
            os.path.join(ROOT, "methods", "anyerror_blended_holdout_2024",
                         "bench_list_*.csv")]
 NEW_COLS = ["element_groups_to_75", "nature_groups_to_75",
@@ -73,7 +74,7 @@ def main():
     df = R.load_frame()
     v = R.load_variances(R.TRAIN_YEARS + [R.TEST_YEAR])
 
-    fips = pd.read_csv(os.path.join(ROOT, "additional_data", "state_data.csv"),
+    fips = pd.read_csv(os.path.join(REPO_ROOT, "additional_data", "state_data.csv"),
                        encoding="utf-8-sig")
     n2f = dict(zip(fips["state"], fips["fips"].astype(float)))
     dfk = df[["state_name", "yrmonth", "hhldno"]].copy()

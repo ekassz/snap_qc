@@ -1607,5 +1607,5 @@ reg_model_data <- reg_model_data %>%
 
 
 # Cache the modeling frame for the run_*.R runners (added 2026-07-07)
-saveRDS(reg_model_data, "reg_model_data.rds")
-cat("saved reg_model_data.rds:", nrow(reg_model_data), "rows\n")
+saveRDS(reg_model_data, "additional_data/reg_model_data.rds")
+cat("saved additional_data/reg_model_data.rds:", nrow(reg_model_data), "rows\n")

@@ -26,7 +26,7 @@
 #     stringency_vocabulary_sweep.csv
 
 suppressMessages(library(dplyr))
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 
 TARGETS <- c("Massachusetts", "Michigan", "North Carolina", "Connecticut",
              "Arizona", "Washington",

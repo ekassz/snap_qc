@@ -32,13 +32,13 @@
 # evaluated. That way this stays honest about exactly what was changed and
 # cannot silently drift from the pipeline.
 #
-#   Rscript methods/test_munging_exclusions_minimal.R
+#   Rscript research/methods/test_munging_exclusions_minimal.R
 #
 # Writes:
-#   methods/munging_exclusion_check/reg_model_data_minexcl.rds  (~60 MB, not committed)
-#   methods/munging_exclusion_check/final_minexcl.rds           (intermediate)
+#   research/methods/munging_exclusion_check/reg_model_data_minexcl.rds  (~60 MB, not committed)
+#   research/methods/munging_exclusion_check/final_minexcl.rds           (intermediate)
 #
-# The repo's reg_model_data.rds and final.rds are left untouched; the script
+# The repo's additional_data/reg_model_data.rds and final.rds are left untouched; the script
 # refuses to run if the substitutions that redirect the saves do not apply.
 #
 # WHAT IS RELAXED
@@ -57,7 +57,7 @@
 #   Because FY2020/21 are out, the FOURTH exclusion below is moot in practice.
 #   It was missed when this runner was first written and is
 #   line ~367, `mydata <- mydata[mydata$BENMAX == mydata$rawbenmax, ]`.
-#   Measured by methods/measure_benmax_filter.R, it drops 9,456 rows, all of them FY2021
+#   Measured by research/methods/measure_benmax_filter.R, it drops 9,456 rows, all of them FY2021
 #   and 100% of that year, because FY2021's BENMAX carries the pandemic 15%
 #   boost that the additional_data lookup does not (BENMAX/rawbenmax is
 #   1.147-1.151 on every dropped row). It removes nothing from any other year.
@@ -71,8 +71,8 @@
 #   is not the same thing as keeping data.
 
 FOLDER  <- normalizePath(".", winslash = "/")
-SCRIPT  <- "1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R"
-OUT_DIR <- file.path(FOLDER, "methods/munging_exclusion_check")
+SCRIPT  <- "shared/1_data_munging_and_raw_variable_reconstruction_for_using_public_qc_data.R"
+OUT_DIR <- file.path(FOLDER, "research/methods/munging_exclusion_check")
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
 MINEXCL_FINAL <- file.path(OUT_DIR, "final_minexcl.rds")
 MINEXCL_RDS   <- file.path(OUT_DIR, "reg_model_data_minexcl.rds")
@@ -117,8 +117,8 @@ subs <- list(
     to   = "df <- readRDS(MINEXCL_FINAL)   # MINEXCL"
   ),
   list(
-    what = "redirect the modelling frame away from the repo's reg_model_data.rds",
-    from = "saveRDS(reg_model_data, \"reg_model_data.rds\")",
+    what = "redirect the modelling frame away from the repo's additional_data/reg_model_data.rds",
+    from = "saveRDS(reg_model_data, \"additional_data/reg_model_data.rds\")",
     to   = "saveRDS(reg_model_data, MINEXCL_RDS)   # MINEXCL"
   )
 )
@@ -133,8 +133,8 @@ for (s in subs) {
   txt <- sub(s$from, s$to, txt, fixed = TRUE)
   cat(sprintf("  ok  %s\n", s$what))
 }
-if (grepl('saveRDS(reg_model_data, "reg_model_data.rds")', txt, fixed = TRUE))
-  stop("refusing to run: the repo's reg_model_data.rds is still a save target")
+if (grepl('saveRDS(reg_model_data, "additional_data/reg_model_data.rds")', txt, fixed = TRUE))
+  stop("refusing to run: the repo's additional_data/reg_model_data.rds is still a save target")
 if (!grepl("exclude_2020_2021 <- TRUE", txt, fixed = TRUE))
   stop("refusing to run: FY2020/FY2021 must stay excluded")
 cat("  ok  FY2020 and FY2021 remain excluded (checked, not assumed)

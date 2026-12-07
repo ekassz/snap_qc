@@ -3,7 +3,7 @@
 Read-only diagnostics behind the reconstruction clues for the reconstruction investigation.
 "Clean" throughout means cases QC marked error-free, where the error label
 cannot explain a recreated-vs-recorded discrepancy. All scripts read
-`reg_model_data.rds` from the repo root and print to console; nothing is
+`additional_data/reg_model_data.rds` from the repo root and print to console; nothing is
 written or mined.
 
 Run from the repo root:

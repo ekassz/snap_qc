@@ -9,7 +9,7 @@
 # Output: frozen_lists_panels_budget05/10.png (same folder as inputs)
 
 suppressMessages({library(dplyr); library(ggplot2); library(tidyr)})
-source("rule_mining_helpers.R")
+source("shared/rule_mining_helpers.R")
 out <- "methods/state_similarity_v2/transfer_benchmark_train2223_test24"
 
 fz <- read.csv(file.path(out, "frozen_list_results.csv"), stringsAsFactors = FALSE)

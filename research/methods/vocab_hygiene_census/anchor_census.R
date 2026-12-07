@@ -1,7 +1,7 @@
 # Anchor-quality census (descriptive, 2026-08-21): mode-of-utilities vs
 # max-of-utilities as the state-year anchor for a relative/tier encoding.
 suppressMessages(library(dplyr))
-d <- readRDS("reg_model_data.rds") %>%
+d <- readRDS("additional_data/reg_model_data.rds") %>%
   filter(as.character(fiscal_year) %in%
            c("2017", "2018", "2019", "2022", "2023", "2024"),
          utilities > 0)
